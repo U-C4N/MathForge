@@ -773,6 +773,13 @@ def _judge_cases(plan: CompilePlan, batch: Sequence[LeanDocument], source: str, 
     if not problems and not report.proved:
         problems.append(f"{label}: every theorem is proved, but the file is not: {_verdict(report)}"
                         f"{_context(report.messages)}")
+    elif any(report.theorem(name) is None for name in written):
+        # A compiler that stops before the end of the file says why in a message that belongs to no theorem.
+        outside = [message for message in report.messages
+                   if not any(first <= message.line <= last for first, last in spans.values())]
+        if outside:
+            problems.insert(0, f"{label}: the compile left theorems out of its report: {_verdict(report)}"
+                               f"{_context(outside)}")
     return problems
 
 

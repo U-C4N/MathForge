@@ -51,10 +51,12 @@ class FakeCheck:
     """A stand-in for check_lean: every theorem of the source is proved with the standard axioms, except those named
     in unproved (audited with sorryAx, with an error message on their line) and those named in missing (left out of
     the report, as Lean leaves out a theorem that the kernel rejected). status "unavailable", "rejected" or "timeout"
-    gives the report of a compile that shows nothing."""
+    gives the report of a compile that shows nothing. note is the runner's own message of a broken compile: like
+    the runner's, it stands on line 1, which belongs to no theorem."""
 
-    def __init__(self, unproved=(), missing=(), status="ok", seconds=12.5):
+    def __init__(self, unproved=(), missing=(), status="ok", seconds=12.5, note=""):
         self.unproved, self.missing, self.status, self.seconds = set(unproved), set(missing), status, seconds
+        self.note = note
         self.calls = []
 
     def __call__(self, source, *, timeout=120.0, workspace=None):
@@ -80,6 +82,9 @@ class FakeCheck:
                 axioms = ("propext", "sorryAx") if name in self.unproved else ("propext",)
                 theorems.append(TheoremAudit(name=name, axioms=axioms, proved=name not in self.unproved))
         broken = bool(self.unproved or self.missing & set(THEOREM.findall(source)))
+        if broken and self.note:
+            messages.insert(0, LeanMessage(severity="error", line=1, column=0, end_line=None, end_column=None,
+                                           text=self.note))
         return LeanReport(status="error" if broken else "ok", proved=not broken,
                           reason="compile_error" if broken else "", messages=tuple(messages),
                           theorems=tuple(sorted(theorems, key=lambda audit: audit.name)), seconds=self.seconds,
@@ -201,6 +206,22 @@ class GateTests(unittest.TestCase):
                         output)
         count = len(self.theorems["binomial"])
         self.assertEqual(self.row(output, "discrete", "binomial")[3:5], [str(count), str(count - 1)])
+
+    def test_a_compile_that_stops_early_shows_the_note_of_the_runner(self):
+        """A compiler that stops before the end of the file reports no theorem after that point. Its reason is in a
+        message on line 1, which belongs to no theorem: the gate prints it once, with the theorems left out."""
+        name, _ = first_theorem("binomial")
+        note = "The compiler exited with status 134."
+        code, output = self.run_tool(["--area", "discrete"], FakeCheck(missing={name}, note=note))
+        self.assertEqual(code, 1, output)
+        lines = [line for line in output.splitlines() if note in line]
+        self.assertEqual(len(lines), 1, output)
+        self.assertIn("the compile left theorems out of its report", lines[0])
+        self.assertTrue(any(name in line and "missing from Lean's report" in line for line in output.splitlines()),
+                        output)
+        code, output = self.run_tool(["--area", "discrete"], FakeCheck(note=note))
+        self.assertEqual(code, 0, output)
+        self.assertNotIn(note, output)
 
     def test_lean_not_found_exits_2_and_compiles_nothing_more(self):
         check = FakeCheck(status="unavailable")
@@ -437,6 +458,7 @@ def unittest_files(command):
 
 
 class WorkflowTests(unittest.TestCase):
+    @unittest.skipUnless(WORKFLOW.is_file(), "the CI workflow is not here: a source distribution does not ship it")
     def test_the_lean_job_runs_every_module_that_reads_the_variable(self):
         """Every test module that reads MATHFORGE_LEAN_TESTS has tests that compile with the real Lean; the lean job
         of the CI workflow is the only place that sets the variable, so it must run every such module with it."""

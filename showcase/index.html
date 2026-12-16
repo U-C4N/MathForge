@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MathForge: exact mathematics, one checked point at a time</title>
+<meta name="description" content="Three scenes of 16,384 points. MathForge computed every one, and its independent checker accepted every one: primes, real roots and Pascal's pyramid.">
+<meta name="theme-color" content="#0D0B1D">
+<link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=STIX+Two+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #0D0B1D;
+    --deep: #060510;
+    --glow: #1C1738;
+    --amber: #F9B85F;
+    --violet: #8B7CF8;
+    --lilac: #DAD5FF;
+    --rose: #FF7C98;
+    --text: #EFECFC;
+    --muted: #A49EC4;
+    --serif: "STIX Two Text", Cambria, "Times New Roman", serif;
+    --mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+    --u: clamp(13px, 1.72vw, 23px);
+    --edge: clamp(18px, 3.4vw, 48px);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    overflow: hidden;
+    color: var(--text);
+    font-family: var(--serif);
+    font-size: var(--u);
+    background:
+      radial-gradient(60% 55% at 64% 112%, rgba(249, 184, 95, 0.13), transparent 70%),
+      radial-gradient(95% 85% at 64% 44%, var(--glow) 0%, var(--night) 48%, var(--deep) 100%);
+  }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+
+  header {
+    position: fixed; top: var(--edge); left: var(--edge); right: var(--edge);
+    display: flex; align-items: center; justify-content: space-between; pointer-events: none;
+  }
+  .wordmark { display: flex; align-items: center; gap: 0.5em; font-weight: 600; font-size: 1.45em; letter-spacing: 0.005em; }
+  .wordmark img { width: 1.35em; height: 1.35em; }
+  nav { display: flex; gap: 1.6em; font-size: 0.86em; pointer-events: auto; }
+  a { color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent; }
+  a:hover { color: var(--text); border-bottom-color: currentColor; }
+
+  .caption { position: fixed; left: var(--edge); bottom: var(--edge); width: min(27.5em, 43vw); pointer-events: none; }
+  .caption p { margin: 0; }
+  .call { font-family: var(--mono); font-size: 0.82em; line-height: 1.5; color: var(--amber); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .result { margin-top: 0.42em !important; font-size: 1.86em; line-height: 1.14; letter-spacing: -0.008em; color: var(--lilac); text-wrap: balance; }
+  .note { margin-top: 0.72em !important; font-size: 0.96em; line-height: 1.5; color: var(--muted); max-width: 27em; }
+
+  footer {
+    position: fixed; right: var(--edge); bottom: var(--edge);
+    display: flex; flex-direction: column; align-items: flex-end; gap: 1em; font-size: 0.82em;
+  }
+  .legend { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.5em; color: var(--muted); }
+  .legend li { display: flex; align-items: center; gap: 0.6em; }
+  .spark { width: 0.56em; height: 0.56em; transform: rotate(45deg); }
+  .spark.hot { background: var(--amber); box-shadow: 0 0 0.7em rgba(249, 184, 95, 0.9); }
+  .spark.cool { background: var(--violet); box-shadow: 0 0 0.7em rgba(139, 124, 248, 0.95); }
+  .controls { display: flex; gap: 0.5em; }
+  button {
+    font: inherit; color: var(--muted); background: rgba(13, 11, 29, 0.55);
+    border: 1px solid rgba(164, 158, 196, 0.32); border-radius: 2px; padding: 0.42em 0.9em; cursor: pointer;
+  }
+  button:hover { color: var(--text); border-color: rgba(164, 158, 196, 0.7); }
+  button[aria-pressed="true"] { color: var(--night); background: var(--lilac); border-color: var(--lilac); }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+
+  .marker { position: fixed; left: 0; top: 0; pointer-events: none; opacity: 0; font-family: var(--mono); font-size: 0.72em; color: var(--rose); white-space: nowrap; }
+  .marker .pin { position: absolute; left: -0.5em; top: -0.5em; width: 1em; height: 1em; transform: rotate(45deg); border: 1.5px solid var(--rose); box-shadow: 0 0 0.9em rgba(255, 124, 152, 0.8); }
+  .marker .tag { position: absolute; left: 1.4em; top: -3.3em; padding: 0.3em 0.7em; border-left: 1px solid rgba(255, 124, 152, 0.7); background: rgba(13, 11, 29, 0.82); line-height: 1.35; }
+
+  .fallback { position: fixed; inset: 0; display: none; place-items: center; padding: var(--edge); text-align: center; }
+  .fallback img { max-width: min(100%, 960px); height: auto; }
+  .no-webgl .fallback { display: grid; }
+  .no-webgl canvas, .no-webgl .caption, .no-webgl footer { display: none; }
+
+  .capture nav, .capture .controls { display: none; }
+  .capture canvas { cursor: default; }
+
+  @media (max-aspect-ratio: 5/4) {
+    .caption { bottom: calc(var(--edge) + 7.4em); width: calc(100% - 2 * var(--edge)); }
+    footer { left: var(--edge); align-items: flex-start; }
+    .legend { flex-direction: column; gap: 0.4em; }
+    nav a:last-child { display: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header>
+  <div class="wordmark"><img src="../assets/mark.svg" alt="">MathForge</div>
+  <nav>
+    <a href="https://github.com/U-C4N/MathForge">Source on GitHub</a>
+    <a href="https://github.com/U-C4N/MathForge/blob/main/documentation/index.md">Read the guide</a>
+  </nav>
+</header>
+
+<main class="caption" aria-live="polite">
+  <p class="call"><code id="call"></code></p>
+  <p class="result" id="result"></p>
+  <p class="note" id="note"></p>
+</main>
+
+<footer>
+  <ul class="legend">
+    <li><span class="spark hot"></span>just computed</li>
+    <li><span class="spark cool"></span>accepted by the independent checker</li>
+  </ul>
+  <div class="controls" role="group" aria-label="Scenes">
+    <button type="button" data-scene="0">Primes</button>
+    <button type="button" data-scene="1">Real roots</button>
+    <button type="button" data-scene="2">Pascal's pyramid</button>
+    <button type="button" id="pause" aria-pressed="false">Pause</button>
+  </div>
+</footer>
+
+<div class="marker" id="marker"><span class="pin"></span><span class="tag" id="tag"></span></div>
+
+<div class="fallback">
+  <div>
+    <img src="../assets/hero.png" alt="Sixteen thousand glowing points arranged as a spiral of primes">
+    <p>This page draws with WebGL, which this browser has turned off. The picture shows one of its three scenes.</p>
+  </div>
+</div>
+<noscript><p style="position:fixed;left:2em;top:6em">This page needs JavaScript to draw its three scenes.</p></noscript>
+
+<script src="data.js"></script>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }
+</script>
+<script type="module">
+import * as THREE from "three";
+
+const DATA = window.MATHFORGE_SHOW;
+const N = DATA.points;
+const query = new URLSearchParams(location.search);
+const CAPTURE = query.has("capture");
+const STILL = !CAPTURE && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const SECONDS = Number(query.get("d")) || 6.5;   // one scene
+const SCENES = 3;
+const CYCLE = SCENES * SECONDS;
+const FLY = 0.27;                                 // share of a scene spent flying in
+const count = n => n.toLocaleString("en-US");
+const tie = formula => formula.replaceAll(" ", "\u00A0");   // a formula stays on one line
+if (CAPTURE) document.body.classList.add("capture");
+
+// ---- the three point sets, as MathForge computed them ------------------------------------------------------------
+
+const bytes = text => Uint8Array.from(atob(text), c => c.charCodeAt(0));
+
+function sacks(n, last) {                         // Sacks spiral: radius sqrt(n), one turn per perfect square
+  const s = Math.sqrt(n), r = 1.32 * s / Math.sqrt(last), a = 2 * Math.PI * s;
+  return [r * Math.cos(a), 0.11 * r * r - 0.06, r * Math.sin(a)];
+}
+
+function primes() {
+  const values = new Uint32Array(bytes(DATA.primes.data).buffer);
+  const at = new Float32Array(3 * N), sweep = new Float32Array(N), mark = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    const n = values[i];
+    at.set(sacks(n, DATA.primes.last), 3 * i);
+    sweep[i] = Math.sqrt(n / DATA.primes.last);
+    const odd = Math.round(Math.sqrt(4 * n - 163));       // n = m^2 + m + 41 exactly when 4n - 163 = (2m + 1)^2
+    mark[i] = 4 * n - 163 > 0 && odd * odd === 4 * n - 163 ? 1 : 0;
+  }
+  return { at, sweep, mark, elevation: 0.86 };
+}
+
+function surface() {
+  const raw = new Int16Array(bytes(DATA.roots.data).buffer);
+  const tilt = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(0.48, 0, 0.36));
+  const v = new THREE.Vector3(), rows = [];
+  let reach = 0;
+  for (let i = 0; i < N; i++) {
+    v.set(raw[3 * i], raw[3 * i + 1], raw[3 * i + 2]).divideScalar(DATA.roots.scale).applyMatrix4(tilt);
+    reach = Math.max(reach, v.length());
+    rows.push([v.x, v.y, v.z]);
+  }
+  rows.sort((a, b) => b[1] - a[1]);                       // top first, to pair with the pyramid's apex
+  const at = new Float32Array(3 * N), sweep = new Float32Array(N), mark = new Float32Array(N);
+  const k = 1.18 / reach, top = rows[0][1], bottom = rows[N - 1][1];
+  rows.forEach((p, i) => {
+    at.set([p[0] * k, p[1] * k, p[2] * k], 3 * i);
+    sweep[i] = (p[1] - bottom) / (top - bottom);          // checked from the bottom up
+  });
+  return { at, sweep, mark, elevation: 0.34 };
+}
+
+function pyramid() {
+  const cells = bytes(DATA.pyramid.data), last = DATA.pyramid.layers - 1;
+  const edge = 1.86, height = edge * Math.sqrt(2 / 3), around = edge / Math.sqrt(3);
+  const corner = m => [around * Math.cos(2.0944 * m + 0.5), -height, around * Math.sin(2.0944 * m + 0.5)];
+  const c = [corner(0), corner(1), corner(2)];
+  const at = new Float32Array(3 * N), sweep = new Float32Array(N), mark = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    const a = cells[3 * i] / last, b = cells[3 * i + 1] / last, d = cells[3 * i + 2] / last;
+    at[3 * i] = a * c[0][0] + b * c[1][0] + d * c[2][0];
+    at[3 * i + 1] = 0.7 * height + (a + b + d) * -height;
+    at[3 * i + 2] = a * c[0][2] + b * c[1][2] + d * c[2][2];
+    sweep[i] = a + b + d;                                 // checked layer by layer from the apex
+  }
+  return { at, sweep, mark, elevation: 0.4 };
+}
+
+const arm = DATA.primes.arm;
+const scenes = [
+  Object.assign(primes(), {
+    call: `mf.logic.check_claim(\n    "${DATA.primes.claim}")`,
+    result: DATA.primes.verdict,
+    note: `The first ${count(N)} primes on a Sacks spiral. Euler's polynomial ${tie("n² + n + 41")} draws the bright `
+        + `arm: prime at ${arm.holding} of its first ${arm.points} values, and not at ${tie("n = " + DATA.primes.counterexample)}.`,
+  }),
+  Object.assign(surface(), {
+    call: "mf.real_roots(z**4 - 5*z**2 + c, z)",
+    result: `${count(DATA.roots.roots)} real roots of ${count(DATA.roots.quartics)} quartics, each isolated exactly`,
+    note: `They lie on the surface ${tie("x⁴ − 5x²")} + ${tie("y⁴ − 5y²")} + ${tie("z⁴ − 5z²")} + ${tie("59/5 = 0")}, and its `
+        + `symmetries carry them to ${count(N)} points.`,
+  }),
+  Object.assign(pyramid(), {
+    call: "mf.multinomial((i, j, k))",
+    result: `${count(N)} odd coefficients among ${count(DATA.pyramid.coefficients)}, all exact`,
+    note: "Pascal's pyramid with only its odd entries kept. What remains is a Sierpinski tetrahedron.",
+  }),
+];
+const miss = DATA.primes.counterexample ** 2 + DATA.primes.counterexample + 41;
+const missAt = new THREE.Vector3(...sacks(miss, DATA.primes.last));
+document.getElementById("tag").innerHTML = `n = ${DATA.primes.counterexample}<br>${miss} = 41 × 41`;
+
+// ---- drawing -------------------------------------------------------------------------------------------------
+
+const canvas = document.getElementById("stage");
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, preserveDrawingBuffer: CAPTURE });
+} catch (error) {
+  document.body.classList.add("no-webgl");
+  window.showReady = true;
+  throw error;
+}
+renderer.setClearColor(0x000000, 0);
+const camera = new THREE.PerspectiveCamera(30, 2, 0.1, 50);
+const scene = new THREE.Scene(), group = new THREE.Group();
+scene.add(group);
+
+const seeds = new Float32Array(4 * N);
+let state = 20261216;                                     // a fixed seed: every visit draws the same sparks
+for (let i = 0; i < 4 * N; i++) {
+  state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+  seeds[i] = state / 4294967296;
+}
+const geometry = new THREE.BufferGeometry();
+const attribute = (name, size, array) => {
+  const a = new THREE.BufferAttribute(array, size);
+  geometry.setAttribute(name, a);
+  return a;
+};
+const to = attribute("position", 3, new Float32Array(3 * N));
+const from = attribute("aFrom", 3, new Float32Array(3 * N));
+const sweep = attribute("aSweep", 1, new Float32Array(N));
+const mark = attribute("aMark", 1, new Float32Array(N));
+attribute("aSeed", 4, seeds);
+
+const uniforms = {
+  uFly: { value: 1 }, uFront: { value: 2 }, uTime: { value: 0 }, uCycle: { value: CYCLE },
+  uScale: { value: 1 }, uSize: { value: 0.0125 }, uTwinkle: { value: STILL || CAPTURE ? 0 : 1 },
+  uHot: { value: new THREE.Color(0.98, 0.69, 0.30) },
+  uHeat: { value: new THREE.Color(1.0, 0.95, 0.84) },
+  uCool: { value: new THREE.Color(0.50, 0.44, 1.0) },
+  uBright: { value: new THREE.Color(0.94, 0.92, 1.0) },
+};
+const material = new THREE.ShaderMaterial({
+  uniforms, transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `
+    uniform float uFly, uFront, uTime, uCycle, uScale, uSize, uTwinkle;
+    attribute vec3 aFrom;
+    attribute vec4 aSeed;
+    attribute float aSweep, aMark;
+    varying float vHot, vFlash, vMark, vLight;
+    void main() {
+      float p = clamp((uFly - aSeed.x * 0.42) / 0.58, 0.0, 1.0);
+      float eased = p * p * p * (p * (p * 6.0 - 15.0) + 10.0);
+      float arc = sin(3.14159265 * p);
+      vec3 at = mix(aFrom, position, eased);
+      at += normalize(aSeed.yzw - 0.5) * arc * (0.16 + 0.5 * aSeed.x);
+      float turn = arc * (aSeed.y - 0.5) * 2.2;
+      at.xz = mat2(cos(turn), -sin(turn), sin(turn), cos(turn)) * at.xz;
+      vec4 seen = modelViewMatrix * vec4(at, 1.0);
+      gl_Position = projectionMatrix * seen;
+
+      float checked = smoothstep(aSweep, aSweep + 0.045, uFront);
+      vFlash = exp(-pow((uFront - aSweep - 0.02) / 0.032, 2.0));
+      vHot = 1.0 - checked;
+      vMark = aMark * checked;
+      float beat = 6.2831853 / uCycle * floor(4.0 + aSeed.z * 9.0);
+      float twinkle = 1.0 - uTwinkle * 0.24 * (0.5 + 0.5 * sin(uTime * beat + aSeed.w * 6.2831853));
+      vLight = twinkle * clamp(1.5 + seen.z * 0.17, 0.42, 1.15) * (1.0 + 0.5 * vMark) * (1.0 - 0.3 * vHot * (1.0 - vFlash));
+      float size = uSize * (1.0 + 1.9 * vFlash + 0.55 * vMark + 0.55 * arc);
+      gl_PointSize = max(size * uScale / -seen.z, 2.0);
+    }`,
+  fragmentShader: `
+    uniform vec3 uHot, uHeat, uCool, uBright;
+    varying float vHot, vFlash, vMark, vLight;
+    void main() {
+      vec2 q = abs(gl_PointCoord - 0.5);
+      float d = q.x + q.y;                                  // a diamond, like the spark of the MathForge mark
+      float core = 1.0 - smoothstep(0.05, 0.17, d);
+      float halo = exp(-d * 8.5) * 0.36;
+      float rays = (exp(-q.x * 46.0) * exp(-q.y * 7.0) + exp(-q.y * 46.0) * exp(-q.x * 7.0)) * (0.06 + vFlash + 0.5 * vMark);
+      float light = (core + halo + rays * 0.7) * (1.0 - smoothstep(0.36, 0.5, max(q.x, q.y)));
+      if (light < 0.004) discard;
+      vec3 color = mix(uCool, uHot, vHot);
+      color = mix(color, uHeat, clamp(vFlash + core * 0.45 * vHot, 0.0, 1.0));
+      color = mix(color, uBright, clamp(vMark * 0.7 + core * 0.3 * (1.0 - vHot), 0.0, 1.0));
+      gl_FragColor = vec4(color, light * vLight);
+    }`,
+});
+const cloud = new THREE.Points(geometry, material);
+cloud.frustumCulled = false;
+group.add(cloud);
+
+const ease = p => p * p * (3 - 2 * p);
+const clamp = (v, low = 0, high = 1) => Math.min(high, Math.max(low, v));
+const text = { call: document.getElementById("call"), result: document.getElementById("result"), note: document.getElementById("note") };
+const marker = document.getElementById("marker");
+const buttons = [...document.querySelectorAll("button[data-scene]")];
+let shown = -1, width = 1, height = 1, dragTurn = 0, dragLift = 0;
+const projected = new THREE.Vector3();
+
+function show(k) {
+  const before = scenes[(k + SCENES - 1) % SCENES], now = scenes[k];
+  from.array.set(before.at); to.array.set(now.at); sweep.array.set(now.sweep); mark.array.set(now.mark);
+  from.needsUpdate = to.needsUpdate = sweep.needsUpdate = mark.needsUpdate = true;
+  text.call.textContent = now.call; text.result.textContent = now.result; text.note.textContent = now.note;
+  buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === k)));
+  shown = k;
+}
+
+function frame(t) {
+  t = ((t % CYCLE) + CYCLE) % CYCLE;
+  const k = Math.min(SCENES - 1, Math.floor(t / SECONDS)), u = t / SECONDS - k;
+  if (k !== shown) show(k);
+  const flight = clamp(u / FLY);
+  uniforms.uFly.value = flight;
+  uniforms.uFront.value = -0.12 + 1.3 * clamp((u - 0.22) / 0.27);
+  uniforms.uTime.value = t;
+
+  const before = scenes[(k + SCENES - 1) % SCENES].elevation;
+  const lift = clamp(before + (scenes[k].elevation - before) * ease(flight) + dragLift, -0.2, 1.35);
+  const aspect = width / height, wide = aspect > 1.25;
+  const away = 5.6 * Math.max(1, (wide ? 1.9 : 1.2) / aspect);   // step back until the scene fits beside the caption
+  camera.position.set(0, away * Math.sin(lift), away * Math.cos(lift));
+  camera.lookAt(0, 0, 0);
+  camera.updateMatrixWorld();                               // the marker below is placed with this frame's camera
+  camera.setViewOffset(width, height, wide ? -0.215 * width : 0, wide ? 0.01 * height : 0.17 * height, width, height);
+  group.rotation.y = 0.7 + 2 * Math.PI * t / CYCLE + dragTurn;
+  group.updateMatrixWorld();
+
+  const leave = 1 - clamp((u - 0.95) / 0.05);
+  text.call.parentElement.style.opacity = STILL ? 1 : ease(clamp(u / 0.1)) * leave;
+  text.result.style.opacity = STILL ? 1 : ease(clamp((u - 0.4) / 0.09)) * leave;
+  text.note.style.opacity = STILL ? 1 : ease(clamp((u - 0.46) / 0.09)) * leave;
+
+  const pinned = k === 0 ? ease(clamp((u - 0.3) / 0.08)) * (1 - clamp((u - 0.93) / 0.05)) : 0;
+  marker.style.opacity = STILL && k === 0 ? 1 : pinned;
+  if (k === 0) {
+    projected.copy(missAt).applyMatrix4(group.matrixWorld).project(camera);
+    marker.style.transform = `translate(${(projected.x + 1) * width / 2}px, ${(1 - projected.y) * height / 2}px)`;
+  }
+  renderer.render(scene, camera);
+}
+
+function resize() {
+  width = innerWidth; height = innerHeight;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setSize(width, height, false);
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
+  // gl_PointSize is in drawing-buffer pixels; a sprite spans six times its bright core.
+  uniforms.uScale.value = 6 * renderer.getPixelRatio() * height / (2 * Math.tan(Math.PI / 12));
+}
+addEventListener("resize", () => { resize(); if (CAPTURE || STILL || paused) frame(clock); });
+resize();
+
+// ---- time ----------------------------------------------------------------------------------------------------
+
+const REST = 0.78;                                         // a moment when a scene stands complete
+let clock = STILL ? REST * SECONDS : 0, paused = false, last = null;
+const pause = document.getElementById("pause");
+
+function tick(now) {
+  if (last !== null && !paused && !STILL) clock += Math.min(0.1, (now - last) / 1000);
+  last = now;
+  frame(clock);
+  requestAnimationFrame(tick);
+}
+buttons.forEach((button, i) => button.addEventListener("click", () => {
+  clock = (i + (STILL || paused ? REST : 0)) * SECONDS;
+}));
+pause.addEventListener("click", () => {
+  paused = !paused;
+  pause.setAttribute("aria-pressed", String(paused));
+  pause.textContent = paused ? "Play" : "Pause";
+});
+if (STILL) pause.hidden = true;
+
+let held = null;
+canvas.addEventListener("pointerdown", e => { held = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener("pointermove", e => {
+  if (!held) return;
+  dragTurn += (e.clientX - held[0]) * 0.006;
+  dragLift = clamp(dragLift + (e.clientY - held[1]) * 0.004, -0.9, 0.9);
+  held = [e.clientX, e.clientY];
+});
+addEventListener("pointerup", () => { held = null; });
+
+await Promise.all([document.fonts.load('600 20px "STIX Two Text"'), document.fonts.load('400 20px "STIX Two Text"'),
+                   document.fonts.load('400 20px "IBM Plex Mono"')]).catch(() => {});
+if (CAPTURE) {
+  // A recorder asks for one moment at a time and waits until the browser has shown it.
+  window.renderAt = t => new Promise(done => { frame(t); requestAnimationFrame(() => requestAnimationFrame(done)); });
+  frame(0);
+} else {
+  requestAnimationFrame(tick);
+}
+window.showReady = true;
+</script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 <p align="center">
-  <img src="assets/mark.svg" width="112" height="112" alt="">
+  <a href="showcase/">
+    <img src="assets/hero.webp" width="100%" alt="An animation of 16,384 glowing points that MathForge computed. They form a spiral of primes, then a surface traced by exact real roots, then a Sierpinski tetrahedron of odd trinomial coefficients. Amber sparks turn violet as the independent checker accepts them.">
+  </a>
 </p>
 
 <h1 align="center">MathForge</h1>
@@ -10,15 +12,19 @@
 </p>
 
 <p align="center">
-  <sub>Python 3.11+ &nbsp;·&nbsp; Dependency-free core &nbsp;·&nbsp; v0.9.0 alpha</sub>
+  <a href="https://github.com/U-C4N/MathForge/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/U-C4N/MathForge?include_prereleases&style=flat-square&label=release&labelColor=1C1738&color=8B7CF8"></a>
+  <img alt="Status: alpha" src="https://img.shields.io/badge/status-alpha-F9B85F?style=flat-square&labelColor=1C1738">
+  <img alt="Python 3.11 to 3.14" src="https://img.shields.io/badge/python-3.11%E2%80%933.14-8B7CF8?style=flat-square&labelColor=1C1738">
+  <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-8B7CF8?style=flat-square&labelColor=1C1738">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-8B7CF8?style=flat-square&labelColor=1C1738"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/U-C4N/MathForge/releases">Releases</a> &nbsp; / &nbsp;
+  <a href="showcase/"><b>The 3D show</b></a> &nbsp; / &nbsp;
   <a href="documentation/index.md">Guide</a> &nbsp; / &nbsp;
   <a href="CHANGELOG.md">Changes</a> &nbsp; / &nbsp;
   <a href="examples/v09_workflow.py">Example</a> &nbsp; / &nbsp;
-  <a href="LICENSE">MIT license</a>
+  <a href="https://github.com/U-C4N/MathForge/releases">Releases</a>
 </p>
 
 <br>
@@ -40,63 +46,21 @@ travels with the result, so anyone can check it again later.
 - **Dependency-free.** The core is plain Python 3.11–3.14. An optional MCP server
   lets AI agents use it.
 
-## New in v0.9.0: more mathematics
+## What the animation shows
 
-v0.9 adds 65 operations, from 103 to 168, and opens five new areas: equations,
-sets, decimal digits, vectors and plane geometry. Every new operation is checked
-by its own independent checker, and its result re-verifies from its JSON.
+The animation is a recording of [a three.js page](showcase/). Each of its three
+scenes has 16,384 points, and MathForge computed every one. A spark is amber
+while it is only computed and turns violet when the independent checker has
+accepted it.
 
-| Area | New operations |
-| --- | --- |
-| Number theory | `powmod`, `multiplicative_order`, `primitive_root`, `legendre_symbol`, `jacobi_symbol`, `sqrt_mod`, `next_prime`, `prev_prime`, `linear_diophantine`, `quadratic_continued_fraction`, `convergents`, `pell_fundamental`, `moebius`, `divisor_sigma`, `integer_nth_root`, `discrete_log`, `two_squares` |
-| Algebra | `count_real_roots`, `complex_roots`, `interpolate`, `denest_sqrt`, `sturm_sequence`, `cyclotomic_polynomial` |
-| Equations and sets | `solve_abs`, `solve_sqrt`, `set_union`, `set_intersection`, `set_difference`, `set_complement`, `set_symmetric_difference` |
-| Decimal digits and approximation | `digits`, `rational_approximation` |
-| Sums and series | `sum_polynomial`, `geometric_sum`, `geometric_series`, `polynomial_geometric_series`, `series_coefficients`, `residue` |
-| Integrals | `trig_power_antiderivative`, `trig_power_integral` |
-| Linear algebra | `matrix_power` (also `Matrix ** k`), `eigenvectors`, `definiteness`, `gram_schmidt`, `hermite_normal_form`, `smith_normal_form` |
-| Vectors and geometry | `dot`, `cross`, `projection`, `triple_product`, `distance`, `polygon_area`, `line_intersection`, `orientation`, `convex_hull` |
-| Statistics and counting | `correlation`, `linear_regression`, `quantile`, `mode`, `stationary_distribution`, `fisher_exact`, `partitions`, `derangements`, `bell`, `stirling1` |
+| Scene | Computed by | What it shows |
+| --- | --- | --- |
+| A spiral of primes | `mf.is_prime`, `mf.logic.check_claim` | The first 16,384 primes on a Sacks spiral. The bright arm is Euler's polynomial n² + n + 41, and the marked gap in it is the counterexample that MathForge finds at n = 40. |
+| A quartic surface | `mf.real_roots` | The 1,858 real roots of 841 quartics, each isolated exactly. They lie on the surface x⁴ − 5x² + y⁴ − 5y² + z⁴ − 5z² + 59/5 = 0. |
+| Pascal's pyramid | `mf.multinomial` | The 16,384 odd coefficients among 357,760 exact ones. They form a Sierpinski tetrahedron. |
 
-```python
-import mathforge as mf
-
-Q = mf.Rational
-x = mf.symbol("x")
-F = lambda text: mf.parse_function(text, symbols={"x": x})
-
-assert mf.ntheory.pell_fundamental(61) == (1766319049, 226153980)
-assert mf.render_text(mf.equations.solve_abs(F("abs(x - 1) + abs(x + 2)"), F("3"), x)) == "[-2, 1]"
-assert mf.render_text(mf.numeric.digits(mf.sqrt(2), 20)) == "1.41421356237309504880..."
-assert mf.render_text(mf.integrals.trig_power_integral(F("sin(x)^2"), x, 0, 1)) == "pi/2"
-assert mf.linalg.matrix_power(mf.Matrix(((1, 1), (1, 0))), 10) == mf.Matrix(((89, 55), (55, 34)))
-assert mf.geometry.polygon_area(mf.Matrix(((0, 0), (4, 0), (0, 3)))) == Q(6)
-assert mf.numeric.rational_approximation(mf.sqrt(2), 100) == Q(140, 99)
-assert mf.linalg.smith_normal_form(mf.Matrix(((2, 4), (6, 8)))) == (2, 4)
-result = mf.operations.eigenvectors(mf.Matrix(((2, 1), (1, 2))))
-assert mf.verify(mf.loads(mf.dumps(result))).verified
-```
-
-A question outside an operation's rules, such as the complex roots of x³ − 2, is
-deferred with a reason rather than guessed. Of the 167 natural requests in the
-probe scoreboard (`tools/check_probes.py`), 133 now get a verified answer, up
-from 88 in v0.8, and none a wrong one. The MCP server gains three area tools,
-`mathforge.equations`, `mathforge.geometry` and `mathforge.numeric`, for 40 in
-all.
-
-Every v0.8 operation keeps its name, signature and result, and v1–v6 documents
-keep their bytes and verdicts. `Matrix * Matrix` still raises `InvalidInput`; its
-message now points to `@`.
-
-Known limitations: each operation documents the input sizes that fit the default
-budget, and larger inputs end as `resource_limit_exceeded`, never as a wrong
-value. `integer_gcd` and `integer_lcm` on integers of thousands of bits, and
-`solve_system`, keep the costs that v0.8 documented.
-
-See the [v0.9 mathematics guide](documentation/v09-mathematics.md), the [area guide](documentation/areas.md), the
-[complete executable example](examples/v09_workflow.py) and the
-[changelog](CHANGELOG.md). v0.8.0, the speed release, made exact computation many
-times cheaper; its figures are in the [performance notes](documentation/performance.md).
+To turn the scenes yourself, open `showcase/index.html` from a checkout.
+`python showcase/build_data.py` computes the points again.
 
 ## Quick start
 
@@ -106,7 +70,9 @@ Install the wheel from the [v0.9.0 release](https://github.com/U-C4N/MathForge/r
 python -m pip install https://github.com/U-C4N/MathForge/releases/download/v0.9.0/mathforge-0.9.0-py3-none-any.whl
 ```
 
-From a local checkout, use `python -m pip install -e .` instead. Then:
+From a local checkout, use `python -m pip install -e .` instead. Claim checking
+and the Lean bridge, both shown below, are newer than that wheel: they are on
+`main` and ship with v0.10, so use a checkout to try them today. Then:
 
 ```python
 import mathforge as mf
@@ -270,6 +236,64 @@ With Lean 4 and Mathlib installed (`python -m mathforge.formal setup`, about
 proved every theorem with the standard axioms only; without Lean, nothing is
 called proved. See the [Lean guide](documentation/lean.md).
 
+## New in v0.9.0: more mathematics
+
+v0.9 adds 65 operations, from 103 to 168, and opens five new areas: equations,
+sets, decimal digits, vectors and plane geometry. Every new operation is checked
+by its own independent checker, and its result re-verifies from its JSON.
+
+| Area | New operations |
+| --- | --- |
+| Number theory | `powmod`, `multiplicative_order`, `primitive_root`, `legendre_symbol`, `jacobi_symbol`, `sqrt_mod`, `next_prime`, `prev_prime`, `linear_diophantine`, `quadratic_continued_fraction`, `convergents`, `pell_fundamental`, `moebius`, `divisor_sigma`, `integer_nth_root`, `discrete_log`, `two_squares` |
+| Algebra | `count_real_roots`, `complex_roots`, `interpolate`, `denest_sqrt`, `sturm_sequence`, `cyclotomic_polynomial` |
+| Equations and sets | `solve_abs`, `solve_sqrt`, `set_union`, `set_intersection`, `set_difference`, `set_complement`, `set_symmetric_difference` |
+| Decimal digits and approximation | `digits`, `rational_approximation` |
+| Sums and series | `sum_polynomial`, `geometric_sum`, `geometric_series`, `polynomial_geometric_series`, `series_coefficients`, `residue` |
+| Integrals | `trig_power_antiderivative`, `trig_power_integral` |
+| Linear algebra | `matrix_power` (also `Matrix ** k`), `eigenvectors`, `definiteness`, `gram_schmidt`, `hermite_normal_form`, `smith_normal_form` |
+| Vectors and geometry | `dot`, `cross`, `projection`, `triple_product`, `distance`, `polygon_area`, `line_intersection`, `orientation`, `convex_hull` |
+| Statistics and counting | `correlation`, `linear_regression`, `quantile`, `mode`, `stationary_distribution`, `fisher_exact`, `partitions`, `derangements`, `bell`, `stirling1` |
+
+```python
+import mathforge as mf
+
+Q = mf.Rational
+x = mf.symbol("x")
+F = lambda text: mf.parse_function(text, symbols={"x": x})
+
+assert mf.ntheory.pell_fundamental(61) == (1766319049, 226153980)
+assert mf.render_text(mf.equations.solve_abs(F("abs(x - 1) + abs(x + 2)"), F("3"), x)) == "[-2, 1]"
+assert mf.render_text(mf.numeric.digits(mf.sqrt(2), 20)) == "1.41421356237309504880..."
+assert mf.render_text(mf.integrals.trig_power_integral(F("sin(x)^2"), x, 0, 1)) == "pi/2"
+assert mf.linalg.matrix_power(mf.Matrix(((1, 1), (1, 0))), 10) == mf.Matrix(((89, 55), (55, 34)))
+assert mf.geometry.polygon_area(mf.Matrix(((0, 0), (4, 0), (0, 3)))) == Q(6)
+assert mf.numeric.rational_approximation(mf.sqrt(2), 100) == Q(140, 99)
+assert mf.linalg.smith_normal_form(mf.Matrix(((2, 4), (6, 8)))) == (2, 4)
+result = mf.operations.eigenvectors(mf.Matrix(((2, 1), (1, 2))))
+assert mf.verify(mf.loads(mf.dumps(result))).verified
+```
+
+A question outside an operation's rules, such as the complex roots of x³ − 2, is
+deferred with a reason rather than guessed. Of the 167 natural requests in the
+probe scoreboard (`tools/check_probes.py`), 133 now get a verified answer, up
+from 88 in v0.8, and none a wrong one. The MCP server gains three area tools,
+`mathforge.equations`, `mathforge.geometry` and `mathforge.numeric`, for 40 in
+all.
+
+Every v0.8 operation keeps its name, signature and result, and v1–v6 documents
+keep their bytes and verdicts. `Matrix * Matrix` still raises `InvalidInput`; its
+message now points to `@`.
+
+Known limitations: each operation documents the input sizes that fit the default
+budget, and larger inputs end as `resource_limit_exceeded`, never as a wrong
+value. `integer_gcd` and `integer_lcm` on integers of thousands of bits, and
+`solve_system`, keep the costs that v0.8 documented.
+
+See the [v0.9 mathematics guide](documentation/v09-mathematics.md), the [area guide](documentation/areas.md), the
+[complete executable example](examples/v09_workflow.py) and the
+[changelog](CHANGELOG.md). v0.8.0, the speed release, made exact computation many
+times cheaper; its figures are in the [performance notes](documentation/performance.md).
+
 ## Connect an AI agent
 
 MathForge includes an optional [MCP](https://modelcontextprotocol.io) server.
@@ -358,7 +382,9 @@ SDK. Build, schema, typing and the seeded SymPy comparison suite are development
 dependencies. Distribution checks validate both base and MCP-extra
 installations. Public `documentation/` is tracked and included in the sdist;
 `docs/` remains local working material and is excluded from Git and release
-packages.
+packages. The [showcase](showcase/) page is not part of the package either:
+`showcase/build_data.py` computes its points with MathForge, and
+`showcase/index.html` draws them with three.js.
 
 ## License
 

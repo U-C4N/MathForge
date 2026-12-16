@@ -16,7 +16,7 @@ from .contracts import OperationRequest, _immutable_value
 REASON_CODES = frozenset({"no_applicable_rule", "outside_decidable_class", "verification_undecided",
                           "branch_ambiguous", "constant_problem"})
 KINDS = frozenset({"integral", "limit", "sum", "product", "series", "ode", "pde", "recurrence",
-                   "solve", "simplify", "transform", "evaluate"})
+                   "solve", "simplify", "transform", "evaluate", "claim"})
 
 
 @dataclass(frozen=True)

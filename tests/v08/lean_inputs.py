@@ -218,6 +218,9 @@ SMALL_INPUTS: dict[str, dict[str, object]] = {
     "line_intersection": dict(p1=(0, 0), p2=(1, 1), q1=(0, 1), q2=(1, 0)),
     "orientation": dict(p=(0, 0), q=(1, 0), r=(0, 1)),
     "convex_hull": dict(points=mf.Matrix(((0, 0), (2, 0), (1, 1), (1, 2), (0, 2)))),
+    # logic
+    "check_claim": dict(claim=mf.parse_claim("forall n in 0..40: is_prime(n^2 + n + 41)")),
+    "bounded_search": dict(claim=mf.parse_claim("forall a in 1..6, b in 1..6: gcd(a, b) = 1"), limit=3),
     # expr
     "evaluate": dict(expression=x**2 + 1, bindings={x: 2}),
     "substitute": dict(expression=x**2 + y, bindings={x: 2}),

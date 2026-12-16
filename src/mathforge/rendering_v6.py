@@ -9,7 +9,16 @@ RENDER (registry.record_renderers()); any other v6 record is shown as its class 
 from dataclasses import fields
 
 from . import registry
+from .areas.logic.claims import Claim, ClaimScan, ClaimVerdict
 from .deferred import Reason, Unevaluated
+
+# Records whose text is one line that their family's RENDER writes from the canonical claim text: a claim, a verdict
+# and a scan. A claim holds up to 4,096 nodes and a scan up to 200 assignments of 16 pairs, which, walked field by
+# field, pass the 10,000 nodes of the default RenderLimits although the line is short; the claim's text has its own
+# limit of 16,384 characters. The renderer counts each of them as one node and walks nothing below it: no claim holds
+# a Symbol, and the Rational or RealAlgebraicRoot of a verdict's witness, which the family renders through child,
+# holds none either, so the walk would collect nothing.
+_LINES = (Claim, ClaimVerdict, ClaimScan)
 
 
 def supported(value):
@@ -19,10 +28,11 @@ def supported(value):
 
 def children(value):
     """What the renderer walks below a v6 record, counting nodes and collecting Symbols: the reason of an
-    Unevaluated, nothing below a Reason, and the fields of any other record."""
+    Unevaluated, nothing below a Reason or a record of the claims family (a claim, a verdict, a scan), and the
+    fields of any other record."""
     if type(value) is Unevaluated:
         return (value.reason,)
-    if type(value) is Reason:
+    if type(value) is Reason or type(value) in _LINES:
         return ()
     return tuple(getattr(value, field.name) for field in fields(value))
 

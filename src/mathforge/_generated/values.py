@@ -87,6 +87,8 @@ __all__ = [
     "gram_schmidt",
     "hermite_normal_form",
     "smith_normal_form",
+    "check_claim",
+    "bounded_search",
     "continued_fraction",
     "powmod",
     "multiplicative_order",
@@ -156,6 +158,7 @@ if TYPE_CHECKING:
     from ..areas.integrals.trig_powers import PiLinear
     from ..areas.linalg.eigen import RationalEigenvectors
     from ..areas.linalg.forms import Inertia
+    from ..areas.logic.claims import Claim, ClaimScan, ClaimVerdict
     from ..areas.ntheory.continued_fraction import ContinuedFraction
     from ..areas.ntheory.diophantine import DiophantineSolution
     from ..areas.ntheory.discrete import DiscreteLogarithm, SumOfTwoSquares
@@ -843,6 +846,22 @@ def smith_normal_form(M: Matrix, *, limits: ComputationLimits | None = None) -> 
         if _value is not FALLBACK:
             return _value
     return structured.smith_normal_form(M, limits=limits).unwrap()
+
+
+def check_claim(claim: Claim, *, limits: ComputationLimits | None = None) -> ClaimVerdict:
+    if limits is None:
+        _value = _LEAN.check_claim(claim)
+        if _value is not FALLBACK:
+            return _value
+    return structured.check_claim(claim, limits=limits).unwrap()
+
+
+def bounded_search(claim: Claim, limit: int = 10, *, limits: ComputationLimits | None = None) -> ClaimScan:
+    if limits is None:
+        _value = _LEAN.bounded_search(claim, limit)
+        if _value is not FALLBACK:
+            return _value
+    return structured.bounded_search(claim, limit, limits=limits).unwrap()
 
 
 def continued_fraction(value: Rational | int, *, limits: ComputationLimits | None = None) -> ContinuedFraction:

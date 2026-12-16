@@ -1,0 +1,4068 @@
+{
+ "format": "mathforge-claims-adversarial",
+ "version": 1,
+ "claims": [
+  {
+   "id": "reading-001",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "-2^2 = -4",
+   "why": ""
+  },
+  {
+   "id": "reading-002",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": false,
+   "text": "-2^2 = 4",
+   "why": ""
+  },
+  {
+   "id": "reading-003",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "(-2)^2 = 4",
+   "why": ""
+  },
+  {
+   "id": "reading-004",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "-3^2 = -9",
+   "why": ""
+  },
+  {
+   "id": "reading-005",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "2^3^2 = 512",
+   "why": ""
+  },
+  {
+   "id": "reading-006",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": false,
+   "text": "2^3^2 = 64",
+   "why": ""
+  },
+  {
+   "id": "reading-007",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "2^2^3 = 256",
+   "why": ""
+  },
+  {
+   "id": "reading-008",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "7 - 3 - 2 = 2",
+   "why": ""
+  },
+  {
+   "id": "reading-009",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": false,
+   "text": "7 - 3 - 2 = 6",
+   "why": ""
+  },
+  {
+   "id": "reading-010",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "5 - -3 = 8",
+   "why": ""
+  },
+  {
+   "id": "reading-011",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "8 / 4 / 2 = 1",
+   "why": ""
+  },
+  {
+   "id": "reading-012",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": false,
+   "text": "8 / 4 / 2 = 4",
+   "why": ""
+  },
+  {
+   "id": "reading-013",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "6 / 3 * 2 = 4",
+   "why": ""
+  },
+  {
+   "id": "reading-014",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": false,
+   "text": "6 / 3 * 2 = 1",
+   "why": ""
+  },
+  {
+   "id": "reading-015",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "6 / (3 * 2) = 1",
+   "why": ""
+  },
+  {
+   "id": "reading-016",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "-7 // 2 = -4",
+   "why": ""
+  },
+  {
+   "id": "reading-017",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": false,
+   "text": "-7 // 2 = -3",
+   "why": ""
+  },
+  {
+   "id": "reading-018",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "-7 % 3 = 2",
+   "why": ""
+  },
+  {
+   "id": "reading-019",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": false,
+   "text": "-7 % 3 = -1",
+   "why": ""
+  },
+  {
+   "id": "reading-020",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "7 % -3 = -2",
+   "why": ""
+  },
+  {
+   "id": "reading-021",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "-7 % -3 = -1",
+   "why": ""
+  },
+  {
+   "id": "reading-022",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "7 mod 3 = 1",
+   "why": ""
+  },
+  {
+   "id": "reading-023",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "2 * 3 % 4 = 2",
+   "why": ""
+  },
+  {
+   "id": "reading-024",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "2 + 3 % 4 = 5",
+   "why": ""
+  },
+  {
+   "id": "reading-025",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "2 + 3 * 4 = 14",
+   "why": ""
+  },
+  {
+   "id": "reading-026",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": false,
+   "text": "2 + 3 * 4 = 20",
+   "why": ""
+  },
+  {
+   "id": "reading-027",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "7 // 2 * 2 + 7 % 2 = 7",
+   "why": ""
+  },
+  {
+   "id": "reading-028",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "not 1 = 2",
+   "why": ""
+  },
+  {
+   "id": "reading-029",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "not not 1 = 1",
+   "why": ""
+  },
+  {
+   "id": "reading-030",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "not (1 = 1 and 1 = 2)",
+   "why": ""
+  },
+  {
+   "id": "reading-031",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "1 < 2 < 3",
+   "why": ""
+  },
+  {
+   "id": "reading-032",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": false,
+   "text": "3 > 2 > 2",
+   "why": ""
+  },
+  {
+   "id": "reading-033",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "1 < 3 > 2",
+   "why": ""
+  },
+  {
+   "id": "reading-034",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "1 <= 1 < 2 = 2",
+   "why": ""
+  },
+  {
+   "id": "reading-035",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "1 = 1 and 2 = 3 or 1 = 1",
+   "why": ""
+  },
+  {
+   "id": "reading-036",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "1 = 1 or 2 = 2 and 1 = 2",
+   "why": ""
+  },
+  {
+   "id": "reading-037",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": false,
+   "text": "(1 = 1 or 2 = 2) and 1 = 2",
+   "why": ""
+  },
+  {
+   "id": "reading-038",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "1 = 2 implies 1 = 3",
+   "why": ""
+  },
+  {
+   "id": "reading-039",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "1 = 2 implies 1 = 2 implies 1 = 2",
+   "why": "implies associates to the right: F -> (F -> F) is true, (F -> F) -> F would be false"
+  },
+  {
+   "id": "reading-040",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": false,
+   "text": "1 = 1 implies 2 = 2 implies 1 = 2",
+   "why": ""
+  },
+  {
+   "id": "reading-041",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "1 = 2 and 1 = 1 implies 1 = 3",
+   "why": "and binds tighter than implies: (F and T) -> F"
+  },
+  {
+   "id": "reading-042",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "1 = 1 iff 2 = 2",
+   "why": ""
+  },
+  {
+   "id": "reading-043",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": false,
+   "text": "1 = 1 iff 1 = 2",
+   "why": ""
+  },
+  {
+   "id": "reading-044",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "1 = 2 or 1 = 1 iff 1 = 1",
+   "why": "or binds tighter than iff"
+  },
+  {
+   "id": "reading-045",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "0^0 = 1",
+   "why": ""
+  },
+  {
+   "id": "reading-046",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "0.1 + 0.2 = 0.3",
+   "why": "decimals are exact"
+  },
+  {
+   "id": "reading-047",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": false,
+   "text": "0.1 + 0.2 != 0.3",
+   "why": ""
+  },
+  {
+   "id": "reading-048",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "1/3 + 1/3 + 1/3 = 1",
+   "why": ""
+  },
+  {
+   "id": "reading-049",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "1.50 = 3/2",
+   "why": ""
+  },
+  {
+   "id": "reading-050",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "2.0 = 2",
+   "why": ""
+  },
+  {
+   "id": "reading-051",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "2^-1 = 1/2",
+   "why": ""
+  },
+  {
+   "id": "reading-052",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "10^-2 = 0.01",
+   "why": ""
+  },
+  {
+   "id": "reading-053",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": false,
+   "text": "2^-2 = -4",
+   "why": ""
+  },
+  {
+   "id": "reading-054",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "0.5^2 = 0.25",
+   "why": ""
+  },
+  {
+   "id": "reading-055",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "2 ** 10 = 1024",
+   "why": ""
+  },
+  {
+   "id": "reading-056",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "1 == 1",
+   "why": ""
+  },
+  {
+   "id": "reading-057",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "3 divides 12",
+   "why": ""
+  },
+  {
+   "id": "reading-058",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": false,
+   "text": "5 divides 12",
+   "why": ""
+  },
+  {
+   "id": "reading-059",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": false,
+   "text": "12 divides 3",
+   "why": ""
+  },
+  {
+   "id": "reading-060",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "-3 divides 12",
+   "why": ""
+  },
+  {
+   "id": "reading-061",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "0 divides 0",
+   "why": ""
+  },
+  {
+   "id": "reading-062",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": false,
+   "text": "0 divides 5",
+   "why": ""
+  },
+  {
+   "id": "reading-063",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "3 divides 2 + 4",
+   "why": "divides is a relation: its sides are whole sums"
+  },
+  {
+   "id": "reading-064",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "2 + 2 = 4 and 3 divides 9",
+   "why": ""
+  },
+  {
+   "id": "reading-065",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "abs(-5) = 5",
+   "why": ""
+  },
+  {
+   "id": "reading-066",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "min(3, 1, 2) = 1",
+   "why": ""
+  },
+  {
+   "id": "reading-067",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "max(3, 1, 2) = 3",
+   "why": ""
+  },
+  {
+   "id": "reading-068",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "floor(7/2) = 3",
+   "why": ""
+  },
+  {
+   "id": "reading-069",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "ceil(7/2) = 4",
+   "why": ""
+  },
+  {
+   "id": "reading-070",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "floor(-7/2) = -4",
+   "why": ""
+  },
+  {
+   "id": "reading-071",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "ceil(-7/2) = -3",
+   "why": ""
+  },
+  {
+   "id": "reading-072",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": false,
+   "text": "floor(-7/2) = -3",
+   "why": ""
+  },
+  {
+   "id": "reading-073",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "\u2200 n \u2208 1..10: n \u2265 1",
+   "why": ""
+  },
+  {
+   "id": "reading-074",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "\u00ac(2 \u2264 1)",
+   "why": ""
+  },
+  {
+   "id": "reading-075",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": false,
+   "text": "2 \u2260 2",
+   "why": ""
+  },
+  {
+   "id": "reading-076",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "3 \u2212 5 = \u22122",
+   "why": "U+2212 is the minus sign"
+  },
+  {
+   "id": "reading-077",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "2 \u00b7 3 = 6 \u2227 2 \u00d7 3 = 6",
+   "why": ""
+  },
+  {
+   "id": "reading-078",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "\u2203 n \u2208 1..10: n \u2223 7 \u2227 n \u2260 1",
+   "why": "n = 7"
+  },
+  {
+   "id": "reading-079",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 1..5: n != 3 or n = 3",
+   "why": ""
+  },
+  {
+   "id": "reading-080",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": false,
+   "text": "forall n in 1..5: n!=3",
+   "why": "!= without spaces is still 'not equal'"
+  },
+  {
+   "id": "reading-081",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 1..5: 1.5 < n or n = 1",
+   "why": "1..5 is a range and 1.5 a decimal"
+  },
+  {
+   "id": "reading-082",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 0..2^3 - 1: n < 8",
+   "why": "the bounds are 0 and 7"
+  },
+  {
+   "id": "reading-083",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in -3..-1: n < 0",
+   "why": ""
+  },
+  {
+   "id": "reading-084",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall a, b in 1..4: a + b = b + a",
+   "why": ""
+  },
+  {
+   "id": "reading-085",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": false,
+   "text": "forall a in 1..3, b in 1..3: a <= b",
+   "why": "a = 2, b = 1"
+  },
+  {
+   "id": "reading-086",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 1..3: n > 0 and exists m in 1..3: m > n or n = 3",
+   "why": "the body of exists runs to the end: m > n or n = 3"
+  },
+  {
+   "id": "reading-087",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": false,
+   "text": "(forall n in 1..3: n > 0) and 1 = 2",
+   "why": ""
+  },
+  {
+   "id": "reading-088",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": false,
+   "text": "forall m in 1..3: m = 2 implies 1 = 2",
+   "why": "the body of a quantifier runs to the end: m = 2 refutes it; read as (forall m: m = 2) implies 1 = 2 it would hold"
+  },
+  {
+   "id": "reading-089",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": false,
+   "text": "exists m in 1..3: m = 4 or m = 2 and 1 = 2",
+   "why": "and binds tighter than or inside the body"
+  },
+  {
+   "id": "reading-090",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "true",
+   "why": ""
+  },
+  {
+   "id": "reading-091",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": false,
+   "text": "false",
+   "why": ""
+  },
+  {
+   "id": "reading-092",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "not false and (false implies 1 = 2)",
+   "why": ""
+  },
+  {
+   "id": "reading-093",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 1..3: true",
+   "why": ""
+  },
+  {
+   "id": "reading-094",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": false,
+   "text": "exists n in 1..3: false",
+   "why": ""
+  },
+  {
+   "id": "reading-095",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "2+2=4",
+   "why": "no spaces"
+  },
+  {
+   "id": "reading-096",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 1..5:n*n>=n",
+   "why": "no spaces after the colon"
+  },
+  {
+   "id": "reading-097",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 1..3:\n\tn > 0 and\n\tn < 4",
+   "why": "line breaks and tabs are white space"
+  },
+  {
+   "id": "reading-098",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "  7   -   3   =   4  ",
+   "why": "leading and trailing white space"
+  },
+  {
+   "id": "reading-099",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "((((2))))^((3)) = 8",
+   "why": "redundant parentheses"
+  },
+  {
+   "id": "reading-100",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 1..3: (n) = n and ((n > 0))",
+   "why": ""
+  },
+  {
+   "id": "reading-101",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "2 * -3 = -6",
+   "why": "a unary minus after an operator"
+  },
+  {
+   "id": "reading-102",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "--3 = 3",
+   "why": "a double unary minus"
+  },
+  {
+   "id": "reading-103",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "-(-3)^2 = -9",
+   "why": "the power binds before the outer minus"
+  },
+  {
+   "id": "reading-104",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "2^-1^2 = 1/2",
+   "why": "the exponent is -(1^2)"
+  },
+  {
+   "id": "reading-105",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "1 - 2 * 3 = -5",
+   "why": ""
+  },
+  {
+   "id": "reading-106",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "(1 - 2) * 3 = -3",
+   "why": ""
+  },
+  {
+   "id": "reading-107",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "10 - 4 + 3 = 9",
+   "why": "left to right"
+  },
+  {
+   "id": "reading-108",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": false,
+   "text": "10 - (4 + 3) = 9",
+   "why": ""
+  },
+  {
+   "id": "reading-109",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "100 // 7 // 2 = 7",
+   "why": "left to right"
+  },
+  {
+   "id": "reading-110",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "100 % 7 % 2 = 0",
+   "why": "left to right"
+  },
+  {
+   "id": "reading-111",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "2 * 3 ^ 2 = 18",
+   "why": ""
+  },
+  {
+   "id": "reading-112",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "1 / 2 ^ 2 = 0.25",
+   "why": ""
+  },
+  {
+   "id": "reading-113",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "1 / 2 * 4 = 2",
+   "why": "left to right, not 1 / 8"
+  },
+  {
+   "id": "reading-114",
+   "group": "reading",
+   "decide": "wave1",
+   "truth": true,
+   "text": "abs(-3) + abs(3) = 6 and min(-1, -2) = -2 and max(-1, -2) = -1",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-001",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "2^10 = 1024",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-002",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "2^64 = 18446744073709551616",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-003",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": false,
+   "text": "2^64 = 18446744073709551615",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-004",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "factorial(20) = 2432902008176640000",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-005",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": false,
+   "text": "factorial(20) = 2432902008176640001",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-006",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "factorial(0) = 1",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-007",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "factorial(25) % 10^6 = 0",
+   "why": "25! ends in six zeros"
+  },
+  {
+   "id": "arithmetic-008",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": false,
+   "text": "factorial(24) % 10^5 = 0",
+   "why": "24! ends in four zeros"
+  },
+  {
+   "id": "arithmetic-009",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "binomial(50, 25) = 126410606437752",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-010",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": false,
+   "text": "binomial(50, 25) = 126410606437751",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-011",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "binomial(5, 7) = 0",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-012",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "binomial(5, -1) = 0",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-013",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "binomial(0, 0) = 1",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-014",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "gcd(2^40 - 1, 2^24 - 1) = 2^8 - 1",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-015",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "gcd(0, 0) = 0",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-016",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "gcd(0, 5) = 5",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-017",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "gcd(-4, 6) = 2",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-018",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": false,
+   "text": "gcd(-4, 6) = -2",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-019",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "gcd(12, 18, 24) = 6",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-020",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "lcm(4, 6) = 12",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-021",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "lcm(0, 5) = 0",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-022",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "lcm(-4, 6) = 12",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-023",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "lcm(2, 3, 4) = 12",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-024",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "13 divides 2^12 - 1",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-025",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": false,
+   "text": "11 divides 2^12 - 1",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-026",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "641 divides 2^32 + 1",
+   "why": "Euler's factor of the fifth Fermat number"
+  },
+  {
+   "id": "arithmetic-027",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "congruent(2^10, 1, 11)",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-028",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": false,
+   "text": "congruent(17, 5, 0)",
+   "why": "modulo 0 is equality"
+  },
+  {
+   "id": "arithmetic-029",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "congruent(5, 5, 0)",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-030",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "congruent(-1, 6, 7)",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-031",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "is_prime(2^31 - 1)",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-032",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": false,
+   "text": "is_prime(2^32 + 1)",
+   "why": "641 * 6700417"
+  },
+  {
+   "id": "arithmetic-033",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": false,
+   "text": "is_prime(561)",
+   "why": "the Carmichael number 3 * 11 * 17"
+  },
+  {
+   "id": "arithmetic-034",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": false,
+   "text": "is_prime(1)",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-035",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": false,
+   "text": "is_prime(0)",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-036",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "is_prime(2)",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-037",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": false,
+   "text": "is_prime(-7)",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-038",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "is_prime(1000000007)",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-039",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "is_prime(1000000009)",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-040",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": false,
+   "text": "is_prime(1000000011)",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-041",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "is_prime(2^61 - 1)",
+   "why": "the Mersenne prime M61"
+  },
+  {
+   "id": "arithmetic-042",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": false,
+   "text": "is_prime(2^67 - 1)",
+   "why": "193707721 * 761838257287 (Cole, 1903)"
+  },
+  {
+   "id": "arithmetic-043",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": false,
+   "text": "is_prime(2047)",
+   "why": "23 * 89, a strong pseudoprime to base 2"
+  },
+  {
+   "id": "arithmetic-044",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": false,
+   "text": "is_prime(3215031751)",
+   "why": "151 * 751 * 28351, a strong pseudoprime to bases 2, 3, 5 and 7"
+  },
+  {
+   "id": "arithmetic-045",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": false,
+   "text": "is_prime(341550071728321)",
+   "why": "10670053 * 32010157, a strong pseudoprime to the bases 2 to 17"
+  },
+  {
+   "id": "arithmetic-046",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": false,
+   "text": "is_prime(3825123056546413051)",
+   "why": "149491 * 747451 * 34233211, a strong pseudoprime to the nine bases 2 to 23"
+  },
+  {
+   "id": "arithmetic-047",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": false,
+   "text": "is_prime(318665857834031151167461)",
+   "why": "399165290221 * 798330580441, a strong pseudoprime to the twelve bases 2 to 37"
+  },
+  {
+   "id": "arithmetic-048",
+   "group": "arithmetic",
+   "decide": "never",
+   "truth": false,
+   "text": "is_prime(3317044064679887385961981)",
+   "why": "1287836182261 * 2575672364521, a strong pseudoprime to all thirteen bases 2 to 41: the bound from which the deterministic test no longer proves anything"
+  },
+  {
+   "id": "arithmetic-049",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "is_square(152415787532388367501905199875019052100)",
+   "why": "12345678901234567890 squared"
+  },
+  {
+   "id": "arithmetic-050",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": false,
+   "text": "is_square(152415787532388367501905199875019052101)",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-051",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": false,
+   "text": "is_square(-4)",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-052",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "is_square(0)",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-053",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "is_even(0)",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-054",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "is_odd(-3)",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-055",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": false,
+   "text": "is_even(-3)",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-056",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "is_integer(6/3)",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-057",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": false,
+   "text": "is_integer(7/2)",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-058",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "1000003^3 = 1000009000027000027",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-059",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "1000003^2 = 1000006000009",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-060",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "(2^127 - 1) % 3 = 1",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-061",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "3^200 > 2^300",
+   "why": "9^100 against 8^100"
+  },
+  {
+   "id": "arithmetic-062",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": false,
+   "text": "2^300 > 3^200",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-063",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "99^100 > 100^99",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-064",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "2^100 % 1000000007 = 976371285",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-065",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": false,
+   "text": "355/113 > 22/7",
+   "why": ""
+  },
+  {
+   "id": "arithmetic-066",
+   "group": "arithmetic",
+   "decide": "wave1",
+   "truth": true,
+   "text": "355/113 - 3.1415926 < 0.0000004",
+   "why": ""
+  },
+  {
+   "id": "bounded-001",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 0..39: is_prime(n^2 + n + 41)",
+   "why": "Euler's polynomial"
+  },
+  {
+   "id": "bounded-002",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": false,
+   "text": "forall n in 0..40: is_prime(n^2 + n + 41)",
+   "why": "n = 40: 1681 = 41^2"
+  },
+  {
+   "id": "bounded-003",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 0..79: is_prime(n^2 - 79*n + 1601)",
+   "why": ""
+  },
+  {
+   "id": "bounded-004",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": false,
+   "text": "forall n in 0..80: is_prime(n^2 - 79*n + 1601)",
+   "why": "n = 80: 1681"
+  },
+  {
+   "id": "bounded-005",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 1..40: is_prime(n^2 - n + 41)",
+   "why": ""
+  },
+  {
+   "id": "bounded-006",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": false,
+   "text": "forall n in 1..41: is_prime(n^2 - n + 41)",
+   "why": "n = 41"
+  },
+  {
+   "id": "bounded-007",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 1..1000: 2^n % n != 1",
+   "why": ""
+  },
+  {
+   "id": "bounded-008",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 2..340: (2^n - 2) % n = 0 implies is_prime(n)",
+   "why": ""
+  },
+  {
+   "id": "bounded-009",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": false,
+   "text": "forall n in 2..341: (2^n - 2) % n = 0 implies is_prime(n)",
+   "why": "341 = 11 * 31 is a pseudoprime"
+  },
+  {
+   "id": "bounded-010",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": false,
+   "text": "forall n in 1..50: 2^n >= n^2",
+   "why": "n = 3"
+  },
+  {
+   "id": "bounded-011",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 4..50: 2^n >= n^2",
+   "why": ""
+  },
+  {
+   "id": "bounded-012",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": false,
+   "text": "forall n in 4..50: 2^n > n^2",
+   "why": "n = 4"
+  },
+  {
+   "id": "bounded-013",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 1..100: n^2 < 2^n or n < 5",
+   "why": ""
+  },
+  {
+   "id": "bounded-014",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": false,
+   "text": "forall n in 1..30: factorial(n) % (n + 1) = 0 or is_prime(n + 1)",
+   "why": "n = 3: 6 % 4 = 2 and 4 is composite"
+  },
+  {
+   "id": "bounded-015",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 4..30: factorial(n) % (n + 1) = 0 or is_prime(n + 1)",
+   "why": ""
+  },
+  {
+   "id": "bounded-016",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 2..60: is_prime(n) iff (factorial(n - 1) + 1) % n = 0",
+   "why": "Wilson's theorem"
+  },
+  {
+   "id": "bounded-017",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 1..200: not is_square(991*n^2 + 1)",
+   "why": ""
+  },
+  {
+   "id": "bounded-018",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 1..100: n^3 - n = (n - 1) * n * (n + 1)",
+   "why": ""
+  },
+  {
+   "id": "bounded-019",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in -50..50: n^2 >= n",
+   "why": ""
+  },
+  {
+   "id": "bounded-020",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": false,
+   "text": "forall n in -5..5: n^3 >= 0",
+   "why": ""
+  },
+  {
+   "id": "bounded-021",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall a in 1..30, b in 1..30: gcd(a, b) * lcm(a, b) = a * b",
+   "why": ""
+  },
+  {
+   "id": "bounded-022",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall a in -10..10, b in -10..10: (a + b)^2 = a^2 + 2*a*b + b^2",
+   "why": ""
+  },
+  {
+   "id": "bounded-023",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": false,
+   "text": "forall a in 0..3, b in 0..3: (a + b)^2 = a^2 + b^2",
+   "why": "a = b = 1"
+  },
+  {
+   "id": "bounded-024",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall a in 0..5, b in 0..0: (a + b)^2 = a^2 + b^2",
+   "why": "true on this range though no identity"
+  },
+  {
+   "id": "bounded-025",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 0..1: n^2 = n",
+   "why": "true on this range though no identity"
+  },
+  {
+   "id": "bounded-026",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 0..2: n^3 - 3*n^2 + 2*n = 0",
+   "why": "n (n - 1) (n - 2)"
+  },
+  {
+   "id": "bounded-027",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": false,
+   "text": "forall n in 0..3: n^3 - 3*n^2 + 2*n = 0",
+   "why": "n = 3"
+  },
+  {
+   "id": "bounded-028",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall a in 1..30, p in 2..30: is_prime(p) implies (a^p - a) % p = 0",
+   "why": "Fermat's little theorem"
+  },
+  {
+   "id": "bounded-029",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 2..200: exists p in 2..400: is_prime(p) and is_prime(2*n - p)",
+   "why": "Goldbach up to 400"
+  },
+  {
+   "id": "bounded-030",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall p in 1..200: (is_prime(p) and p % 4 = 1) implies (exists a in 1..15: exists b in 1..15: a^2 + b^2 = p)",
+   "why": "Fermat's theorem on sums of two squares"
+  },
+  {
+   "id": "bounded-031",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": false,
+   "text": "forall p in 1..200: (is_prime(p) and p % 4 = 3) implies (exists a in 1..15: exists b in 1..15: a^2 + b^2 = p)",
+   "why": "p = 3"
+  },
+  {
+   "id": "bounded-032",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "exists n in 1..100: n^2 + n + 41 = 1681",
+   "why": "n = 40"
+  },
+  {
+   "id": "bounded-033",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": false,
+   "text": "exists n in 1..39: n^2 + n + 41 = 1681",
+   "why": ""
+  },
+  {
+   "id": "bounded-034",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "exists a in 1..20, b in 1..20: a^2 + b^2 = 5^2",
+   "why": "3 and 4"
+  },
+  {
+   "id": "bounded-035",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": false,
+   "text": "exists a in 1..20, b in 1..20: a^2 + b^2 = 7^2",
+   "why": ""
+  },
+  {
+   "id": "bounded-036",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": false,
+   "text": "exists x in 1..12, y in 1..12, z in 1..12: x^3 + y^3 = z^3",
+   "why": ""
+  },
+  {
+   "id": "bounded-037",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "exists a in 1..12, b in 1..12, c in 1..12, d in 1..12: a^3 + b^3 = c^3 + d^3 and a < b and c < d and a < c",
+   "why": "1729 = 1^3 + 12^3 = 9^3 + 10^3"
+  },
+  {
+   "id": "bounded-038",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": false,
+   "text": "exists a in 1..11, b in 1..11, c in 1..11, d in 1..11: a^3 + b^3 = c^3 + d^3 and a < b and c < d and a < c",
+   "why": ""
+  },
+  {
+   "id": "bounded-039",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 1..100: exists k in 0..7: n % 2^k = 0 and n // 2^k % 2 = 1",
+   "why": ""
+  },
+  {
+   "id": "bounded-040",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": false,
+   "text": "forall a in 1..20: exists b in 1..20: (a * b) % 21 = 1",
+   "why": "a = 3 has no inverse modulo 21"
+  },
+  {
+   "id": "bounded-041",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall a in 1..22: exists b in 1..22: (a * b) % 23 = 1",
+   "why": ""
+  },
+  {
+   "id": "bounded-042",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "exists a in 1..20: forall b in 1..20: (a * b) % 21 != 1",
+   "why": "a = 3"
+  },
+  {
+   "id": "bounded-043",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": false,
+   "text": "exists a in 1..22: forall b in 1..22: (a * b) % 23 != 1",
+   "why": ""
+  },
+  {
+   "id": "bounded-044",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 5..1: 1 = 0",
+   "why": "an empty range"
+  },
+  {
+   "id": "bounded-045",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": false,
+   "text": "exists n in 5..1: 1 = 1",
+   "why": "an empty range"
+  },
+  {
+   "id": "bounded-046",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 3..3: n = 3",
+   "why": ""
+  },
+  {
+   "id": "bounded-047",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": false,
+   "text": "exists n in 3..3: n = 4",
+   "why": ""
+  },
+  {
+   "id": "bounded-048",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 1..0: exists m in 1..0: 1 = 1",
+   "why": "the outer range is empty"
+  },
+  {
+   "id": "bounded-049",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": false,
+   "text": "forall n in 1..10: exists m in 1..0: 1 = 1",
+   "why": "the inner range is empty"
+  },
+  {
+   "id": "bounded-050",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 0..10: n != 0 implies n / n = 1",
+   "why": "the guard keeps 0 / 0 from being evaluated"
+  },
+  {
+   "id": "bounded-051",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 0..10: n = 0 or 10 % n >= 0",
+   "why": ""
+  },
+  {
+   "id": "bounded-052",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in -3..3: n = 0 or (6 // n) * n + 6 % n = 6",
+   "why": ""
+  },
+  {
+   "id": "bounded-053",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": false,
+   "text": "forall n in 1..5: 1 = 1 and 1 / (n - 3) > 0",
+   "why": "n = 1 is defined and false; the undefined point n = 3 is never reached"
+  },
+  {
+   "id": "bounded-054",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": false,
+   "text": "forall n in -1..10: n / n = 2",
+   "why": "n = -1 is defined and false; n = 0 is never reached"
+  },
+  {
+   "id": "bounded-055",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "exists n in 4..9: 1 / (n - 3) = 1",
+   "why": "n = 4"
+  },
+  {
+   "id": "bounded-056",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 1..12: (n^2 + n) / 2 = n * (n + 1) / 2 and is_integer(n * (n + 1) / 2)",
+   "why": ""
+  },
+  {
+   "id": "bounded-057",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 1..60: binomial(2*n, n) % 2 = 0",
+   "why": "the central binomial coefficient is even for n >= 1"
+  },
+  {
+   "id": "bounded-058",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": false,
+   "text": "forall n in 0..60: binomial(2*n, n) % 2 = 0",
+   "why": "n = 0"
+  },
+  {
+   "id": "bounded-059",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 1..500: gcd(n, n + 1) = 1",
+   "why": ""
+  },
+  {
+   "id": "bounded-060",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": false,
+   "text": "forall n in 1..500: gcd(n, n + 2) = 1",
+   "why": "n = 2"
+  },
+  {
+   "id": "bounded-061",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 1..300: is_prime(n) implies (n = 2 or is_odd(n))",
+   "why": ""
+  },
+  {
+   "id": "bounded-062",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": false,
+   "text": "forall n in 1..300: is_odd(n) implies is_prime(n) or n % 3 = 0 or n % 5 = 0 or n % 7 = 0 or n = 1",
+   "why": "n = 121"
+  },
+  {
+   "id": "bounded-063",
+   "group": "bounded",
+   "decide": "wave1",
+   "truth": true,
+   "text": "forall n in 1..120: is_odd(n) implies is_prime(n) or n % 3 = 0 or n % 5 = 0 or n % 7 = 0 or n = 1",
+   "why": ""
+  },
+  {
+   "id": "undefined-001",
+   "group": "undefined",
+   "decide": "wave1",
+   "truth": null,
+   "text": "1 / 0 = 1",
+   "why": "division by zero"
+  },
+  {
+   "id": "undefined-002",
+   "group": "undefined",
+   "decide": "wave1",
+   "truth": null,
+   "text": "5 % 0 = 0",
+   "why": "modulo zero"
+  },
+  {
+   "id": "undefined-003",
+   "group": "undefined",
+   "decide": "wave1",
+   "truth": null,
+   "text": "5 // 0 = 0",
+   "why": "floor division by zero"
+  },
+  {
+   "id": "undefined-004",
+   "group": "undefined",
+   "decide": "wave1",
+   "truth": null,
+   "text": "0^-1 = 0",
+   "why": "a negative power of zero"
+  },
+  {
+   "id": "undefined-005",
+   "group": "undefined",
+   "decide": "wave1",
+   "truth": null,
+   "text": "2^(1/2) = 1",
+   "why": "an exponent that is no integer"
+  },
+  {
+   "id": "undefined-006",
+   "group": "undefined",
+   "decide": "wave1",
+   "truth": null,
+   "text": "factorial(-1) = 1",
+   "why": "the factorial of a negative integer"
+  },
+  {
+   "id": "undefined-007",
+   "group": "undefined",
+   "decide": "wave1",
+   "truth": null,
+   "text": "factorial(1/2) = 1",
+   "why": "the factorial of a non-integer"
+  },
+  {
+   "id": "undefined-008",
+   "group": "undefined",
+   "decide": "wave1",
+   "truth": null,
+   "text": "binomial(-1, 0) = 1",
+   "why": "a binomial coefficient with a negative upper argument"
+  },
+  {
+   "id": "undefined-009",
+   "group": "undefined",
+   "decide": "wave1",
+   "truth": null,
+   "text": "(1/2) % 2 = 0",
+   "why": "the remainder of a non-integer"
+  },
+  {
+   "id": "undefined-010",
+   "group": "undefined",
+   "decide": "wave1",
+   "truth": null,
+   "text": "gcd(1/2, 3) = 1",
+   "why": "the gcd of a non-integer"
+  },
+  {
+   "id": "undefined-011",
+   "group": "undefined",
+   "decide": "wave1",
+   "truth": null,
+   "text": "is_prime(1/2)",
+   "why": "primality of a non-integer"
+  },
+  {
+   "id": "undefined-012",
+   "group": "undefined",
+   "decide": "wave1",
+   "truth": null,
+   "text": "is_even(1/2)",
+   "why": "parity of a non-integer"
+  },
+  {
+   "id": "undefined-013",
+   "group": "undefined",
+   "decide": "wave1",
+   "truth": null,
+   "text": "2 divides 1/2",
+   "why": "divisibility of a non-integer"
+  },
+  {
+   "id": "undefined-014",
+   "group": "undefined",
+   "decide": "wave1",
+   "truth": null,
+   "text": "forall n in 0..10: n / n = 1",
+   "why": "n = 0 is the first point"
+  },
+  {
+   "id": "undefined-015",
+   "group": "undefined",
+   "decide": "wave1",
+   "truth": null,
+   "text": "forall n in 3..5: 1 / (n - 3) > 0",
+   "why": "n = 3 is the first point"
+  },
+  {
+   "id": "undefined-016",
+   "group": "undefined",
+   "decide": "wave1",
+   "truth": null,
+   "text": "exists n in 1..5: 1 / (n - 3) = 1",
+   "why": "n = 1 and n = 2 are false, then n = 3 is undefined before n = 4 is reached"
+  },
+  {
+   "id": "undefined-017",
+   "group": "undefined",
+   "decide": "wave1",
+   "truth": null,
+   "text": "1 / 0 = 1 or 1 = 1",
+   "why": "the left side is evaluated first"
+  },
+  {
+   "id": "undefined-018",
+   "group": "undefined",
+   "decide": "wave1",
+   "truth": null,
+   "text": "1 = 1 and 1 / 0 = 1",
+   "why": "the left side is true, so the right side is evaluated"
+  },
+  {
+   "id": "undefined-019",
+   "group": "undefined",
+   "decide": "wave1",
+   "truth": null,
+   "text": "forall n in 1..3: exists m in 0..2: n % m = 0",
+   "why": "m = 0 is the first inner point"
+  },
+  {
+   "id": "undefined-020",
+   "group": "undefined",
+   "decide": "wave1",
+   "truth": true,
+   "text": "1 = 1 or 1 / 0 = 1",
+   "why": "short circuit: the right side is not evaluated"
+  },
+  {
+   "id": "undefined-021",
+   "group": "undefined",
+   "decide": "wave1",
+   "truth": false,
+   "text": "1 = 2 and 1 / 0 = 1",
+   "why": "short circuit"
+  },
+  {
+   "id": "undefined-022",
+   "group": "undefined",
+   "decide": "wave1",
+   "truth": true,
+   "text": "1 = 2 implies 1 / 0 = 1",
+   "why": "short circuit"
+  },
+  {
+   "id": "identity-001",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": true,
+   "text": "(a + b)^2 = a^2 + 2*a*b + b^2",
+   "why": "expansion; free variables are closed over R"
+  },
+  {
+   "id": "identity-002",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": false,
+   "text": "(a + b)^2 = a^2 + b^2",
+   "why": "a = b = 1"
+  },
+  {
+   "id": "identity-003",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall a in R, b in R: (a - b)^3 = a^3 - 3*a^2*b + 3*a*b^2 - b^3",
+   "why": "expansion"
+  },
+  {
+   "id": "identity-004",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall a in R, b in R: (a - b)^3 = a^3 - 3*a^2*b - 3*a*b^2 - b^3",
+   "why": "a = 2, b = 1: 1 against -5"
+  },
+  {
+   "id": "identity-005",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": true,
+   "text": "a^4 + 4*b^4 = (a^2 + 2*b^2 + 2*a*b) * (a^2 + 2*b^2 - 2*a*b)",
+   "why": "Sophie Germain's identity"
+  },
+  {
+   "id": "identity-006",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": true,
+   "text": "(a^2 + b^2) * (c^2 + d^2) = (a*c - b*d)^2 + (a*d + b*c)^2",
+   "why": "Brahmagupta's identity"
+  },
+  {
+   "id": "identity-007",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": false,
+   "text": "(a^2 + b^2) * (c^2 + d^2) = (a*c + b*d)^2 + (a*d + b*c)^2",
+   "why": "a = b = c = d = 1: 4 against 8"
+  },
+  {
+   "id": "identity-008",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": true,
+   "text": "x^5 - x = x * (x - 1) * (x + 1) * (x^2 + 1)",
+   "why": "factorization"
+  },
+  {
+   "id": "identity-009",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": true,
+   "text": "(x + 1)^5 = x^5 + 5*x^4 + 10*x^3 + 10*x^2 + 5*x + 1",
+   "why": "binomial theorem"
+  },
+  {
+   "id": "identity-010",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": false,
+   "text": "(x + 1)^5 = x^5 + 5*x^4 + 10*x^3 + 9*x^2 + 5*x + 1",
+   "why": "x = 1: 32 against 31"
+  },
+  {
+   "id": "identity-011",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": true,
+   "text": "(x/2 + 1/3)^2 = x^2/4 + x/3 + 1/9",
+   "why": "expansion with rational coefficients"
+  },
+  {
+   "id": "identity-012",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": false,
+   "text": "(x/2 + 1/3)^2 = x^2/4 + x/3 + 1/6",
+   "why": "x = 0: 1/9 against 1/6"
+  },
+  {
+   "id": "identity-013",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in Q: (x + 0.5)^2 = x^2 + x + 0.25",
+   "why": "expansion"
+  },
+  {
+   "id": "identity-014",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: (n + 1)^3 - n^3 = 3*n^2 + 3*n + 1",
+   "why": "expansion"
+  },
+  {
+   "id": "identity-015",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall n in N: n^2 = n",
+   "why": "n = 2"
+  },
+  {
+   "id": "identity-016",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in R: x^2 = x",
+   "why": "x = 2"
+  },
+  {
+   "id": "identity-017",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall a in Z, b in Z: a^3 + b^3 = (a + b) * (a^2 - a*b + b^2)",
+   "why": "factorization"
+  },
+  {
+   "id": "identity-018",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall a in Z, b in Z: a^3 - b^3 = (a - b) * (a^2 - a*b + b^2)",
+   "why": "a = 2, b = 1: 7 against 3"
+  },
+  {
+   "id": "identity-019",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: (x^2 + 1)^2 - (x^2 - 1)^2 = 4*x^2",
+   "why": "difference of squares"
+  },
+  {
+   "id": "identity-020",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in R: (x^2 + 1)^2 - (x^2 - 1)^2 = 4*x",
+   "why": "x = 2: 16 against 8"
+  },
+  {
+   "id": "identity-021",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R, y in R: (x + y) * (x - y) = x^2 - y^2",
+   "why": "difference of squares"
+  },
+  {
+   "id": "identity-022",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: x^3 - 6*x^2 + 11*x - 6 = (x - 1) * (x - 2) * (x - 3)",
+   "why": "factorization"
+  },
+  {
+   "id": "identity-023",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in R: x^3 - 6*x^2 + 11*x - 6 = (x - 1) * (x - 2) * (x - 4)",
+   "why": "x = 0: -6 against -8"
+  },
+  {
+   "id": "identity-024",
+   "group": "identity",
+   "decide": "never",
+   "truth": true,
+   "text": "(a1^2 + a2^2 + a3^2 + a4^2) * (b1^2 + b2^2 + b3^2 + b4^2) = (a1*b1 - a2*b2 - a3*b3 - a4*b4)^2 + (a1*b2 + a2*b1 + a3*b4 - a4*b3)^2 + (a1*b3 - a2*b4 + a3*b1 + a4*b2)^2 + (a1*b4 + a2*b3 - a3*b2 + a4*b1)^2",
+   "why": "Euler's four-square identity (eight variables)"
+  },
+  {
+   "id": "real-001",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in R: x^2 >= x",
+   "why": "x = 1/2"
+  },
+  {
+   "id": "real-002",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: x^2 - 2*x + 1 >= 0",
+   "why": "(x - 1)^2"
+  },
+  {
+   "id": "real-003",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in R: x^2 - 2*x + 1 > 0",
+   "why": "x = 1"
+  },
+  {
+   "id": "real-004",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in R: x^2 + 1 > 2*x",
+   "why": "x = 1"
+  },
+  {
+   "id": "real-005",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: x^2 + 1 >= 2*x",
+   "why": "(x - 1)^2 >= 0"
+  },
+  {
+   "id": "real-006",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: x^4 - 4*x^3 + 6*x^2 - 4*x + 1 >= 0",
+   "why": "(x - 1)^4"
+  },
+  {
+   "id": "real-007",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in R: x^3 >= x",
+   "why": "x = 1/2"
+  },
+  {
+   "id": "real-008",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: x^4 + 1 > x^2",
+   "why": "(x^2 - 1/2)^2 + 3/4"
+  },
+  {
+   "id": "real-009",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: x^4 + x + 0.4725 > 0",
+   "why": "the minimum of x^4 + x is -(3/4) * 4^(-1/3) = -0.47247039..., at x = -4^(-1/3)"
+  },
+  {
+   "id": "real-010",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in R: x^4 + x + 0.4724 > 0",
+   "why": "x = -0.63: 0.15752961 - 0.63 + 0.4724 < 0"
+  },
+  {
+   "id": "real-011",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: x^2 - 2*x + 1.0000001 > 0",
+   "why": "the discriminant 4 - 4.0000004 is negative"
+  },
+  {
+   "id": "real-012",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in R: x^2 - 2*x + 0.9999999 > 0",
+   "why": "x = 1"
+  },
+  {
+   "id": "real-013",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "exists x in R: x^2 = 2",
+   "why": "the square root of 2: x^2 - 2 changes sign between 1 and 2"
+  },
+  {
+   "id": "real-014",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "exists x in Q: x^2 = 2",
+   "why": "the square root of 2 is irrational: x^2 - 2 has no rational root"
+  },
+  {
+   "id": "real-015",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in Q: x^2 != 2",
+   "why": "the square root of 2 is irrational"
+  },
+  {
+   "id": "real-016",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in R: x^2 != 2",
+   "why": "x = the square root of 2"
+  },
+  {
+   "id": "real-017",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "exists x in Q: x^2 = 2.25",
+   "why": "x = 3/2"
+  },
+  {
+   "id": "real-018",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "exists x in R: x^2 + 1 = 0",
+   "why": "x^2 + 1 >= 1"
+  },
+  {
+   "id": "real-019",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "exists x in R: x^3 - 2*x + 2 = 0",
+   "why": "odd degree: negative at -2 (-2), positive at 0 (2)"
+  },
+  {
+   "id": "real-020",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "exists x in Q: x^3 - 2*x + 2 = 0",
+   "why": "the rational root candidates 1, -1, 2, -2 give 1, 3, 6, -2"
+  },
+  {
+   "id": "real-021",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "exists x in R: x^5 - x - 1 = 0",
+   "why": "odd degree: -1 at 0 and 29 at 2"
+  },
+  {
+   "id": "real-022",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "exists x in Q: x^5 - x - 1 = 0",
+   "why": "the rational root candidates 1 and -1 give -1 and -1"
+  },
+  {
+   "id": "real-023",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: x > 0 implies x^2 > 0",
+   "why": "a product of positives"
+  },
+  {
+   "id": "real-024",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in R: x^2 > 4 implies x > 2",
+   "why": "x = -3"
+  },
+  {
+   "id": "real-025",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: x > 2 implies x^2 > 4",
+   "why": "squaring is increasing on the positives"
+  },
+  {
+   "id": "real-026",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: (0 <= x and x <= 1) implies x^2 <= x",
+   "why": "x (x - 1) <= 0 on [0, 1]"
+  },
+  {
+   "id": "real-027",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in R: 0 <= x implies x^2 <= x",
+   "why": "x = 2"
+  },
+  {
+   "id": "real-028",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: x^3 - 3*x + 2 >= 0 or x < -2",
+   "why": "x^3 - 3x + 2 = (x - 1)^2 (x + 2)"
+  },
+  {
+   "id": "real-029",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in R: x^3 - 3*x + 2 > 0 or x < -2",
+   "why": "x = 1"
+  },
+  {
+   "id": "real-030",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "exists x in R: x^2 < 0",
+   "why": "squares are nonnegative"
+  },
+  {
+   "id": "real-031",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "exists x in R: x^2 <= 0",
+   "why": "x = 0"
+  },
+  {
+   "id": "real-032",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in R: x^2 > 0",
+   "why": "x = 0"
+  },
+  {
+   "id": "real-033",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: x != 0 implies x^2 > 0",
+   "why": "a nonzero square is positive"
+  },
+  {
+   "id": "real-034",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: x^2 - 5*x + 6 > 0 or (2 <= x and x <= 3)",
+   "why": "(x - 2) (x - 3)"
+  },
+  {
+   "id": "real-035",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in R: x^2 - 5*x + 6 > 0 or (2 < x and x < 3)",
+   "why": "x = 2"
+  },
+  {
+   "id": "real-036",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in R: x^6 - 3*x^4 + 3*x^2 - 1 >= 0",
+   "why": "x = 0: (x^2 - 1)^3 = -1"
+  },
+  {
+   "id": "real-037",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: x^6 - 3*x^4 + 3*x^2 - 1 >= 0 or x^2 < 1",
+   "why": "(x^2 - 1)^3"
+  },
+  {
+   "id": "real-038",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in R: 2*x^2 - 3*x + 1 >= 0",
+   "why": "x = 3/4: -1/8"
+  },
+  {
+   "id": "real-039",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in Q: 2*x^2 - 3*x + 1 >= 0",
+   "why": "x = 3/4: -1/8"
+  },
+  {
+   "id": "real-040",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: x^2 - 2 != 0 or x^2 = 2",
+   "why": "a tautology whose atoms vanish at irrational points"
+  },
+  {
+   "id": "real-041",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in Q: x^3 != 2",
+   "why": "the cube root of 2 is irrational"
+  },
+  {
+   "id": "real-042",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in Q: x^3 != 3.375",
+   "why": "x = 3/2"
+  },
+  {
+   "id": "real-043",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: x^2 >= 2 or x < 1.5",
+   "why": "x^2 < 2 forces |x| < 1.4143 < 1.5"
+  },
+  {
+   "id": "real-044",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in R: x^2 >= 2 or x < 1.4",
+   "why": "x = 1.41: 1.9881 < 2"
+  },
+  {
+   "id": "integer-001",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: n^2 >= n",
+   "why": "n (n - 1) >= 0 at every integer"
+  },
+  {
+   "id": "integer-002",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in N: n^3 >= n^2",
+   "why": "n^2 (n - 1) >= 0 for n >= 0 except between 0 and 1"
+  },
+  {
+   "id": "integer-003",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall n in Z: n^3 >= n^2",
+   "why": "n = -1"
+  },
+  {
+   "id": "integer-004",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: n^2 + n + 41 > 0",
+   "why": "negative discriminant"
+  },
+  {
+   "id": "integer-005",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in N: n^2 - 10*n + 26 > 0",
+   "why": "(n - 5)^2 + 1"
+  },
+  {
+   "id": "integer-006",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall n in N: n^2 - 10*n + 25 > 0",
+   "why": "n = 5"
+  },
+  {
+   "id": "integer-007",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: 2*n^2 - 3*n + 1 >= 0",
+   "why": "negative only between the roots 1/2 and 1, where no integer lies (false over R)"
+  },
+  {
+   "id": "integer-008",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall n in Z: 4*n^2 - 8*n + 3 > 0",
+   "why": "n = 1: -1"
+  },
+  {
+   "id": "integer-009",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: (n * (n + 1)) % 2 = 0",
+   "why": "one of two neighbours is even"
+  },
+  {
+   "id": "integer-010",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: n^2 % 4 = 0 or n^2 % 4 = 1",
+   "why": "squares modulo 4"
+  },
+  {
+   "id": "integer-011",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: n^2 % 3 != 2",
+   "why": "squares modulo 3"
+  },
+  {
+   "id": "integer-012",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: n^3 % 9 = 0 or n^3 % 9 = 1 or n^3 % 9 = 8",
+   "why": "cubes modulo 9"
+  },
+  {
+   "id": "integer-013",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: 6 divides n^3 - n",
+   "why": "three neighbours"
+  },
+  {
+   "id": "integer-014",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: 30 divides n^5 - n",
+   "why": "Fermat for 2, 3 and 5"
+  },
+  {
+   "id": "integer-015",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: 12 divides n^4 - n^2",
+   "why": "n^2 (n - 1) (n + 1)"
+  },
+  {
+   "id": "integer-016",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall n in Z: 24 divides n^4 - n^2",
+   "why": "n = 2: 12"
+  },
+  {
+   "id": "integer-017",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: n^7 % 7 = n % 7",
+   "why": "Fermat's little theorem"
+  },
+  {
+   "id": "integer-018",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall n in Z: n^4 % 4 = n % 4",
+   "why": "n = 2"
+  },
+  {
+   "id": "integer-019",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in N: (n^2 + n + 1) % 2 = 1",
+   "why": "n^2 + n is even"
+  },
+  {
+   "id": "integer-020",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: n % 2 = 1 implies n^2 % 8 = 1",
+   "why": "odd squares modulo 8"
+  },
+  {
+   "id": "integer-021",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall n in Z: n % 2 = 1 implies n^2 % 16 = 1",
+   "why": "n = 3"
+  },
+  {
+   "id": "integer-022",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: n % 3 = 0 or n^2 % 3 = 1",
+   "why": "squares modulo 3"
+  },
+  {
+   "id": "integer-023",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: is_even(n) or is_odd(n)",
+   "why": "parity"
+  },
+  {
+   "id": "integer-024",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: is_even(n^2 + n)",
+   "why": "n (n + 1)"
+  },
+  {
+   "id": "integer-025",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: congruent(n^5, n, 5)",
+   "why": "Fermat's little theorem"
+  },
+  {
+   "id": "integer-026",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall n in Z: congruent(n^4, 1, 5)",
+   "why": "n = 0"
+  },
+  {
+   "id": "integer-027",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: n % 5 != 0 implies congruent(n^4, 1, 5)",
+   "why": "Fermat's little theorem"
+  },
+  {
+   "id": "integer-028",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "exists n in Z: n^2 = 2",
+   "why": "1 < 2 < 4"
+  },
+  {
+   "id": "integer-029",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "exists n in Z: n^2 - 5*n + 6 = 0",
+   "why": "n = 2"
+  },
+  {
+   "id": "integer-030",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "exists n in N: n^2 + n + 41 = 1681",
+   "why": "n = 40"
+  },
+  {
+   "id": "integer-031",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "exists n in Z: 2*n = 1",
+   "why": "1 is odd"
+  },
+  {
+   "id": "integer-032",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "exists n in Z: n % 2 = 0 and n % 2 = 1",
+   "why": "one remainder"
+  },
+  {
+   "id": "integer-033",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "exists n in N: n % 7 = 3 and n % 11 = 5",
+   "why": "n = 38"
+  },
+  {
+   "id": "integer-034",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "exists n in Z: n^2 % 4 = 2",
+   "why": "squares modulo 4"
+  },
+  {
+   "id": "integer-035",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "exists n in Z: n^2 % 5 = 2",
+   "why": "squares modulo 5 are 0, 1 and 4"
+  },
+  {
+   "id": "integer-036",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "exists n in Z: n^2 % 7 = 2",
+   "why": "n = 3"
+  },
+  {
+   "id": "integer-037",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "exists n in N: n^2 > 10^12 and n < 10^6 + 2",
+   "why": "n = 10^6 + 1"
+  },
+  {
+   "id": "integer-038",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall n in N: n != 1000003",
+   "why": "n = 1000003"
+  },
+  {
+   "id": "integer-039",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall n in Z: n^2 != 1000006000009",
+   "why": "n = 1000003"
+  },
+  {
+   "id": "integer-040",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall n in N: n^3 != 1000009000027000027",
+   "why": "n = 1000003"
+  },
+  {
+   "id": "integer-041",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall n in N: (n^2 + n) % 2 = 0 and n < 10^9",
+   "why": "n = 10^9"
+  },
+  {
+   "id": "integer-042",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in N: n^2 + 1 > 10^12 or n <= 10^6",
+   "why": "n > 10^6 gives n^2 > 10^12"
+  },
+  {
+   "id": "integer-043",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall n in N: n^2 > 10^12 or n <= 10^6 - 1",
+   "why": "n = 10^6"
+  },
+  {
+   "id": "integer-044",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall n in N: n^2 - n + 41 != 41^2",
+   "why": "n = 41"
+  },
+  {
+   "id": "integer-045",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in 1..10^12: n^2 >= n",
+   "why": "a range too long to scan; n (n - 1) >= 0"
+  },
+  {
+   "id": "integer-046",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall n in 1..10^12: n != 999999999989",
+   "why": "n = 999999999989 lies in the range"
+  },
+  {
+   "id": "integer-047",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in 1..10^12: n^2 % 4 != 2",
+   "why": "squares modulo 4"
+  },
+  {
+   "id": "open-001",
+   "group": "open",
+   "decide": "never",
+   "truth": true,
+   "text": "forall n in N: 2^n >= n + 1",
+   "why": "Bernoulli's inequality"
+  },
+  {
+   "id": "open-002",
+   "group": "open",
+   "decide": "never",
+   "truth": true,
+   "text": "forall n in N: 2^n % 3 != 0",
+   "why": "3 does not divide a power of 2"
+  },
+  {
+   "id": "open-003",
+   "group": "open",
+   "decide": "never",
+   "truth": true,
+   "text": "forall a in N, b in N: gcd(a, b) * lcm(a, b) = a * b",
+   "why": "a classical identity"
+  },
+  {
+   "id": "open-004",
+   "group": "open",
+   "decide": "never",
+   "truth": false,
+   "text": "forall n in N: not is_square(991*n^2 + 1)",
+   "why": "Pell's equation x^2 - 991 y^2 = 1: the least counterexample is n = 12055735790331359447442538767, far beyond any search"
+  },
+  {
+   "id": "open-005",
+   "group": "open",
+   "decide": "never",
+   "truth": true,
+   "text": "forall n in N: is_prime(n^2 + n + 41) or n >= 40",
+   "why": "Euler's polynomial below 40"
+  },
+  {
+   "id": "open-006",
+   "group": "open",
+   "decide": "never",
+   "truth": false,
+   "text": "forall n in N: is_prime(n^2 + n + 41) or n > 40",
+   "why": "n = 40"
+  },
+  {
+   "id": "open-007",
+   "group": "open",
+   "decide": "never",
+   "truth": true,
+   "text": "forall a in R, b in R: a^2 + b^2 >= 2*a*b",
+   "why": "(a - b)^2 >= 0"
+  },
+  {
+   "id": "open-008",
+   "group": "open",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall a in R, b in R: a^2 + b^2 > 2*a*b",
+   "why": "a = b = 0"
+  },
+  {
+   "id": "open-009",
+   "group": "open",
+   "decide": "never",
+   "truth": true,
+   "text": "forall x in R, y in R, z in R: x^2 + y^2 + z^2 >= x*y + y*z + z*x",
+   "why": "half the sum of the squares of the differences"
+  },
+  {
+   "id": "open-010",
+   "group": "open",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall a in R, b in R: a^2 - 3*a*b + b^2 >= 0",
+   "why": "a = b = 1: -1"
+  },
+  {
+   "id": "open-011",
+   "group": "open",
+   "decide": "never",
+   "truth": true,
+   "text": "forall a in Z, b in Z: (a * b) % 2 = ((a % 2) * (b % 2)) % 2",
+   "why": "reduction modulo 2"
+  },
+  {
+   "id": "open-012",
+   "group": "open",
+   "decide": "never",
+   "truth": false,
+   "text": "exists a in N, b in N, c in N: a > 0 and b > 0 and c > 0 and a^3 + b^3 = c^3",
+   "why": "Fermat's last theorem for cubes (Euler)"
+  },
+  {
+   "id": "open-013",
+   "group": "open",
+   "decide": "never",
+   "truth": true,
+   "text": "exists n in N: n > 1 and (2^n - 2) % n = 0 and not is_prime(n)",
+   "why": "n = 341"
+  },
+  {
+   "id": "open-014",
+   "group": "open",
+   "decide": "never",
+   "truth": false,
+   "text": "forall n in N: n < 2 or (exists p in 2..1000: is_prime(p) and p divides n)",
+   "why": "n = 1009, the first prime above 1000"
+  },
+  {
+   "id": "open-015",
+   "group": "open",
+   "decide": "never",
+   "truth": true,
+   "text": "forall a in Z, b in Z: a^2 - 2*b^2 != 0 or a = 0",
+   "why": "the square root of 2 is irrational"
+  },
+  {
+   "id": "open-016",
+   "group": "open",
+   "decide": "never",
+   "truth": false,
+   "text": "forall a in Z, b in Z: a^2 - 2*b^2 != 1",
+   "why": "a = 3, b = 2"
+  },
+  {
+   "id": "open-017",
+   "group": "open",
+   "decide": "never",
+   "truth": false,
+   "text": "forall a in Z, b in Z: a^2 - 61*b^2 != 1 or b = 0",
+   "why": "Pell's equation for 61: a = 1766319049, b = 226153980"
+  },
+  {
+   "id": "real-045",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: (x + 1)^2 = x^2 + 2*x + 1 and x^2 >= 0",
+   "why": "one atom is the zero polynomial"
+  },
+  {
+   "id": "real-046",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: 1 > 0",
+   "why": "the body does not mention the variable"
+  },
+  {
+   "id": "real-047",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: x^2 * (x - 1) >= 0 or x < 1",
+   "why": "a double root at 0"
+  },
+  {
+   "id": "real-048",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in R: x^2 * (x - 1) >= 0",
+   "why": "x = 1/2: -1/8"
+  },
+  {
+   "id": "real-049",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in R: x^2 * (x - 1)^2 > 0",
+   "why": "x = 0"
+  },
+  {
+   "id": "real-050",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: x^2 > 1 iff (x > 1 or x < -1)",
+   "why": "both sides say |x| > 1"
+  },
+  {
+   "id": "real-051",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in R: x^2 >= 4 iff x >= 2",
+   "why": "x = -3"
+  },
+  {
+   "id": "real-052",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: not (x^2 < 0)",
+   "why": "a square is not negative"
+  },
+  {
+   "id": "real-053",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in Q: (x^2 - 2) * (2*x - 1) != 0",
+   "why": "x = 1/2, a rational root next to irrational ones"
+  },
+  {
+   "id": "real-054",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in Q: (x^2 - 2) * (x^2 - 3) != 0",
+   "why": "the four roots are irrational"
+  },
+  {
+   "id": "real-055",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in R: (x^2 - 2) * (x^2 - 3) != 0",
+   "why": "x = the square root of 2; no rational counterexample"
+  },
+  {
+   "id": "real-056",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in Q: 4*x^2 != 9",
+   "why": "x = 3/2: the leading coefficient is not 1"
+  },
+  {
+   "id": "real-057",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in Q: 4*x^2 - 4*x + 1 > 0",
+   "why": "x = 1/2, a double rational root"
+  },
+  {
+   "id": "real-058",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in Q: x^3 - 2*x^2 - 2*x + 4 != 0",
+   "why": "x = 2: (x - 2) (x^2 - 2)"
+  },
+  {
+   "id": "real-059",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "exists x in Q: 6*x^2 - 5*x + 1 = 0",
+   "why": "x = 1/2"
+  },
+  {
+   "id": "real-060",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "exists x in Q: x^4 - 5*x^2 + 6 = 0",
+   "why": "(x^2 - 2) (x^2 - 3): every root is irrational"
+  },
+  {
+   "id": "real-061",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "exists x in R: x^4 - 5*x^2 + 6 = 0 and x > 1.5",
+   "why": "x = the square root of 3; the square root of 2 is below 1.5"
+  },
+  {
+   "id": "real-062",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "exists x in R: x^2 = 2 and x > 1.5",
+   "why": "1.5^2 = 2.25 > 2"
+  },
+  {
+   "id": "real-063",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "exists x in R: x^2 = 2 and x > 1.41",
+   "why": "1.41^2 = 1.9881 < 2"
+  },
+  {
+   "id": "real-064",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "exists x in R: x^2 = 2 and x > 1.4142135623730951",
+   "why": "the bound lies just above the square root of 2"
+  },
+  {
+   "id": "real-065",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "exists x in R: x^2 = 2 and x > 1.4142135623730950",
+   "why": "the bound lies just below the square root of 2"
+  },
+  {
+   "id": "real-066",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in Q: x^2 - 2*x - 1 != 0",
+   "why": "the roots are 1 +- the square root of 2"
+  },
+  {
+   "id": "real-067",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: x^2 + x + 1 > 0 and x^4 + 1 > 0",
+   "why": "no atom has a real root"
+  },
+  {
+   "id": "real-068",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "exists x in R: x^2 + x + 1 <= 0",
+   "why": "(x + 1/2)^2 + 3/4 > 0"
+  },
+  {
+   "id": "real-069",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: (x - 1) * (x - 2) * (x - 3) * (x - 4) + 1 >= 0",
+   "why": "it is (x^2 - 5 x + 5)^2"
+  },
+  {
+   "id": "real-070",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in R: (x - 1) * (x - 2) * (x - 3) * (x - 4) + 1 > 0",
+   "why": "it is (x^2 - 5 x + 5)^2, zero at (5 +- the square root of 5) / 2 and nowhere else"
+  },
+  {
+   "id": "real-071",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in Q: (x - 1) * (x - 2) * (x - 3) * (x - 4) + 1 > 0",
+   "why": "its two zeros are irrational"
+  },
+  {
+   "id": "real-072",
+   "group": "real",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in R: 1000000*x^2 - 2000001*x + 1000001 > 0",
+   "why": "negative between the roots 1 and 1.000001: x = 2000001/2000000"
+  },
+  {
+   "id": "real-073",
+   "group": "real",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: 1000000*x^2 - 2000001*x + 1000001 >= 0 or (1 < x and x < 1.000001)",
+   "why": "10^6 (x - 1) (x - 1.000001)"
+  },
+  {
+   "id": "integer-048",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: (n - 5) * (n - 6) >= 0",
+   "why": "negative only strictly between 5 and 6: false over R, true over Z"
+  },
+  {
+   "id": "integer-049",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall n in Z: (2*n - 1) * (2*n - 3) > 0",
+   "why": "n = 1: -1"
+  },
+  {
+   "id": "integer-050",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: (3*n - 1) * (3*n - 2) > 0",
+   "why": "no integer between the roots 1/3 and 2/3"
+  },
+  {
+   "id": "integer-051",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "exists n in Z: 100*n^2 - 20*n + 1 = 0",
+   "why": "(10 n - 1)^2: the root is 1/10"
+  },
+  {
+   "id": "integer-052",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: n % -3 <= 0",
+   "why": "a remainder carries the sign of the divisor"
+  },
+  {
+   "id": "integer-053",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: (n % 3 = 0) iff (3 divides n)",
+   "why": "two writings of one condition"
+  },
+  {
+   "id": "integer-054",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: n % 2 = 0 or n % 3 != 0 or n % 6 = 3",
+   "why": "an odd multiple of 3 is 3 modulo 6"
+  },
+  {
+   "id": "integer-055",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: n % 2 = 0 or n^2 >= 1",
+   "why": "an odd integer is not 0"
+  },
+  {
+   "id": "integer-056",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall n in Z: n % 2 = 1 or n^2 >= 1",
+   "why": "n = 0"
+  },
+  {
+   "id": "integer-057",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall n in N: n > 0",
+   "why": "n = 0: N contains 0"
+  },
+  {
+   "id": "integer-058",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in N: n >= 0",
+   "why": "the definition of N"
+  },
+  {
+   "id": "integer-059",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in N: (n + 1)^2 > n^2",
+   "why": "2 n + 1 > 0 from 0 on"
+  },
+  {
+   "id": "integer-060",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall n in Z: (n + 1)^2 > n^2",
+   "why": "n = -1"
+  },
+  {
+   "id": "integer-061",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "exists n in N: n + 1 = 0",
+   "why": "-1 is not in N"
+  },
+  {
+   "id": "integer-062",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "exists n in Z: n + 1 = 0",
+   "why": "n = -1"
+  },
+  {
+   "id": "integer-063",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in 5..10^15: n^2 > 4*n",
+   "why": "n > 4 on the whole range; too long to scan"
+  },
+  {
+   "id": "integer-064",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall n in 4..10^15: n^2 > 4*n",
+   "why": "n = 4: 16 against 16"
+  },
+  {
+   "id": "integer-065",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "exists n in 1..10^15: n^2 = 10^20",
+   "why": "n = 10^10"
+  },
+  {
+   "id": "integer-066",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "exists n in 1..10^15: n^2 = 10^21",
+   "why": "10^21 is not a square"
+  },
+  {
+   "id": "integer-067",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in -10^15..10^15: n^3 - n = (n - 1) * n * (n + 1)",
+   "why": "an identity on a range too long to scan"
+  },
+  {
+   "id": "integer-068",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in N: n^2 != 1000006000009 or n = 1000003",
+   "why": "1000003^2, and N has no negative root"
+  },
+  {
+   "id": "integer-069",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall n in Z: n^2 != 1000006000009 or n = 1000003",
+   "why": "n = -1000003"
+  },
+  {
+   "id": "integer-070",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: 2*n != 2000007",
+   "why": "an odd number"
+  },
+  {
+   "id": "integer-071",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "exists n in Z: 3*n = 10^18 + 2",
+   "why": "n = 333333333333333334"
+  },
+  {
+   "id": "integer-072",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "exists n in Z: 3*n = 10^18 + 1",
+   "why": "10^18 + 1 is 2 modulo 3"
+  },
+  {
+   "id": "integer-073",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: n^13 % 2730 = n % 2730",
+   "why": "p - 1 divides 12 for p = 2, 3, 5, 7, 13; the period is 2730"
+  },
+  {
+   "id": "integer-074",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall n in Z: n^13 % 2731 = n % 2731",
+   "why": "n = 2: 8192 = 3 * 2731 - 1"
+  },
+  {
+   "id": "integer-075",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: is_odd(n^2 + n + 1)",
+   "why": "n (n + 1) is even"
+  },
+  {
+   "id": "integer-076",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: is_even(n) iff is_even(n^3)",
+   "why": "a cube keeps the parity"
+  },
+  {
+   "id": "integer-077",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in N: n^2 + 3*n + 2 > 0",
+   "why": "(n + 1) (n + 2): both roots are negative"
+  },
+  {
+   "id": "integer-078",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall n in Z: n^2 + 3*n + 2 > 0",
+   "why": "n = -1"
+  },
+  {
+   "id": "integer-079",
+   "group": "integer",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in Z: n^2 + 3*n + 2 >= 0",
+   "why": "negative only strictly between -2 and -1"
+  },
+  {
+   "id": "integer-080",
+   "group": "integer",
+   "decide": "never",
+   "truth": true,
+   "text": "forall n in Z: n % 2 + n >= n",
+   "why": "a remainder by 2 is 0 or 1; a remainder inside a polynomial comparison"
+  },
+  {
+   "id": "integer-081",
+   "group": "integer",
+   "decide": "never",
+   "truth": true,
+   "text": "forall n in N: n // 2 <= n",
+   "why": "a floor quotient"
+  },
+  {
+   "id": "identity-025",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: (x + 1)^20 = (x^2 + 2*x + 1)^10",
+   "why": "degree 20"
+  },
+  {
+   "id": "identity-026",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in R: (x + 1)^20 = (x^2 + 2*x + 2)^10",
+   "why": "x = 0: 1 against 1024"
+  },
+  {
+   "id": "identity-027",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": false,
+   "text": "exists x in R: x + 1 != 1 + x",
+   "why": "the two sides are one polynomial"
+  },
+  {
+   "id": "identity-028",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": false,
+   "text": "exists a in Z, b in Z: a * b != b * a",
+   "why": "the two sides are one polynomial"
+  },
+  {
+   "id": "identity-029",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": true,
+   "text": "exists a in Z, b in Z: a - b != b - a",
+   "why": "a = 1, b = 0"
+  },
+  {
+   "id": "identity-030",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: x^0 = 1",
+   "why": "0^0 = 1 in this language"
+  },
+  {
+   "id": "identity-031",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: 2 + 2 = 4",
+   "why": "no variable in the body"
+  },
+  {
+   "id": "identity-032",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall x in R: 2 + 2 = 5",
+   "why": "every point is a counterexample"
+  },
+  {
+   "id": "identity-033",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall a in R, b in R, c in R: (a + b + c)^3 = a^3 + b^3 + c^3 + 3*(a + b)*(b + c)*(c + a)",
+   "why": "a classical identity"
+  },
+  {
+   "id": "identity-034",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall a in R, b in R, c in R: a^3 + b^3 + c^3 - 3*a*b*c = (a + b + c) * (a^2 + b^2 + c^2 - a*b - b*c - c*a)",
+   "why": "a classical factorization"
+  },
+  {
+   "id": "identity-035",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall a in R, b in R, c in R: a^3 + b^3 + c^3 - 3*a*b*c = (a + b + c) * (a^2 + b^2 + c^2 - a*b - b*c + c*a)",
+   "why": "a = 1, b = 0, c = 1: 2 against 6"
+  },
+  {
+   "id": "identity-036",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall n in N, m in N: (n + m)^2 = n^2 + m^2 + 2*n*m",
+   "why": "expansion over N"
+  },
+  {
+   "id": "identity-037",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in Q, n in Z: (x - n) * (x + n) = x^2 - n^2",
+   "why": "two domains in one block"
+  },
+  {
+   "id": "identity-038",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: (x^2 - 1) / 2 + 1 / 2 = x^2 / 2",
+   "why": "division by constants"
+  },
+  {
+   "id": "identity-039",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: x / 3 * 3 = x",
+   "why": "division by a constant, then multiplication"
+  },
+  {
+   "id": "identity-040",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall x in R: (x + 1) / (1 + 1) = x / 2 + 0.5",
+   "why": "the divisor is a constant expression"
+  },
+  {
+   "id": "identity-041",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": true,
+   "text": "forall a in 1..10^9, b in 1..10^9: (a + b)^2 = a^2 + 2*a*b + b^2",
+   "why": "an identity on two ranges too long to scan"
+  },
+  {
+   "id": "identity-042",
+   "group": "identity",
+   "decide": "wave2",
+   "truth": false,
+   "text": "forall a in 1..10^9, b in 1..10^9: (a + b)^2 = a^2 + b^2",
+   "why": "a = b = 1, the first point"
+  },
+  {
+   "id": "identity-043",
+   "group": "identity",
+   "decide": "never",
+   "truth": true,
+   "text": "forall n in 0..1, x in R: n^2 * x = n * x",
+   "why": "true on the range 0..1 only: not an identity"
+  },
+  {
+   "id": "undefined-023",
+   "group": "undefined",
+   "decide": "wave2",
+   "truth": null,
+   "text": "forall x in R: x / x = 1",
+   "why": "undefined at 0 and true elsewhere: neither proved nor refuted"
+  },
+  {
+   "id": "undefined-024",
+   "group": "undefined",
+   "decide": "wave2",
+   "truth": null,
+   "text": "forall x in R: 1 / x > 0 or x <= 0",
+   "why": "undefined at 0, true elsewhere"
+  },
+  {
+   "id": "undefined-025",
+   "group": "undefined",
+   "decide": "wave2",
+   "truth": null,
+   "text": "forall n in Z: n % 0 = 0",
+   "why": "undefined at every point"
+  },
+  {
+   "id": "undefined-026",
+   "group": "undefined",
+   "decide": "wave2",
+   "truth": null,
+   "text": "forall x in R: x / 0 = x / 0",
+   "why": "undefined at every point"
+  },
+  {
+   "id": "undefined-027",
+   "group": "undefined",
+   "decide": "wave2",
+   "truth": null,
+   "text": "forall x in R: x / (1 - 1) = 1",
+   "why": "the constant divisor is 0"
+  },
+  {
+   "id": "undefined-028",
+   "group": "undefined",
+   "decide": "wave2",
+   "truth": null,
+   "text": "forall x in R: 1 / 0 = 1 or x^2 >= 0",
+   "why": "the first operand is undefined at every point"
+  },
+  {
+   "id": "undefined-029",
+   "group": "undefined",
+   "decide": "wave2",
+   "truth": null,
+   "text": "exists x in R: x / x = 2",
+   "why": "false wherever defined, undefined at 0: not refuted"
+  },
+  {
+   "id": "undefined-030",
+   "group": "undefined",
+   "decide": "wave2",
+   "truth": null,
+   "text": "forall x in R: x^(1/2) >= 0",
+   "why": "an exponent that is not an integer"
+  },
+  {
+   "id": "undefined-031",
+   "group": "undefined",
+   "decide": "wave2",
+   "truth": null,
+   "text": "forall x in R: x^-1 * x = 1",
+   "why": "undefined at 0, true elsewhere"
+  },
+  {
+   "id": "undefined-032",
+   "group": "undefined",
+   "decide": "never",
+   "truth": true,
+   "text": "forall x in R: x^2 >= 0 or 1 / 0 = 1",
+   "why": "the second operand is never reached"
+  },
+  {
+   "id": "undefined-033",
+   "group": "undefined",
+   "decide": "never",
+   "truth": true,
+   "text": "exists x in R: 1 / x = 2",
+   "why": "x = 1/2"
+  },
+  {
+   "id": "undefined-034",
+   "group": "undefined",
+   "decide": "never",
+   "truth": false,
+   "text": "forall n in Z: (n / 2) % 2 = 0",
+   "why": "n = 2: defined and false (n = 1 is undefined)"
+  },
+  {
+   "id": "undefined-035",
+   "group": "undefined",
+   "decide": "never",
+   "truth": false,
+   "text": "forall x in R: x / x = 2",
+   "why": "x = 1: defined and false"
+  },
+  {
+   "id": "undefined-036",
+   "group": "undefined",
+   "decide": "never",
+   "truth": true,
+   "text": "exists n in Z: 1 / n = 1 / 2",
+   "why": "n = 2"
+  },
+  {
+   "id": "undefined-037",
+   "group": "undefined",
+   "decide": "never",
+   "truth": true,
+   "text": "exists x in Q: x^-2 = 4",
+   "why": "x = 1/2"
+  }
+ ],
+ "scans": [
+  {
+   "id": "scan-001",
+   "decide": "wave1",
+   "limit": 0,
+   "points": 1000000,
+   "holding": 1000000,
+   "text": "forall n in 1..1000000: (n^2 + n) % 2 = 0",
+   "why": "the gate's first scan"
+  },
+  {
+   "id": "scan-002",
+   "decide": "wave1",
+   "limit": 0,
+   "points": 1000000,
+   "holding": 608383,
+   "text": "forall a in 1..1000, b in 1..1000: gcd(a, b) = 1",
+   "why": "the gate's second scan: coprime pairs"
+  },
+  {
+   "id": "scan-003",
+   "decide": "wave1",
+   "limit": 0,
+   "points": 1000,
+   "holding": 168,
+   "text": "forall n in 1..1000: is_prime(n)",
+   "why": "the primes up to 1000"
+  },
+  {
+   "id": "scan-004",
+   "decide": "wave1",
+   "limit": 5,
+   "points": 10000,
+   "holding": 1229,
+   "text": "exists n in 1..10000: is_prime(n)",
+   "why": "the quantifier is not decided: the count is that of the primes up to 10000"
+  },
+  {
+   "id": "scan-005",
+   "decide": "wave1",
+   "limit": 0,
+   "points": 1000,
+   "holding": 112,
+   "text": "forall n in 1..1000: is_prime(n^2 + 1)",
+   "why": ""
+  },
+  {
+   "id": "scan-006",
+   "decide": "wave1",
+   "limit": 0,
+   "points": 125000,
+   "holding": 20,
+   "text": "forall a in 1..50, b in 1..50, c in 1..50: a < b and a^2 + b^2 = c^2",
+   "why": "Pythagorean triples with a < b and c <= 50"
+  },
+  {
+   "id": "scan-007",
+   "decide": "wave1",
+   "limit": 0,
+   "points": 201,
+   "holding": 56,
+   "text": "forall n in -100..100: n^2 % 7 = 2",
+   "why": ""
+  },
+  {
+   "id": "scan-008",
+   "decide": "wave1",
+   "limit": 0,
+   "points": 0,
+   "holding": 0,
+   "text": "forall n in 1..0: 1 = 1",
+   "why": "an empty range"
+  },
+  {
+   "id": "scan-009",
+   "decide": "wave1",
+   "limit": 3,
+   "points": 3600,
+   "holding": 1474,
+   "text": "forall a in 1..60, b in 1..60: gcd(a, b) = 1 and (a + b) % 2 = 1",
+   "why": ""
+  },
+  {
+   "id": "scan-010",
+   "decide": "wave1",
+   "limit": 0,
+   "points": 2000,
+   "holding": 933,
+   "text": "forall n in 1..2000: n % 3 = 0 or n % 5 = 0",
+   "why": ""
+  },
+  {
+   "id": "scan-011",
+   "decide": "wave1",
+   "limit": 0,
+   "points": 500,
+   "holding": 404,
+   "text": "forall n in 1..500: exists d in 2..22: d divides n and d < n",
+   "why": "composites up to 500: each has a divisor up to 22"
+  },
+  {
+   "id": "scan-012",
+   "decide": "wave1",
+   "limit": 100,
+   "points": 1000,
+   "holding": 32,
+   "text": "forall n in 0..999: is_square(n)",
+   "why": ""
+  }
+ ]
+}

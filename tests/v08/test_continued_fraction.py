@@ -79,6 +79,7 @@ class ContinuedFractionTests(unittest.TestCase):
                                                   "mathforge.areas.linalg.eigen",
                                                   "mathforge.areas.linalg.forms",
                                                   "mathforge.areas.linalg.lattice",
+                                                  "mathforge.areas.logic.claims",
                                                   "mathforge.areas.ntheory.continued_fraction",
                                                   "mathforge.areas.ntheory.modular",
                                                   "mathforge.areas.ntheory.prime_search",

@@ -80,10 +80,10 @@ MCP_TOOLS: dict[str, tuple[str, ...]] = {
 }
 
 # The order is published: the catalog's schema enumerates the kinds in it, and the $defs of every area-tool schema
-# follow it. A new kind therefore goes last: those of v0.9 follow "object".
+# follow it. A new kind therefore goes last: those of v0.9 follow "object", and v0.10's "claim" follows them.
 KIND_NAMES = ("int", "int_list", "int_pairs", "rational", "rational_list", "scalar", "complex", "matrix",
               "distribution", "function", "function_list", "rational_function", "symbol", "symbols",
-              "bindings", "point", "side", "object", "polynomial", "interval_set", "relation")
+              "bindings", "point", "side", "object", "polynomial", "interval_set", "relation", "claim")
 
 # Names that the build keeps operations and arguments from taking. The $defs of an MCP area-tool schema hold
 # each operation's arguments under the operation's name, beside the argument kinds, the canonical envelope and the

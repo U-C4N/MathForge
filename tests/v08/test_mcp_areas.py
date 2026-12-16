@@ -9,7 +9,7 @@ import unittest
 
 import mathforge as m
 from mathforge import operations_v6, registry
-from mathforge.capabilities import area_tools
+from mathforge.capabilities import area_tools, formal_tools
 from mathforge.contracts import CheckStatus
 from mathforge.mcp.boundary import call_tool
 from mathforge.mcp.schemas import input_schemas
@@ -125,10 +125,10 @@ class AreaToolTests(unittest.TestCase):
     def test_tool_list_is_registry_derived(self):
         names = [tool["name"] for tool in m.capabilities()["tools"]]
         v07 = [tool["name"] for tool in published("capabilities_v07.json")["tools"]]
-        self.assertEqual(names, v07 + area_tools() + ["mathforge.catalog"])
+        self.assertEqual(names, v07 + area_tools() + ["mathforge.catalog"] + formal_tools())
         self.assertEqual(list(input_schemas()), names)
         self.assertIn("mathforge.ntheory", names)
-        self.assertNotIn("mathforge.logic", names)  # No operation serves the logic area yet.
+        self.assertIn("mathforge.logic", names)  # Since v0.10: check_claim and bounded_search serve the logic area.
         self.assertEqual(area_tools(), sorted(area_tools()))  # The tools serving at least one operation, by name.
         for tool in registry.MCP_TOOLS:
             self.assertEqual(tool in area_tools(), bool(registry.tool_operations(tool)), tool)
@@ -525,7 +525,7 @@ class AreaToolTests(unittest.TestCase):
                                     ("function_taylor", "point"): 0, ("function_taylor", "order"): 5,
                                     ("function_limit", "side"): "both", ("count_real_roots", "lower"): "-inf",
                                     ("count_real_roots", "upper"): "+inf", ("solve_abs", "relation"): "=",
-                                    ("solve_sqrt", "relation"): "="})
+                                    ("solve_sqrt", "relation"): "=", ("bounded_search", "limit"): 10})
         default = call_tool("mathforge.catalog", {}).payload
         self.assertEqual(len(default["operations"]), 50)
         self.assertEqual(default["operations"], everything[:50])

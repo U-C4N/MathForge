@@ -1,16 +1,18 @@
-"""Small explicit JSON schemas for the curated tools, the area tools and the catalog (no optional dependency).
+"""Small explicit JSON schemas for the curated tools, the area tools, the catalog and the Lean tools (no optional
+dependency).
 
-The input schemas of the area tools and the catalog stay within a portable subset of JSON Schema, that of
-the v0.7 tools: a plain object at the root, no if/then/else, single type names, plus $defs and $ref. They
+The input schemas of the area tools, the catalog and the Lean tools stay within a portable subset of JSON Schema, that
+of the v0.7 tools: a plain object at the root, no if/then/else, single type names, plus $defs and $ref. They
 do not use "not" either; only the frozen name schema of the v0.7 tools keeps its {"not": {"const": "sqrt"}}.
 """
 
 from dataclasses import asdict
-from ..capabilities import CATALOG_TOOL, area_tools
+from ..capabilities import CATALOG_TOOL, FORMAL_TOOLS, area_tools
 from ..limits import ComputationLimits
 from ..registry import AREAS, DEFINITION_NAMES, KIND_NAMES, tool_operations
 from .boundary import (CATALOG_LIMIT, MAX_CATALOG_LIMIT, MAX_EQUATIONS, MAX_QUERY_CHARACTERS, MAX_SCALAR_CHARACTERS,
                        MAX_TEXT_CHARACTERS, MAX_VARIABLES, operand_tags)
+from .formal import DEFAULT_TIMEOUT, MAX_SOURCE_BYTES, MAX_TIMEOUT, MIN_TIMEOUT, SEVERITIES, STATUSES
 from .handles import PATTERN as HANDLE_PATTERN
 
 NAME = {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]*$", "maxLength": 128}  # The decoders reject sqrt.
@@ -115,6 +117,19 @@ def input_schemas() -> dict[str, dict]:
                   "description": "Case-insensitive text to find in operation names, summaries or areas."},
         "area": {"type": "string", "enum": list(AREAS)},
         "limit": {"type": "integer", "minimum": 1, "maximum": MAX_CATALOG_LIMIT, "default": CATALOG_LIMIT}})
+    export, check = FORMAL_TOOLS
+    timeout = {"type": "integer", "minimum": MIN_TIMEOUT, "maximum": MAX_TIMEOUT, "default": DEFAULT_TIMEOUT,
+               "description": "Seconds after which the compile is stopped and reported as a time-out."}
+    schemas[export] = _object({
+        "result": {"anyOf": [{"type": "string", "pattern": HANDLE_PATTERN}, {"type": "object"}],
+                   "description": "The handle of an earlier response, or its whole Result document as returned."},
+        "check": {"type": "boolean", "default": False,
+                  "description": "Also compile the theorems with the installed Lean and report what it proved."},
+        "timeout_seconds": timeout}, ["result"])
+    schemas[check] = _object({
+        "source": {"type": "string", "maxLength": MAX_SOURCE_BYTES,
+                   "description": f"A Lean 4 source of at most {MAX_SOURCE_BYTES} bytes in UTF-8."},
+        "timeout_seconds": timeout}, ["source"])
     return schemas
 
 
@@ -171,6 +186,40 @@ def catalog_schema() -> dict:
                     "total": {"type": "integer", "minimum": 0, "description": "Every match, also those beyond limit."},
                     "error": {"anyOf": [_error_schema(), {"type": "null"}]}},
                    ["api_version", "operations", "total", "error"])
+
+
+def _report_schema() -> dict:
+    """A compile report of mathforge.formal.check_lean."""
+    text, line = {"type": "string"}, {"type": ["integer", "null"]}
+    message = _object({"severity": {"type": "string", "enum": list(SEVERITIES)}, "line": {"type": "integer"},
+                       "column": {"type": "integer"}, "end_line": line, "end_column": line, "text": text},
+                      ["severity", "line", "column", "end_line", "end_column", "text"])
+    theorem = _object({"name": text, "axioms": {"type": "array", "items": text}, "proved": {"type": "boolean"}},
+                      ["name", "axioms", "proved"])
+    return _object({"status": {"type": "string", "enum": list(STATUSES)}, "proved": {"type": "boolean"},
+                    "reason": text, "messages": {"type": "array", "items": message},
+                    "theorems": {"type": "array", "items": theorem}, "seconds": {"type": ["number", "null"]},
+                    "toolchain": text},
+                   ["status", "proved", "reason", "messages", "theorems", "seconds", "toolchain"])
+
+
+def lean_export_schema() -> dict:
+    text = {"type": "string"}
+    theorem = _object({"name": text, "proves": text, "not_proved": {"type": "array", "items": text}},
+                      ["name", "proves", "not_proved"])
+    document = _object({"source": text, "operation": text, "imports": {"type": "array", "items": text},
+                        "theorems": {"type": "array", "items": theorem}},
+                       ["source", "operation", "imports", "theorems"])
+    return _object({"api_version": {"const": 1}, "lean": {"anyOf": [document, {"type": "null"}]},
+                    "report": {"anyOf": [_report_schema(), {"type": "null"}]},
+                    "error": {"anyOf": [_error_schema(), {"type": "null"}]}},
+                   ["api_version", "lean", "report", "error"])
+
+
+def lean_check_schema() -> dict:
+    return _object({"api_version": {"const": 1}, "report": {"anyOf": [_report_schema(), {"type": "null"}]},
+                    "error": {"anyOf": [_error_schema(), {"type": "null"}]}},
+                   ["api_version", "report", "error"])
 
 
 def capabilities_schema() -> dict:

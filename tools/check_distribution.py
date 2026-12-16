@@ -55,6 +55,8 @@ assert resources.files("mathforge").joinpath("schemas/mathforge-v3.schema.json")
 assert resources.files("mathforge").joinpath("schemas/mathforge-v4.schema.json").is_file()
 assert resources.files("mathforge").joinpath("schemas/mathforge-v5.schema.json").is_file()
 assert resources.files("mathforge").joinpath("schemas/mathforge-v6.schema.json").is_file()
+for name in ("lakefile.toml", "lean-toolchain", "lake-manifest.json"):
+    assert resources.files("mathforge").joinpath("formal/template/" + name).is_file(), name
 factor = mf.operations.factor(mf.Polynomial((4, 0, 0, 0, 1), x))
 assert mf.verify(factor).verified and mf.to_data(factor)["version"] == 4
 assert mf.loads(mf.dumps(factor)) == factor
@@ -100,12 +102,13 @@ assert mf.__version__ == metadata.version("mathforge") == sys.argv[2]
 assert metadata.version("mcp").split(".", 1)[0] == "2"
 x = mf.symbol("x")
 assert mf.verify(mf.solve(mf.Eq(x**2, 2), for_=x)).verified
-# The 30 v0.7 tools lead, unchanged; the area tools with operations and the catalog follow.
+# The 30 v0.7 tools lead, unchanged; the area tools with operations, the catalog and the two Lean tools follow.
 from mathforge.capabilities import area_tools
 from mathforge.mcp.boundary import _FIELDS
 areas = area_tools()
 tools = [tool["name"] for tool in mf.capabilities()["tools"]]
-assert len(_FIELDS) == 30 and tools == ["mathforge." + name for name in _FIELDS] + areas + ["mathforge.catalog"]
+assert len(_FIELDS) == 30 and tools == ["mathforge." + name for name in _FIELDS] + areas + [
+    "mathforge.catalog", "mathforge.lean_export", "mathforge.lean_check"]
 assert mf.verify(mf.operations.analyze_function(x**3, x)).verified
 '''
 
@@ -155,7 +158,7 @@ def check_archives(wheel: Path, sdist: Path, expected_version: str) -> None:
         assert not any(name == "docs" or name.startswith("docs/") for name in names), \
             "Sdist contains local docs"
         for directory, patterns in (("assets", ("*.svg",)),
-                                    ("tests", ("*.py", "*.json")),
+                                    ("tests", ("*.py", "*.json", "*.jsonl")),
                                     ("examples", ("*.py",)),
                                     ("tools", ("*.py",)),
                                     ("benchmarks", ("*.py", "*.json")),

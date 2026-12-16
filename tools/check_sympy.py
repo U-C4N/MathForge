@@ -47,6 +47,8 @@ COVERED_OPERATIONS = frozenset({
     "sturm_sequence", "cyclotomic_polynomial", "rational_approximation", "set_symmetric_difference", "residue",
     "discrete_log", "two_squares", "definiteness", "gram_schmidt", "hermite_normal_form", "smith_normal_form",
     "convex_hull", "quantile", "mode", "stationary_distribution", "fisher_exact",
+    # check_v10_claims
+    "check_claim", "bounded_search",
 })
 
 
@@ -1061,6 +1063,200 @@ def check_v09_exact_tests(sp):
     return cases
 
 
+def check_v10_claims(sp):
+    """check_claim and bounded_search on 120 seeded claims over finite ranges, against the same predicates evaluated
+    with SymPy's integers: the verdict, its method and witness (the first deciding point in lexicographic order), and
+    the counts and first points of the scan. No SymPy function decides such a claim, so, as for fisher_exact, the
+    oracle applies the definitions: forall holds when the body holds at every point, exists when it holds at one.
+
+    Then 160 seeded claims over N, Z, Q, R and a range too long to scan, which polynomial_identity, real_cells and
+    integer_cells decide: identities in x and y against SymPy's expansion, and polynomial comparisons in one variable
+    (with a residue condition over the integers) whose polynomial is a product of known factors, so that its real
+    roots are known: b*v - a (the root a/b), v^2 - k (the roots -sqrt(k) and sqrt(k)) and v^2 + k (none). SymPy
+    expands, orders the roots and evaluates; the oracle applies the definitions on the members of the real line that
+    the roots cut out (the points, and one rational inside each cell between them), or on every integer of a window
+    beyond which the signs are constant and the residue repeats. A witness must lie in the domain and decide there;
+    a RealAlgebraicRoot must be one of the irrational roots that decide, and only those may decide."""
+    rng, cases = Random(100001), 120
+    # (claim text of the body, the body evaluated with SymPy's integers) for one variable n, with seeded constants.
+    unary = (
+        lambda a, b, c: (f"is_prime({a}*n^2 + {b}*n + {c})", lambda n: bool(sp.isprime(a * n * n + b * n + c))),
+        lambda a, b, c: (f"({a}*n + {b}) % {c + 2} = {b % (c + 2)}",
+                         lambda n: sp.Mod(sp.Integer(a) * n + b, c + 2) == b % (c + 2)),
+        lambda a, b, c: (f"gcd(n, {abs(b) + 1}) = 1", lambda n: sp.gcd(n, abs(b) + 1) == 1),
+        lambda a, b, c: (f"binomial(n, {c % 5}) <= {abs(a) + 1}*n^2",
+                         lambda n: sp.binomial(n, c % 5) <= (abs(a) + 1) * n * n),
+        lambda a, b, c: (f"floor(n / {c + 2}) * {c + 2} = n - n % {c + 2}",
+                         lambda n: sp.floor(sp.Rational(n, c + 2)) * (c + 2) == n - sp.Mod(n, c + 2)),
+        lambda a, b, c: (f"n^3 - {abs(a)}*n != {b}", lambda n: sp.Integer(n) ** 3 - abs(a) * n != b),
+    )
+    for case in range(cases):
+        a, b, c = rng.randint(-5, 5), rng.randint(-20, 20), rng.randint(0, 9)
+        body, holds = unary[case % len(unary)](a, b, c)
+        low = rng.randint(0, 30)
+        high = low + rng.randint(-1, 60)
+        points = list(range(low, high + 1))
+        truths = [bool(holds(n)) for n in points]
+        for quantifier in ("forall", "exists"):
+            claim = mf.parse_claim(f"{quantifier} n in {low}..{high}: {body}")
+            verdict = mf.logic.check_claim(claim)
+            deciding = [n for n, truth in zip(points, truths) if truth != (quantifier == "forall")]
+            if quantifier == "forall":
+                expected = ("refuted", "counterexample", (("n", deciding[0]),)) if deciding else \
+                    ("proved", "exhaustion", ())
+            else:
+                expected = ("proved", "witness", (("n", deciding[0]),)) if deciding else ("refuted", "exhaustion", ())
+            assert (verdict.status, verdict.method, verdict.witness) == expected, (mf.claim_text(claim), verdict)
+        if points:
+            scan = mf.logic.bounded_search(mf.parse_claim(f"forall n in {low}..{high}: {body}"), 5)
+            holding = [n for n, truth in zip(points, truths) if truth]
+            failing = [n for n, truth in zip(points, truths) if not truth]
+            assert (scan.points, scan.holding, scan.failing) == (len(points), len(holding), len(failing)), body
+            assert scan.first_holding == tuple((("n", n),) for n in holding[:5]), body
+            assert scan.first_failing == tuple((("n", n),) for n in failing[:5]), body
+    # Two variables: the coprime pairs of a seeded square, counted in lexicographic order, the last variable fastest.
+    for _ in range(20):
+        side = rng.randint(1, 40)
+        scan = mf.logic.bounded_search(mf.parse_claim(f"forall a in 1..{side}, b in 1..{side}: gcd(a, b) = 1"), 3)
+        pairs = [(i, j) for i in range(1, side + 1) for j in range(1, side + 1)]
+        coprime = [pair for pair in pairs if sp.gcd(*pair) == 1]
+        assert (scan.points, scan.holding) == (len(pairs), len(coprime)), side
+        assert scan.first_holding == tuple((("a", i), ("b", j)) for i, j in coprime[:3]), side
+        cases += 1
+    # Claims over infinite domains. A point decides a forall where the body is false there, an exists where it holds.
+    relations = {"=": lambda v: v == 0, "!=": lambda v: v != 0, "<": lambda v: v < 0, "<=": lambda v: v <= 0,
+                 ">": lambda v: v > 0, ">=": lambda v: v >= 0}
+    everywhere = {"forall": "proved", "exists": "refuted"}  # The status when no point decides.
+    at_a_point = {"forall": ("refuted", "counterexample"), "exists": ("proved", "witness")}
+
+    def decides(quantifier, truth):
+        return bool(truth) != (quantifier == "forall")
+
+    def number(value):
+        """A witness value as a SymPy number: an exact int, or a Rational in lowest terms with a denominator above 1."""
+        if type(value) is int:
+            return sp.Integer(value)
+        assert type(value) is mf.Rational and value.denominator > 1, value
+        return sp.Rational(value.numerator, value.denominator)
+
+    def factored(variable):
+        """(a SymPy polynomial with integer coefficients, its distinct real roots in increasing order): a seeded lead
+        times one to three factors b*v - a, v^2 - k and v^2 + k."""
+        product, roots = sp.Integer(rng.choice((1, 2, 3, -1, -2))), set()
+        for _ in range(rng.randint(1, 3)):
+            shape = rng.choice(("linear", "linear", "split", "positive"))
+            if shape == "linear":
+                a, b = rng.randint(-6, 6), rng.choice((1, 1, 2, 3))
+                product *= b * variable - a
+                roots.add(sp.Rational(a, b))
+            elif shape == "split":
+                k = rng.choice((2, 3, 5, 6, 7))
+                product *= variable ** 2 - k
+                roots |= {-sp.sqrt(k), sp.sqrt(k)}
+            else:
+                product *= variable ** 2 + rng.randint(1, 5)
+        return sp.Poly(sp.expand(product), variable), sorted(roots)
+
+    def members(roots, rationals_only):
+        """The members of the real line that the roots cut out, left to right: ("cell", a rational inside it) and
+        ("point", the root); over Q an irrational point is no member. Two roots here lie more than 2^-20 apart."""
+        found, lower = [], None
+        for root in roots + [None]:
+            if lower is None:
+                inside = sp.Integer(0) if root is None else sp.floor(root) - 1
+            elif root is None:
+                inside = sp.ceiling(lower) + 1
+            else:
+                inside = sp.Rational(sp.floor(lower * 2 ** 20) + 1, 2 ** 20)
+            found.append(("cell", inside))
+            if root is not None and (root.is_Rational or not rationals_only):
+                found.append(("point", root))
+            lower = root
+        return found
+
+    x, y, n = sp.Symbol("x"), sp.Symbol("y"), sp.Symbol("n")
+    # Identities in x and y: a product, and SymPy's expansion of it, in two of three cases with nothing added.
+    for case in range(40):
+        a, b, c, d = (rng.randint(-4, 4) for _ in range(4))
+        left = (a * x + b * y + c) ** rng.randint(1, 3) * (x - d * y)
+        right = sp.expand(left) + (0 if case % 3 else rng.choice((1, x, x * y)))
+        quantifier, domain = rng.choice(("forall", "exists")), rng.choice(("R", "Q", "Z", "N"))
+        claim = mf.parse_claim(f"{quantifier} x, y in {domain}: {left} {'=' if quantifier == 'forall' else '!='} "
+                               f"{right}")
+        verdict = mf.logic.check_claim(claim)
+        if sp.expand(left - right) == 0:
+            expected = (everywhere[quantifier], "polynomial_identity", ())
+            assert (verdict.status, verdict.method, verdict.witness) == expected, (mf.claim_text(claim), verdict)
+        else:
+            assert (verdict.status, verdict.method) == at_a_point[quantifier], (mf.claim_text(claim), verdict)
+            (first, at_x), (second, at_y) = verdict.witness
+            assert (first, second) == ("x", "y"), verdict
+            assert domain != "N" or min(at_x, at_y) >= 0, verdict
+            assert sp.expand(left - right).subs({x: number(at_x), y: number(at_y)}) != 0, verdict
+        cases += 1
+    # One variable over R or Q: a polynomial compared with 0.
+    for _ in range(60):
+        polynomial, roots = factored(x)
+        relation = rng.choice(tuple(relations))
+        quantifier, domain = rng.choice(("forall", "exists")), rng.choice(("R", "Q"))
+        claim = mf.parse_claim(f"{quantifier} x in {domain}: {polynomial.as_expr()} {relation} 0")
+        verdict = mf.logic.check_claim(claim)
+        line = members(roots, domain == "Q")
+        deciding = [member for member in line if decides(quantifier, relations[relation](
+            polynomial.eval(member[1]) if member[0] == "cell" else 0))]
+        if not deciding:
+            expected = (everywhere[quantifier], "real_cells", ())
+            assert (verdict.status, verdict.method, verdict.witness) == expected, (mf.claim_text(claim), verdict)
+        elif any(kind == "cell" or point.is_Rational for kind, point in deciding):
+            assert (verdict.status, verdict.method) == at_a_point[quantifier], (mf.claim_text(claim), verdict)
+            ((name, value),) = verdict.witness
+            assert decides(quantifier, relations[relation](polynomial.eval(number(value)))), verdict
+        else:  # Only irrational points decide, over R: the witness is one of them, written as a RealAlgebraicRoot.
+            assert (verdict.status, verdict.method) == (at_a_point[quantifier][0], "real_cells"), verdict
+            ((name, value),) = verdict.witness
+            assert type(value) is mf.RealAlgebraicRoot, verdict
+            exact = sp.Poly(sum(c * x ** i for i, c in enumerate(value.integer_coefficients)), x)
+            root = exact.real_roots()[value.real_index]
+            assert any(sp.simplify(root - point) == 0 for _, point in deciding), (mf.claim_text(claim), verdict)
+        cases += 1
+    # One variable over Z, N or a range too long to scan: a polynomial compared with 0, and in two of three cases
+    # also a residue. Beyond the roots the sign is constant and the residue repeats, so a window decides.
+    for case in range(60):
+        polynomial, roots = factored(n)
+        relation, modulus = rng.choice(tuple(relations)), rng.randint(2, 6)
+        residue, connective = rng.randint(0, modulus - 1), (None, "and", "or")[case % 3]
+        quantifier, low = rng.choice(("forall", "exists")), rng.randint(-30, 0)
+        domain = rng.choice(("Z", "N", f"{low}..10^20"))
+        body = f"{polynomial.as_expr()} {relation} 0"
+        if connective is not None:
+            body = f"({body}) {connective} (n % {modulus} = {residue})"
+        claim = mf.parse_claim(f"{quantifier} n in {domain}: {body}")
+        verdict = mf.logic.check_claim(claim)
+
+        def holds(k):
+            sign = relations[relation](polynomial.eval(k))
+            if connective is None:
+                return sign
+            return (sign and k % modulus == residue) if connective == "and" else (sign or k % modulus == residue)
+
+        bound = max((int(sp.ceiling(abs(root))) for root in roots), default=0) + 1
+        period = 1 if connective is None else modulus
+        start = {"Z": -bound - period, "N": 0}.get(domain, max(low, -bound - period))
+        deciding = [k for k in range(start, bound + period + 1) if decides(quantifier, holds(k))]
+        if not deciding:
+            expected = (everywhere[quantifier], "integer_cells", ())
+            assert (verdict.status, verdict.method, verdict.witness) == expected, (mf.claim_text(claim), verdict)
+        else:
+            status, method = at_a_point[quantifier]
+            expected = (status, method if domain in ("Z", "N") else "integer_cells")
+            assert (verdict.status, verdict.method) == expected, (mf.claim_text(claim), verdict)
+            ((name, value),) = verdict.witness
+            assert type(value) is int and value >= {"Z": value, "N": 0}.get(domain, low), verdict
+            assert decides(quantifier, holds(value)), (mf.claim_text(claim), verdict)
+        cases += 1
+    return cases
+
+
 def main() -> None:
     try:
         import sympy as sp
@@ -1112,6 +1308,8 @@ def main() -> None:
     print(f"{' + '.join(map(str, extended_cases))} v0.9 Sturm/cyclotomic, rational approximation, symmetric "
           "difference, residue, discrete logarithm/two squares, definiteness/Gram-Schmidt, Hermite/Smith form, convex "
           "hull, quantile/mode, stationary distribution and Fisher test cases agree with SymPy 1.14.0.")
+    claim_cases = check_v10_claims(sp)
+    print(f"{claim_cases} v0.10 claim verdicts and bounded scans agree with predicates evaluated in SymPy 1.14.0.")
 
 
 if __name__ == "__main__":

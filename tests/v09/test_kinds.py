@@ -29,6 +29,7 @@ V08_KINDS = ("int", "int_list", "int_pairs", "rational", "rational_list", "scala
              "distribution", "function", "function_list", "rational_function", "symbol", "symbols", "bindings",
              "point", "side", "object")
 NEW_KINDS = ("polynomial", "interval_set", "relation")
+LATER_KINDS = ("claim",)  # The kind that v0.10 adds after those of v0.9.
 RELATIONS = ("=", "<", "<=", ">", ">=")
 # The JSON Schema keywords of the frozen v0.7 input schemas, without "not", plus $defs and $ref: the portable subset
 # that tests/v08/test_mcp_areas.py holds every area tool to.
@@ -94,11 +95,13 @@ def load_tool():
 
 class KindTableTests(unittest.TestCase):
     def test_new_kinds_follow_the_v08_kinds(self):
-        """The order is published, so the kinds of v0.8 keep their places and the new ones follow "object"."""
-        self.assertEqual(registry.KIND_NAMES, (*V08_KINDS, *NEW_KINDS))
+        """The order is published, so the kinds of v0.8 keep their places, the new ones follow "object" and the kind
+        of v0.10 follows them."""
+        self.assertEqual(registry.KIND_NAMES, (*V08_KINDS, *NEW_KINDS, *LATER_KINDS))
         self.assertEqual(tuple(KINDS), registry.KIND_NAMES)
         self.assertEqual(list(definitions(V08_KINDS)), [*V08_KINDS, "envelope", "handle"])
-        self.assertEqual(list(definitions(registry.KIND_NAMES)), [*V08_KINDS, *NEW_KINDS, "envelope", "handle"])
+        self.assertEqual(list(definitions(registry.KIND_NAMES)),
+                         [*V08_KINDS, *NEW_KINDS, *LATER_KINDS, "envelope", "handle"])
         self.assertEqual(list(definitions(["interval_set"])), ["scalar", "interval_set", "envelope", "handle"])
         self.assertEqual(list(definitions(["relation", "polynomial"])), ["polynomial", "relation", "envelope",
                                                                          "handle"])

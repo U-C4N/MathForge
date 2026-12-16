@@ -231,25 +231,26 @@ class DualVersionTest(unittest.TestCase):
             operations = mf.capabilities()["operations"]
             names = [entry["name"] for entry in operations]
             # The 102 frozen v0.7 entries, then the v6 operations in the order of their families (area packages in
-            # name order: continued_fraction and the seventeen v0.9 number theory operations among the 66 of v0.8 and
-            # v0.9), and the demo's demo_variable: the superseding integer_gcd keeps its one frozen v0.7 entry.
-            self.assertEqual(len(operations), len(frozen["operations"]) + 67)
+            # name order: continued_fraction and the seventeen v0.9 number theory operations among the 68 of v0.8,
+            # v0.9 and v0.10), and the demo's demo_variable: the superseding integer_gcd keeps its one frozen v0.7
+            # entry.
+            self.assertEqual(len(operations), len(frozen["operations"]) + 69)
             self.assertEqual(names[len(frozen["operations"]):],
                              ["count_real_roots", "complex_roots", "interpolate", "denest_sqrt", "sturm_sequence",
                               "cyclotomic_polynomial", "partitions", "derangements", "bell", "stirling1", "solve_abs",
                               "solve_sqrt", "distance", "polygon_area", "line_intersection", "orientation",
                               "convex_hull", "trig_power_antiderivative", "trig_power_integral", "matrix_power",
                               "eigenvectors", "definiteness", "gram_schmidt", "hermite_normal_form",
-                              "smith_normal_form", "continued_fraction", "powmod", "multiplicative_order",
-                              "primitive_root", "legendre_symbol", "jacobi_symbol", "sqrt_mod", "next_prime",
-                              "prev_prime", "linear_diophantine", "quadratic_continued_fraction", "convergents",
-                              "pell_fundamental", "moebius", "divisor_sigma", "integer_nth_root", "discrete_log",
-                              "two_squares", "digits", "rational_approximation", "sum_polynomial", "geometric_sum",
-                              "geometric_series", "polynomial_geometric_series", "series_coefficients", "residue",
-                              "set_union", "set_intersection", "set_difference", "set_complement",
+                              "smith_normal_form", "check_claim", "bounded_search", "continued_fraction", "powmod",
+                              "multiplicative_order", "primitive_root", "legendre_symbol", "jacobi_symbol", "sqrt_mod",
+                              "next_prime", "prev_prime", "linear_diophantine", "quadratic_continued_fraction",
+                              "convergents", "pell_fundamental", "moebius", "divisor_sigma", "integer_nth_root",
+                              "discrete_log", "two_squares", "digits", "rational_approximation", "sum_polynomial",
+                              "geometric_sum", "geometric_series", "polynomial_geometric_series", "series_coefficients",
+                              "residue", "set_union", "set_intersection", "set_difference", "set_complement",
                               "set_symmetric_difference", "correlation", "linear_regression", "quantile", "mode",
-                              "stationary_distribution", "fisher_exact", "dot", "cross", "projection",
-                              "triple_product", "demo_variable"])
+                              "stationary_distribution", "fisher_exact", "dot", "cross", "projection", "triple_product",
+                              "demo_variable"])
             self.assertEqual(names.count("integer_gcd"), 1)
             self.assertEqual(len(names), len(set(names)))
             catalog = [entry["name"] for entry in call_tool("mathforge.catalog", {"limit": 200}).payload["operations"]]
@@ -369,6 +370,7 @@ class FamilyListTest(unittest.TestCase):
                                                   "mathforge.areas.linalg.eigen",
                                                   "mathforge.areas.linalg.forms",
                                                   "mathforge.areas.linalg.lattice",
+                                                  "mathforge.areas.logic.claims",
                                                   PILOT,
                                                   "mathforge.areas.ntheory.modular",
                                                   "mathforge.areas.ntheory.prime_search",
@@ -407,6 +409,7 @@ class FamilyListTest(unittest.TestCase):
                                                       "mathforge.areas.linalg.eigen",
                                                       "mathforge.areas.linalg.forms",
                                                       "mathforge.areas.linalg.lattice",
+                                                      "mathforge.areas.logic.claims",
                                                       PILOT,
                                                       "mathforge.areas.ntheory.modular",
                                                       "mathforge.areas.ntheory.prime_search",
@@ -441,6 +444,7 @@ class FamilyListTest(unittest.TestCase):
                                                   "mathforge.areas.linalg.eigen",
                                                   "mathforge.areas.linalg.forms",
                                                   "mathforge.areas.linalg.lattice",
+                                                  "mathforge.areas.logic.claims",
                                                   PILOT,
                                                   "mathforge.areas.ntheory.modular",
                                                   "mathforge.areas.ntheory.prime_search",

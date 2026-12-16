@@ -87,6 +87,8 @@ __all__ = [
     "gram_schmidt",
     "hermite_normal_form",
     "smith_normal_form",
+    "check_claim",
+    "bounded_search",
     "continued_fraction",
     "powmod",
     "multiplicative_order",
@@ -157,6 +159,7 @@ if TYPE_CHECKING:
     from ..areas.integrals.trig_powers import PiLinear
     from ..areas.linalg.eigen import RationalEigenvectors
     from ..areas.linalg.forms import Inertia
+    from ..areas.logic.claims import Claim, ClaimScan, ClaimVerdict
     from ..areas.ntheory.continued_fraction import ContinuedFraction
     from ..areas.ntheory.diophantine import DiophantineSolution
     from ..areas.ntheory.discrete import DiscreteLogarithm, SumOfTwoSquares
@@ -504,6 +507,14 @@ def hermite_normal_form(M: Matrix, *, limits: ComputationLimits | None = None) -
 
 def smith_normal_form(M: Matrix, *, limits: ComputationLimits | None = None) -> Result[tuple[int, ...]]:
     return run_v6("smith_normal_form", dict(M=M), limits=limits)
+
+
+def check_claim(claim: Claim, *, limits: ComputationLimits | None = None) -> Result[ClaimVerdict]:
+    return run_v6("check_claim", dict(claim=claim), limits=limits)
+
+
+def bounded_search(claim: Claim, limit: int = 10, *, limits: ComputationLimits | None = None) -> Result[ClaimScan]:
+    return run_v6("bounded_search", dict(claim=claim, limit=limit), limits=limits)
 
 
 def continued_fraction(value: Rational | int, *, limits: ComputationLimits | None = None) -> Result[ContinuedFraction]:

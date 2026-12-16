@@ -122,3 +122,37 @@ jobs:
       - run: python -m pip install sympy==1.14.0
       - name: Compare bounded exact cases with a development oracle
         run: python tools/check_sympy.py
+
+  # v0.10 Lean bridge: every exported case is compiled with the pinned Lean and Mathlib, and the bridge's tests run
+  # with the real compiler. lean-action reads lean-toolchain and lake-manifest.json from the workspace, so the pinned
+  # template is written there first. The jobs above never need Lean.
+  lean:
+    name: Lean proofs of exported results
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      MATHFORGE_LEAN_WORKSPACE: ${{ github.workspace }}/.lean-workspace
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Install without runtime dependencies
+        run: python -m pip install --no-deps -e .
+      - name: Write the pinned workspace files
+        run: python -c "from mathforge.formal.workspace import install_workspace; print(install_workspace())"
+      - name: Install elan and restore the Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: .lean-workspace
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+      - name: Set up the Lean workspace
+        run: python -m mathforge.formal setup
+      - name: Compile every exported case and audit its theorems
+        run: python tools/check_lean.py
+      - name: Run every Lean bridge test module with the real compiler (no skips)
+        run: MATHFORGE_LEAN_TESTS=1 python -m unittest discover -s tests/v10 -t . -v

@@ -3,16 +3,19 @@
 The adapter serves its tools over **stdio only**. It does not open a port,
 require an API key, retain a server Workspace, or offer file-management tools.
 
-The tool list has three parts, always in this order:
+The tool list has four parts, always in this order:
 
 1. The thirty **curated tools** of v0.7. Their names, order and input schemas are unchanged.
 2. The **area tools**. Each serves a group of mathematical areas, and the list contains only the tools whose
-   areas hold at least one operation. Nine exist today: `mathforge.algebra`, `mathforge.analysis`,
-   `mathforge.discrete`, `mathforge.equations`, `mathforge.geometry`, `mathforge.linalg`, `mathforge.ntheory`,
-   `mathforge.numeric` and `mathforge.stats`.
+   areas hold at least one operation. Ten exist today: `mathforge.algebra`, `mathforge.analysis`,
+   `mathforge.discrete`, `mathforge.equations`, `mathforge.geometry`, `mathforge.linalg`, `mathforge.logic`,
+   `mathforge.ntheory`, `mathforge.numeric` and `mathforge.stats`.
 3. `mathforge.catalog`, which finds operations by name, summary or area.
+4. The two **Lean tools** of v0.10: `mathforge.lean_export`, which writes a verified result as Lean 4 theorems
+   and can have Lean check them, and `mathforge.lean_check`, which compiles a Lean source and is off unless the
+   server's environment turns it on (see [Check results with Lean](#check-results-with-lean)).
 
-That makes 40 tools today. The list grows as areas gain operations; the protocol's tool listing and
+That makes 43 tools today. The list grows as areas gain operations; the protocol's tool listing and
 `mathforge.capabilities` always show the current one. `api_version` stays 1.
 
 ```python
@@ -20,10 +23,11 @@ import mathforge as mf
 
 names = [tool["name"] for tool in mf.capabilities()["tools"]]
 assert names[0] == "mathforge.capabilities" and names[29] == "mathforge.compute"
-assert names[30:-1] == ["mathforge.algebra", "mathforge.analysis", "mathforge.discrete",
+assert names[30:-3] == ["mathforge.algebra", "mathforge.analysis", "mathforge.discrete",
                         "mathforge.equations", "mathforge.geometry", "mathforge.linalg",
-                        "mathforge.ntheory", "mathforge.numeric", "mathforge.stats"]
-assert names[-1] == "mathforge.catalog" and len(names) == 40
+                        "mathforge.logic", "mathforge.ntheory", "mathforge.numeric",
+                        "mathforge.stats"]
+assert names[-3:] == ["mathforge.catalog", "mathforge.lean_export", "mathforge.lean_check"] and len(names) == 43
 ```
 
 ## Install and start
@@ -223,7 +227,7 @@ and returns a version 5 result.
 ## Run an operation through an area tool
 
 An area tool runs one operation of its areas, named in the request. The areas are those of the
-[area modules](areas.md). The nine tools serve:
+[area modules](areas.md). The ten tools serve:
 
 | Tool | Areas |
 | --- | --- |
@@ -233,6 +237,7 @@ An area tool runs one operation of its areas, named in the request. The areas ar
 | `mathforge.equations` | `equations` |
 | `mathforge.geometry` | `geometry`, `vector` |
 | `mathforge.linalg` | `linalg` |
+| `mathforge.logic` | `logic` |
 | `mathforge.ntheory` | `ntheory`, `crypto` |
 | `mathforge.numeric` | `numeric` |
 | `mathforge.stats` | `stats` |
@@ -305,6 +310,7 @@ below, or a canonical object envelope.
 | `symbol` | A variable name | `"x"` |
 | `symbols` | An array of variable names | `["x", "y"]` |
 | `bindings` | An object from variable names to `scalar` | `{"x": "sqrt(2)"}` |
+| `claim` | A claim of the claim language, at most 16384 characters; it binds its own names | `"forall n in 1..10: n^2 >= n"` |
 | `object` | None: a canonical envelope only | |
 
 JSON decimal numbers and `true`/`false` are never exact numbers: send `"1/2"`, not `0.5`. A string of digits has at
@@ -440,8 +446,9 @@ document is no operand, and its value's canonical envelope, which `mathforge.com
 format version, which the response does not show. The store checks the digest of every document it returns,
 so a handle can only ever stand for the document it names. A string is a handle only when it matches
 `^mf:sha256:[0-9a-f]{64}$` exactly; anything else, such as uppercase digits or another prefix, is decoded as
-friendly input of the kind and fails as any other invalid string does. No friendly form contains a colon, so a handle
-is never mistaken for a number, a name or mathematical text.
+friendly input of the kind and fails as any other invalid string does. Only the text of a `claim` holds a colon, and
+only after a binder, as in `forall n in 1..9:`, so a handle is never mistaken for a number, a name or mathematical
+text.
 
 ```python
 unknown = call_tool("mathforge.ntheory", {"operation": "integer_gcd",
@@ -451,6 +458,110 @@ assert (error["stage"], error["code"], error["field"]) == ("input", "unknown_han
 assert error["next_actions"] == [
     "repeat the call that returned this handle and pass the handle of its new response instead",
     "or send this argument in full, in its friendly form when its kind has one (mathforge.catalog names the kind)"]
+```
+
+### Check a claim
+
+`mathforge.logic` runs the two operations of [claim checking](claims.md). `check_claim` decides a claim: proved or
+refuted, by a method that the independent checker repeated, or no conclusion. `bounded_search` counts the points of
+a claim's finite integer ranges where its body holds and where it fails, and takes a `limit` from 0 through 100 on
+the points that it lists of each kind (default 10). The `claim` argument is claim text in the provisional claim
+language, such as `"forall n in 1..10: n^2 >= n"`, or the canonical envelope of a `Claim`. It takes a handle as
+every argument that takes an envelope does, but the handle of a verdict or a scan stands for that value, which is
+no claim, and gives the error `invalid_input`. A claim binds its own names: `symbol_ids` does not apply to it, and
+the response's `symbols` is empty.
+
+```json
+{
+  "operation": "check_claim",
+  "arguments": {"claim": "forall n in 0..40: is_prime(n^2 + n + 41)"}
+}
+```
+
+The response's `text` shows the verdict, its method and its witness, and the claim as the engine read it, in its
+canonical text with every binder written out, so that a claim read otherwise than the client meant is visible:
+
+```python
+reply = call_tool("mathforge.logic", {"operation": "check_claim",
+                                      "arguments": {"claim": "forall n in 0..40: is_prime(n^2 + n + 41)"}})
+assert not reply.is_error and reply.payload["symbols"] == []
+assert reply.payload["text"] == ("completed / value [exact; complete]: refuted by counterexample n = 40: "
+                                 "forall n in 0..40: is_prime(n^2 + n + 41)")
+verdict = mf.from_data(reply.payload["result"]).value
+assert (verdict.status, verdict.method, verdict.witness) == ("refuted", "counterexample", (("n", 40),))
+
+scan = call_tool("mathforge.logic", {"operation": "bounded_search",
+                                     "arguments": {"claim": "∀ a, b ∈ 1..6: gcd(a, b) = 1", "limit": 3}})
+assert scan.payload["text"] == ("completed / value [exact; complete]: 36 points, 23 holding (first a = 1, b = 1), "
+                                "13 failing (first a = 2, b = 2): forall a, b in 1..6: gcd(a, b) = 1")
+```
+
+Over N, Z, Q and R, and over ranges too long to evaluate point by point, `check_claim` decides polynomial identities,
+claims about one rational or real variable built from comparisons of polynomials, and claims about one integer
+variable built from such comparisons and from remainders by constants (`divides`, `congruent`, `is_even`, `is_odd`
+and `%`), as the [claims guide](claims.md#decide-claims-over-n-z-q-and-r) describes; for other claims over N, Z, Q
+and R it searches small values for a counterexample or a witness. A request over R:
+
+```json
+{
+  "operation": "check_claim",
+  "arguments": {"claim": "exists x in R: x^2 = 2"}
+}
+```
+
+Its answer names the method `real_cells`, which cut the real line at the roots of `x^2 - 2`, and its witness, the
+irrational point −√2, as a real algebraic number: root 0, from the left, of the integer polynomial t² − 2. In `result`
+the witness is a `real_algebraic_root` envelope with the polynomial's coefficients from the constant term up:
+
+```text
+completed / value [exact; complete]: proved by real_cells x = RootOf(t^2 - 2; real_index=0): exists x in R: x^2 = 2
+```
+
+```python
+real_reply = call_tool("mathforge.logic", {"operation": "check_claim",
+                                           "arguments": {"claim": "exists x in R: x^2 = 2"}})
+assert real_reply.payload["text"] == ("completed / value [exact; complete]: proved by real_cells "
+                                      "x = RootOf(t^2 - 2; real_index=0): exists x in R: x^2 = 2")
+(point,) = real_reply.payload["result"]["data"]["value"]["witness"]["items"]
+name, value = point["items"]
+assert name == {"type": "text", "value": "x"}
+assert value == {"type": "real_algebraic_root", "integer_coefficients": ["-2", "0", "1"], "real_index": "0"}
+assert mf.from_data(real_reply.payload["result"]).value.witness == (("x", mf.RealAlgebraicRoot((-2, 0, 1), 0)),)
+```
+
+`integer_cells` decides a claim about one integer variable that tests remainders, and one over a range too long to
+evaluate point by point, whose end the canonical text writes out in digits:
+
+```python
+for claim, text in (("forall n in Z: congruent(n^5, n, 30)", "forall n in Z: congruent(n^5, n, 30)"),
+                    ("forall n in 1..10^30: n > 0", "forall n in 1..1000000000000000000000000000000: n > 0")):
+    integer_reply = call_tool("mathforge.logic", {"operation": "check_claim", "arguments": {"claim": claim}})
+    assert integer_reply.payload["text"] == "completed / value [exact; complete]: proved by integer_cells: " + text
+```
+
+A claim that this version does not decide, such as an inequality in two real variables or a claim with a quantifier
+over N, Z, Q or R inside its body, is no error: the result has the outcome `no_conclusion` and an `Unevaluated`
+record of the kind `claim` with the reason `outside_decidable_class`, and says nothing about the claim's truth. Text
+that does not parse is the error `parse_syntax` at `arguments.claim`, with the `start` and `end` of the offending
+text. A claim that reaches an undefined term, such as a division by zero, before anything decides it is the error
+`invalid_input`, whose message names the point and the term, and a claim that needs more than the budget is
+`resource_limit_exceeded`.
+
+```python
+def check_claim(text):
+    return call_tool("mathforge.logic", {"operation": "check_claim", "arguments": {"claim": text}})
+
+open_claim = check_claim("x^2 + y^2 >= 2*x*y")
+assert not open_claim.is_error
+assert mf.from_data(open_claim.payload["result"]).deferred.reason.code == "outside_decidable_class"
+
+error = check_claim("forall n in 1..3 n > 0").payload["error"]
+assert (error["code"], error["field"], error["start"], error["end"]) == ("parse_syntax", "arguments.claim", 17, 18)
+
+error = check_claim("forall n in 0..3: n/n = 1").payload["error"]
+assert (error["code"], error["message"]) == ("invalid_input", "undefined at n = 0: division by zero in n / n")
+
+assert check_claim(reply.payload["handle"]).payload["error"]["code"] == "invalid_input"  # A verdict is no claim.
 ```
 
 ### Treat the schemas as hints
@@ -521,6 +632,161 @@ older = next(entry for entry in entries if entry["name"] == "rank")
 assert older["arguments"] == [] and older["returns"] == ""
 ```
 
+## Check results with Lean
+
+MathForge computes with its own engine and checks every answer with an independent checker. The two Lean tools add
+a formal check by Lean 4 and Mathlib, when they are installed on the server's machine: Lean only checks what
+MathForge exports. The [Lean guide](lean.md) explains how to install them and how to read what was proved.
+
+| Tool | Required arguments | Other arguments |
+| --- | --- | --- |
+| `mathforge.lean_export` | `result` | `check` (default `false`), `timeout_seconds` (1 through 300, default 120) |
+| `mathforge.lean_check` | `source` | `timeout_seconds` (1 through 300, default 120) |
+
+`mathforge.lean_export` takes a result as the [handle](#pass-a-result-on-by-its-handle) of an earlier response or as
+its whole Result document, exactly as returned. Here the handle of a Result stands for the whole Result, its request
+included, since the request is what the theorems state. The server verifies the result again, writes it as Lean
+theorems and returns them under `lean`:
+
+- `source`: the Lean file, which imports Mathlib, states each theorem with its proof and ends with one
+  `#print axioms` line per theorem.
+- `operation` and `imports`: the operation of the result and the modules the file imports.
+- `theorems`: for each theorem its `name`, `proves`, the one sentence it states, and `not_proved`, what the
+  MathForge result claims beyond it, such as the minimality of the exponent that `discrete_log` returns.
+
+With `check: true` the server also compiles the source with the installed Lean and returns the compile `report`;
+otherwise `report` is null. The report has these keys:
+
+- `status`: `ok`, `error` (Lean reported an error), `rejected` (the source was refused before Lean started),
+  `unavailable` (no Lean installation was found) or `timeout`.
+- `proved`: true only when Lean compiled the file without an error, the file defines at least one theorem and
+  declares no axiom of its own, no theorem uses `sorry`, and every theorem depends on the standard axioms
+  `propext`, `Classical.choice` and `Quot.sound` only. Anything else is not proved.
+- `reason`: empty when proved, otherwise why not, such as `compile_error`, `no_toolchain`, `timeout`, `sorry` or
+  `nonstandard_axiom:<name>`.
+- `messages`: what Lean reported, errors first, each with `severity`, `line` (from 1), `column` (from 0),
+  `end_line`, `end_column` and `text`.
+- `theorems`: each theorem of the file with its `axioms` and whether it is `proved`. A theorem that is missing
+  from the list is not proved. The list is empty when Lean's audit of the theorems did not run, as when nothing
+  was compiled, after a time-out or after a compile that stopped before the end of the file.
+- `seconds`: the compile's wall time, null when nothing was compiled; `toolchain`: the Lean and Mathlib versions.
+
+```python
+gcd = call_tool("mathforge.ntheory", {"operation": "integer_gcd", "arguments": {"a": 12, "b": 18}})
+reply = call_tool("mathforge.lean_export", {"result": gcd.payload["handle"]})
+assert not reply.is_error and reply.payload["report"] is None
+lean = reply.payload["lean"]
+assert "Int.gcd 12 18 = 6" in lean["source"] and lean["imports"] == ["Mathlib"]
+assert [theorem["proves"] for theorem in lean["theorems"]] == ["gcd(12, 18) = 6"]
+
+checked = call_tool("mathforge.lean_export", {"result": gcd.payload["result"], "check": True})
+report = checked.payload["report"]
+assert not checked.is_error and report["status"] in ("ok", "unavailable")
+assert report["proved"] == (report["status"] == "ok")
+```
+
+A compile that does not prove is a report, not an error: the call succeeds, and `proved` and `reason` say what
+happened. A result that cannot be exported is an error with the code `not_exportable`, stage `export`, field
+`result`, and one of these reasons:
+
+| Reason | When |
+| --- | --- |
+| `unsupported_operation` | No exporter states the result's operation; the first next action lists the operations that have one |
+| `not_verified` | `mathforge.verify` does not verify the result, so it states nothing to prove |
+| `no_value` | The result has no value, as a failed or deferred one |
+| `not_a_result` | The document is no Result, as the `RealFunction` of `mathforge.parse_function` |
+| `no_request` | The Result names no operation request |
+| `out_of_scope` | The operation's Lean statement does not cover this input or value; `message` says why |
+| `too_large` | A number or the source is beyond a fixed limit of the export |
+
+```python
+mean = call_tool("mathforge.stats", {"operation": "mean", "arguments": {"data": [1, 2]}})
+refused = call_tool("mathforge.lean_export", {"result": mean.payload["handle"]})
+error = refused.payload["error"]
+assert refused.is_error and refused.payload["lean"] is None
+assert (error["code"], error["reason"], error["stage"]) == ("not_exportable", "unsupported_operation", "export")
+assert "integer_gcd" in error["next_actions"][0]
+```
+
+`mathforge.lean_check` compiles a Lean source that the client wrote, of at most 262144 bytes in UTF-8, and returns
+the same `report`. It audits only the theorems that the source names. Lean runs code while it compiles, and the
+source does not run in a sandbox: before Lean starts, a scan rejects every construct known to run code at compile
+time, such as `#eval`, `run_cmd`, `elab` and `open Lean`, with the status `rejected`, but a scan cannot exclude every
+route. The tool is therefore **disabled unless the server's environment sets `MATHFORGE_LEAN_SOURCES` to `1`**,
+which the server reads on every call. Otherwise the call neither scans nor compiles and returns the error with the
+code `disabled` and the reason `lean_sources_disabled`, whose next actions say how to enable the tool, what that
+risks, and that `mathforge.lean_export` with `check: true` checks MathForge results, whose Lean source MathForge
+writes itself. That tool is always enabled.
+
+```python
+import os
+
+reply = call_tool("mathforge.lean_check", {"source": "theorem t : True := trivial"})
+if os.environ.get("MATHFORGE_LEAN_SOURCES") != "1":
+    error = reply.payload["error"]
+    assert reply.is_error and reply.payload["report"] is None
+    assert (error["code"], error["reason"]) == ("disabled", "lean_sources_disabled")
+```
+
+To turn it on, give the server the variable in its client configuration, and only where every client of the
+server may run code on that machine:
+
+```json
+{
+  "mcpServers": {
+    "mathforge": {
+      "command": "mathforge-mcp",
+      "args": [],
+      "env": {"MATHFORGE_LEAN_SOURCES": "1"}
+    }
+  }
+}
+```
+
+Then `{"source": "#eval 1"}` returns a report with the status `rejected` and the reason `unsafe_source:#eval`,
+without an error and without starting Lean. A source that Lean compiles without an error is still not proved when
+it declares an axiom of its own, even one that no theorem uses, or defines no theorem. Here the variable is set in
+the process that runs the tools, as the configuration above sets it for the server, and restored afterwards:
+
+```python
+saved = os.environ.get("MATHFORGE_LEAN_SOURCES")
+os.environ["MATHFORGE_LEAN_SOURCES"] = "1"
+try:
+    rejected = call_tool("mathforge.lean_check", {"source": "#eval 1"})
+    axiom = call_tool("mathforge.lean_check", {"source": "axiom extra : 1 = 2\n\ntheorem t : True := trivial\n"})
+    empty = call_tool("mathforge.lean_check", {"source": "def one : Nat := 1\n"})
+finally:
+    if saved is None:
+        del os.environ["MATHFORGE_LEAN_SOURCES"]
+    else:
+        os.environ["MATHFORGE_LEAN_SOURCES"] = saved
+report = rejected.payload["report"]
+assert not rejected.is_error and (report["status"], report["reason"]) == ("rejected", "unsafe_source:#eval")
+for reply, reason in ((axiom, "nonstandard_axiom:extra"), (empty, "no_theorem")):
+    report = reply.payload["report"]
+    assert not reply.is_error and not report["proved"] and report["status"] in ("ok", "unavailable")
+    if report["status"] == "ok":
+        assert report["reason"] == reason
+axiom_report = axiom.payload["report"]
+if axiom_report["status"] == "ok":
+    assert axiom_report["theorems"] == [{"name": "t", "axioms": [], "proved": True}]
+```
+
+The theorem `t` itself depends on no axiom, yet the file is not proved, because it declares `extra`.
+
+A compile takes as long as Lean needs, about 20 seconds or more for the import of Mathlib alone, and the call waits
+for it: give the client a request timeout above `timeout_seconds`. At `timeout_seconds` the server stops the
+compiler and every process it started, and the report's status is `timeout`. The first compile of a server process
+also looks the Lean installation up once, which takes up to two more minutes in the worst case. The server runs the
+compiles in a worker of their own, one at a time, and the rest of a Lean tool's call (the checks of its arguments,
+its handle and the export) as it runs every other tool. So while a compile runs, the other tools answer, and so does
+every call of the Lean tools that does not compile, such as a disabled `lean_check`, invalid arguments or a result
+that cannot be exported; only a second compile waits for the first.
+
+The response stays within the response byte limit. The `source` of a document is never cut. When the messages of a
+report would exceed the limit, the last ones are left out and a final `information` message says how many; a
+response that would exceed the limit even without messages is the error `response_too_large`.
+
 ## Understand the result
 
 Computation tools return a structured wrapper containing:
@@ -533,8 +799,9 @@ Computation tools return a structured wrapper containing:
 - `error`: stage, code, message, available field/source-span information, a reason and the next actions, or null.
 
 `capabilities` instead returns its own descriptive metadata object, which lists every
-tool, the area tools and the catalog included, and each operation with its `mcp_tool`
-(null when no tool runs it). `catalog` returns its own listing, described above. For the
+tool, the area tools, the catalog and the Lean tools included, and each operation with its `mcp_tool`
+(null when no tool runs it). `catalog` returns its own listing, described above, and the Lean tools
+return the documents and reports described under [Check results with Lean](#check-results-with-lean). For the
 operations of v0.7, `capabilities` names `mathforge.compute`, as its frozen v0.7 entries do,
 while the catalog names the typed area tool; both tools run them. Tools declare
 input/output schemas. Structured results are also supplied as JSON text content
@@ -566,7 +833,7 @@ stored verification labels are not trusted.
 
 ### Read the reason of an error
 
-Every error object, also the catalog's, has eight keys: `stage`, `code`, `message`, `field`, `start` and `end` as
+Every error object, also those of the catalog and the Lean tools, has eight keys: `stage`, `code`, `message`, `field`, `start` and `end` as
 before, and two more. `reason` is a stable snake_case code that says what kind of failure it is, and `next_actions`
 is a list, possibly empty, of short instructions that an agent may follow next. Both derive from the error's code,
 stage and field, never from its message, and the same call gives the same ones. The `error` of a core Result, its
@@ -590,6 +857,8 @@ its `Unevaluated` record carries its own.
 | `invalid_document` | An envelope is not a valid MathForge document (code `invalid_serialization`) | Send the envelope exactly as returned, or its handle where the tool takes one; `mathforge.verify` takes the whole Result document only |
 | `parse_syntax` | Mathematical text does not parse | Correct the text at `start`..`end` of the field |
 | `unknown_symbol` | Text uses an undeclared name | Declare every name in `variables` or `variable`; for a number field, write closed text without names |
+| `lean_sources_disabled` | `mathforge.lean_check` was called while the server's environment does not set `MATHFORGE_LEAN_SOURCES=1` (code `disabled`) | Enable it in the server's environment, knowing the risk, or check a MathForge result with `mathforge.lean_export` and `check: true` |
+| `unsupported_operation`, `not_verified`, `no_value`, `not_a_result`, `no_request`, `out_of_scope`, `too_large` | `mathforge.lean_export` cannot export the result (code `not_exportable`; see [Check results with Lean](#check-results-with-lean)) | For `unsupported_operation`, export a result of an operation that the first next action lists; otherwise as the next actions say |
 
 Any other code, such as `division_by_zero`, `singular_matrix` or `execution_error`, is its own reason, with no next
 actions. A client should branch on `reason` and treat an unknown one as it would its `code`.
@@ -628,6 +897,9 @@ A v0.7 client keeps working. The changes are additive, and `api_version` stays 1
   tools do not change; among them only `mathforge.compute` reads a handle, as an operand: an operand string that
   matches the handle pattern, an `invalid_input` at stage `decoding` before, now resolves or fails with
   `unknown_handle` at stage `input`, although the frozen schema of `mathforge.compute` does not list handles.
+- Since v0.10, `mathforge.lean_export` and `mathforge.lean_check` follow `mathforge.catalog` at the end of the tool
+  listing and of `mathforge.capabilities`, which describes them; no earlier tool, schema or result changes. Each has
+  its own output schema. `mathforge.lean_check` is listed even while it is disabled.
 
 ```python
 from mathforge.deferred import Reason, Unevaluated

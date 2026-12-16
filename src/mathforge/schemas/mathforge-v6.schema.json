@@ -2376,6 +2376,96 @@
           "if": {
             "properties": {
               "type": {
+                "const": "v6_claim"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/v6_claim"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "v6_claim_binder"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/v6_claim_binder"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "v6_claim_node"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/v6_claim_node"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "v6_claim_scan"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/v6_claim_scan"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "v6_claim_variable"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/v6_claim_variable"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "v6_claim_verdict"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/v6_claim_verdict"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
                 "const": "v6_continued_fraction"
               }
             },
@@ -2721,6 +2811,12 @@
             "v5_taylor_polynomial",
             "v5_unevaluated_integral",
             "v5_unevaluated_limit",
+            "v6_claim",
+            "v6_claim_binder",
+            "v6_claim_node",
+            "v6_claim_scan",
+            "v6_claim_variable",
+            "v6_claim_verdict",
             "v6_continued_fraction",
             "v6_denested_root",
             "v6_diophantine_solution",
@@ -3701,6 +3797,79 @@
           "if": {
             "properties": {
               "operation": {
+                "const": "bounded_search"
+              }
+            },
+            "required": [
+              "operation"
+            ]
+          },
+          "then": {
+            "additionalProperties": false,
+            "properties": {
+              "arguments": {
+                "items": false,
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "const": "claim"
+                      },
+                      "value": {
+                        "$ref": "#/$defs/node"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "value"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "const": "limit"
+                      },
+                      "value": {
+                        "$ref": "#/$defs/node"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "value"
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "type": "array"
+              },
+              "operation": {
+                "const": "bounded_search"
+              },
+              "type": {
+                "const": "operation_request"
+              },
+              "version": {
+                "const": 6
+              }
+            },
+            "required": [
+              "type",
+              "operation",
+              "arguments",
+              "version"
+            ],
+            "type": "object"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
                 "const": "catalan"
               }
             },
@@ -3884,6 +4053,63 @@
               "type",
               "operation",
               "arguments"
+            ],
+            "type": "object"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "check_claim"
+              }
+            },
+            "required": [
+              "operation"
+            ]
+          },
+          "then": {
+            "additionalProperties": false,
+            "properties": {
+              "arguments": {
+                "items": false,
+                "maxItems": 1,
+                "minItems": 1,
+                "prefixItems": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "const": "claim"
+                      },
+                      "value": {
+                        "$ref": "#/$defs/node"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "value"
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "type": "array"
+              },
+              "operation": {
+                "const": "check_claim"
+              },
+              "type": {
+                "const": "operation_request"
+              },
+              "version": {
+                "const": 6
+              }
+            },
+            "required": [
+              "type",
+              "operation",
+              "arguments",
+              "version"
             ],
             "type": "object"
           }
@@ -13635,9 +13861,11 @@
                     "bernoulli",
                     "binomial",
                     "binomial_distribution",
+                    "bounded_search",
                     "catalan",
                     "cdf",
                     "charpoly",
+                    "check_claim",
                     "columnspace",
                     "complex_add",
                     "complex_algebraic",
@@ -13876,6 +14104,8 @@
                     "trace",
                     "variance",
                     "bell",
+                    "bounded_search",
+                    "check_claim",
                     "complex_roots",
                     "continued_fraction",
                     "convergents",
@@ -15782,6 +16012,154 @@
         "variable",
         "point",
         "side"
+      ],
+      "type": "object"
+    },
+    "v6_claim": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "$ref": "#/$defs/node"
+        },
+        "type": {
+          "const": "v6_claim"
+        }
+      },
+      "required": [
+        "type",
+        "body"
+      ],
+      "type": "object"
+    },
+    "v6_claim_binder": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "$ref": "#/$defs/node"
+        },
+        "high": {
+          "$ref": "#/$defs/node"
+        },
+        "low": {
+          "$ref": "#/$defs/node"
+        },
+        "name": {
+          "$ref": "#/$defs/node"
+        },
+        "quantifier": {
+          "$ref": "#/$defs/node"
+        },
+        "type": {
+          "const": "v6_claim_binder"
+        }
+      },
+      "required": [
+        "type",
+        "quantifier",
+        "name",
+        "domain",
+        "low",
+        "high"
+      ],
+      "type": "object"
+    },
+    "v6_claim_node": {
+      "additionalProperties": false,
+      "properties": {
+        "head": {
+          "$ref": "#/$defs/node"
+        },
+        "parts": {
+          "$ref": "#/$defs/node"
+        },
+        "type": {
+          "const": "v6_claim_node"
+        }
+      },
+      "required": [
+        "type",
+        "head",
+        "parts"
+      ],
+      "type": "object"
+    },
+    "v6_claim_scan": {
+      "additionalProperties": false,
+      "properties": {
+        "claim": {
+          "$ref": "#/$defs/node"
+        },
+        "failing": {
+          "$ref": "#/$defs/node"
+        },
+        "first_failing": {
+          "$ref": "#/$defs/node"
+        },
+        "first_holding": {
+          "$ref": "#/$defs/node"
+        },
+        "holding": {
+          "$ref": "#/$defs/node"
+        },
+        "points": {
+          "$ref": "#/$defs/node"
+        },
+        "type": {
+          "const": "v6_claim_scan"
+        }
+      },
+      "required": [
+        "type",
+        "claim",
+        "points",
+        "holding",
+        "failing",
+        "first_holding",
+        "first_failing"
+      ],
+      "type": "object"
+    },
+    "v6_claim_variable": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/node"
+        },
+        "type": {
+          "const": "v6_claim_variable"
+        }
+      },
+      "required": [
+        "type",
+        "name"
+      ],
+      "type": "object"
+    },
+    "v6_claim_verdict": {
+      "additionalProperties": false,
+      "properties": {
+        "claim": {
+          "$ref": "#/$defs/node"
+        },
+        "method": {
+          "$ref": "#/$defs/node"
+        },
+        "status": {
+          "$ref": "#/$defs/node"
+        },
+        "type": {
+          "const": "v6_claim_verdict"
+        },
+        "witness": {
+          "$ref": "#/$defs/node"
+        }
+      },
+      "required": [
+        "type",
+        "claim",
+        "status",
+        "method",
+        "witness"
       ],
       "type": "object"
     },

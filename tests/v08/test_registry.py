@@ -146,9 +146,9 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(registry.AREAS, ("expr", "algebra", "sets", "logic", "equations", "analysis", "series",
                                           "integrals", "ode", "special", "linalg", "stats", "ntheory", "discrete",
                                           "geometry", "vector", "numeric", "crypto"))
-        self.assertEqual(len(registry.KIND_NAMES), 21)
-        # The kinds of v0.9 follow those of v0.8, whose order is published.
-        self.assertEqual(registry.KIND_NAMES[17:], ("object", "polynomial", "interval_set", "relation"))
+        self.assertEqual(len(registry.KIND_NAMES), 22)
+        # The kinds of v0.9 follow those of v0.8, whose order is published, and the kind of v0.10 follows them.
+        self.assertEqual(registry.KIND_NAMES[17:], ("object", "polynomial", "interval_set", "relation", "claim"))
         self.assertEqual(len(registry.MCP_TOOLS), 12)
         covered = [area for areas in registry.MCP_TOOLS.values() for area in areas]
         self.assertEqual(sorted(covered), sorted(registry.AREAS))
@@ -179,16 +179,17 @@ class RegistryTests(unittest.TestCase):
                                               "trig_power_antiderivative", "trig_power_integral"})
         sizes = {area: len(registry.area_operations(area)) for area in registry.AREAS}
         self.assertEqual({area: size for area, size in sizes.items() if size},
-                         {"algebra": 18, "sets": 5, "equations": 2, "analysis": 6, "series": 8, "integrals": 6,
-                          "linalg": 11, "stats": 21, "ntheory": 27, "discrete": 11, "geometry": 5, "vector": 4,
-                          "numeric": 2})
+                         {"algebra": 18, "sets": 5, "logic": 2, "equations": 2, "analysis": 6, "series": 8,
+                          "integrals": 6, "linalg": 11, "stats": 21, "ntheory": 27, "discrete": 11, "geometry": 5,
+                          "vector": 4, "numeric": 2})
         self.assertEqual([spec.public_name for spec in registry.area_operations("series")],
                          ["function_limit", "geometric_series", "geometric_sum", "polynomial_geometric_series",
                           "residue", "series_coefficients", "sum_polynomial", "taylor"])
         analysis = registry.tool_operations("mathforge.analysis")
         self.assertEqual(len(analysis), 20)
         self.assertEqual({spec.area for spec in analysis}, {"analysis", "series", "integrals"})
-        self.assertEqual(registry.tool_operations("mathforge.logic"), ())
+        self.assertEqual([spec.name for spec in registry.tool_operations("mathforge.logic")],
+                         ["bounded_search", "check_claim"])
 
     def test_registry_is_built_once(self):
         guard = AssertionError("the registry imported a module after warm-up")

@@ -14,3 +14,4 @@ tests/fixtures/v7/* -text
 tests/fixtures/v5/manifest.json whitespace=cr-at-eol
 tests/fixtures/v6/manifest.json whitespace=cr-at-eol
 tests/fixtures/v7/manifest.json whitespace=cr-at-eol
+src/mathforge/formal/template/* text eol=lf

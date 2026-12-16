@@ -38,6 +38,8 @@ from .verification import verify
 from .workspace import ObjectRef, OperationRecord, Workspace
 from .rendering import RenderLimits, render_text, to_latex
 from .parsing import ParseError, ParseLimits, parse_expression, parse_problem
+from .claims import claim_text, parse_claim
+from .areas.logic.claims import Claim, ClaimBinder, ClaimNode, ClaimScan, ClaimVariable, ClaimVerdict
 from .capabilities import Capabilities, ToolCapability, capabilities
 from .analysis_types import ExcludedPoint, FunctionAnalysis, LimitValue, LocalExtremum, MonotonicRegion, ExtremumValue
 from typing import TYPE_CHECKING, Literal, overload
@@ -412,6 +414,7 @@ __all__ = [
     "poly_xgcd", "rank", "rational_function", "real_roots", "rref", "solve_system", "square_free",
     "RenderLimits", "render_text", "to_latex",
     "ParseError", "ParseLimits", "parse_expression", "parse_problem",
+    "parse_claim", "claim_text", "Claim", "ClaimBinder", "ClaimNode", "ClaimScan", "ClaimVariable", "ClaimVerdict",
     "Capabilities", "ToolCapability", "capabilities",
     "ExcludedPoint", "FunctionAnalysis", "LimitValue", "LocalExtremum", "MonotonicRegion",
     "limit", "analyze_function",

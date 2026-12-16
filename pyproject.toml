@@ -33,4 +33,4 @@ mathforge-mcp = "mathforge.mcp:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-mathforge = ["py.typed", "schemas/*.json"]
+mathforge = ["py.typed", "schemas/*.json", "formal/template/*"]

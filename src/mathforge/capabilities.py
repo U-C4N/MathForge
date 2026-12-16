@@ -1,7 +1,8 @@
-"""Dependency-free, machine-readable scope of the curated v0.7 interface, the area tools and the catalog.
+"""Dependency-free, machine-readable scope of the curated v0.7 interface, the area tools, the catalog and Lean.
 
 The thirty v0.7 tools and the v0.7 operation entries are frozen. The area tools, the v6 operation entries
-and the scope texts derive from the operation registry.
+and the scope texts derive from the operation registry. The two tools of the Lean bridge (v0.10) follow the
+catalog; describing them imports nothing of mathforge.formal.
 """
 
 from dataclasses import asdict
@@ -120,6 +121,27 @@ _CATALOG_DESCRIPTION = ("Search operations by name, summary or area. Each entry 
                         "those that mathforge.compute accepts.")
 
 
+FORMAL_TOOLS = ("mathforge.lean_export", "mathforge.lean_check")
+_FORMAL_DESCRIPTIONS = (
+    ("formal.to_lean",
+     "Write a verified MathForge result as Lean 4 theorems that Mathlib can check: pass its handle or its whole "
+     "Result document. The server verifies the result again first. With check: true it also compiles them with the "
+     "installed Lean and reports which theorems Lean proved with the standard axioms only; without Lean the report's "
+     "status is unavailable. Each theorem says what it proves and what the result claims beyond it."),
+    ("formal.check_lean",
+     "Compile a Lean 4 source with the installed Lean and Mathlib and report, for each of its named theorems, whether "
+     "Lean proved it with the standard axioms only; only named theorems are audited. The source is not run in a "
+     "sandbox: constructs that run code while Lean compiles (#eval, run_cmd, elab, open Lean and others) are rejected "
+     "before Lean starts, by a scan that cannot exclude every route. Disabled unless the server runs with "
+     "MATHFORGE_LEAN_SOURCES=1; for MathForge results use mathforge.lean_export with check: true."),
+)
+
+
+def formal_tools() -> list[str]:
+    """The MCP tools of the Lean bridge, in their order after mathforge.catalog."""
+    return list(FORMAL_TOOLS)
+
+
 def area_tools() -> list[str]:
     """The MCP area tools of registry.MCP_TOOLS that serve at least one operation, sorted by name."""
     from . import registry
@@ -171,7 +193,9 @@ def capabilities() -> Capabilities:
         "transports": ["stdio"],
         "tools": [dict(name="mathforge." + name, sdk=sdk, description=description)
                   for name, sdk, description in _TOOLS] + [_area_tool(tool) for tool in area_tools()] + [
-                      dict(name=CATALOG_TOOL, sdk="registry.specs", description=_CATALOG_DESCRIPTION)],
+                      dict(name=CATALOG_TOOL, sdk="registry.specs", description=_CATALOG_DESCRIPTION)] + [
+                      dict(name=name, sdk=sdk, description=description)
+                      for name, (sdk, description) in zip(FORMAL_TOOLS, _FORMAL_DESCRIPTIONS)],
         "operations": [dict(name=name, sdk=name if name == "verify" else "operations." + name,
                             mcp_tool="mathforge." + name if name in exposed else None, scope=scope)
                        for name, scope in _OPERATIONS] + registered[5] + [

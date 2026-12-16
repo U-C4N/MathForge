@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import patch
 
 import mathforge as mf
-from mathforge.capabilities import area_tools, capabilities
+from mathforge.capabilities import area_tools, capabilities, formal_tools
 from mathforge.mcp.boundary import call_tool
 from mathforge.mcp.schemas import input_schemas
 
@@ -35,13 +35,14 @@ class BoundaryTests(unittest.TestCase):
                     "parse_function", "compute"}
         payload = self.invoke("capabilities").payload
         names = [item["name"] for item in payload["tools"]]
-        # The 30 v0.7 tools lead, unchanged; the area tools with operations and the catalog follow.
+        # The 30 v0.7 tools lead, unchanged; the area tools with operations, the catalog and the two Lean tools
+        # follow.
         areas = area_tools()
         self.assertEqual({name.split(".")[1] for name in names[:30]}, expected)
-        self.assertEqual(names[30:], areas + ["mathforge.catalog"])
+        self.assertEqual(names[30:], areas + ["mathforge.catalog"] + formal_tools())
         self.assertEqual(list(input_schemas()), names)
         payload["tools"].clear()
-        self.assertEqual(len(capabilities()["tools"]), 30 + len(areas) + 1)
+        self.assertEqual(len(capabilities()["tools"]), 30 + len(areas) + 1 + 2)
         self.assertEqual(capabilities()["transports"], ["stdio"])
         operations = {item["name"]: item for item in capabilities()["operations"]}
         self.assertIsNone(operations["poly_gcd"]["mcp_tool"])

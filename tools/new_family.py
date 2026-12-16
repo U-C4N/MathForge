@@ -570,7 +570,7 @@ def pins_of(mathforge: ModuleType, tree: _Tree) -> list[Pin]:
     """The constants that tests and documents pin and that change with the registered operations, written as the
     files below the root of tree write them."""
     import importlib
-    from mathforge.capabilities import area_tools
+    from mathforge.capabilities import CATALOG_TOOL, area_tools, formal_tools
     from mathforge.mcp.boundary import MAX_CATALOG_LIMIT, call_tool
     registry = mathforge.registry
     specs = list(registry.specs().values())
@@ -583,6 +583,7 @@ def pins_of(mathforge: ModuleType, tree: _Tree) -> list[Pin]:
     defaults = {(spec.name, argument["name"]): argument["default"] for spec in specs if spec.name in catalog
                 for argument in catalog[spec.name]["arguments"] if not argument["required"]}
     tools = area_tools()
+    tail = [CATALOG_TOOL, *formal_tools()]  # The tools after the area tools: the catalog, then the Lean tools
     total = len(mathforge.capabilities()["tools"])
     quoted = [f"`{tool}`" for tool in tools]
     rows = ["| `{}` | {} |".format(tool, ", ".join(f"`{area}`" for area in registry.MCP_TOOLS[tool])) for tool in tools]
@@ -632,9 +633,10 @@ def pins_of(mathforge: ModuleType, tree: _Tree) -> list[Pin]:
         Pin(MCP_GUIDE, "the tool list", "the area tools", f"{_number(len(tools)).capitalize()} exist today: {listed}."),
         Pin(MCP_GUIDE, "the tool list", "the number of tools", f"That makes {total} tools today."),
         Pin(MCP_GUIDE, "the first example", "the area tools",
-            _display(f"assert names[{total - len(tools) - 1}:-1] == [", [json.dumps(tool) for tool in tools], "]")),
+            _display(f"assert names[{total - len(tools) - len(tail)}:-{len(tail)}] == [",
+                     [json.dumps(tool) for tool in tools], "]")),
         Pin(MCP_GUIDE, "the first example", "the number of tools",
-            f'assert names[-1] == "mathforge.catalog" and len(names) == {total}'),
+            f"assert names[-{len(tail)}:] == {json.dumps(tail)} and len(names) == {total}"),
         Pin(MCP_GUIDE, "Run an operation through an area tool", "the table of the area tools",
             "\n".join([f"The {_number(len(tools))} tools serve:", "| Tool | Areas |", "| --- | --- |", *rows])),
         Pin(README, "Connect an AI agent", "the number of tools", f"offers {total} tools:"),

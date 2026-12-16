@@ -1,7 +1,9 @@
-"""SDK-independent, bounded adapters: the thirty curated v0.7 tools, the area tools and mathforge.catalog.
+"""SDK-independent, bounded adapters: the thirty curated v0.7 tools, the area tools, mathforge.catalog and Lean.
 
 The area tools and the catalog derive from the operation registry. An area tool runs one operation of its
-areas, named in the request, with arguments typed by the argument kinds of mcp.kinds.
+areas, named in the request, with arguments typed by the argument kinds of mcp.kinds. The two tools of the Lean
+bridge, mathforge.lean_export and mathforge.lean_check, are answered by mcp.formal, which call_tool imports for them
+only.
 
 Only this module and mcp.kinds translate text and ordinary JSON into core objects. They do not implement
 mathematical algorithms or turn persisted operation names into executable code: an operation name selects
@@ -21,7 +23,7 @@ import re
 from typing import Any, TypedDict
 
 from .. import operations
-from ..capabilities import CATALOG_TOOL, area_tool, area_tools, capabilities
+from ..capabilities import CATALOG_TOOL, FORMAL_TOOLS, area_tool, area_tools, capabilities
 from ..contracts import Eq, ExecutionStatus, Result, VerificationReport
 from ..errors import InvalidInput, MathForgeError, SerializationError
 from ..limits import ComputationLimits, DecodeLimits, computation, current_budget
@@ -386,15 +388,30 @@ class Resolver:
         self.request_bytes = request_bytes
 
     def __call__(self, reference: str, field: str, limits: ComputationLimits) -> dict[str, Any]:
-        return resolve_handle(reference, field, limits, account=lambda envelope: self._account(envelope, reference,
-                                                                                                field))
+        return resolve_handle(reference, field, limits, account=lambda envelope: self.account(envelope, reference,
+                                                                                               field))
 
-    def _account(self, envelope: Any, reference: str, field: str) -> None:
+    def account(self, envelope: Any, reference: str, field: str) -> None:
+        """Count a document in place of the handle that stands for it; resource_limit_exceeded beyond the limit."""
         self.request_bytes += (len(json.dumps(envelope, ensure_ascii=True, allow_nan=False).encode("utf-8"))
                                - len(json.dumps(reference)))
         if self.request_bytes > MAX_REQUEST_BYTES:
             raise InputError("The request, with its handles replaced by their documents, exceeds the byte limit",
                              code="resource_limit_exceeded", field=field, fixed=True)
+
+
+def stored_document(reference: str, field: str) -> Any:
+    """The JSON document that a handle names in this process's store, or the input error unknown_handle.
+
+    The text is the canonical JSON of a returned result, whose digest the store has just checked. mcp.formal reads
+    the handle of a whole Result this way; resolve_handle reads every other handle through it.
+    """
+    text = handles.STORE.get(reference)
+    if text is None:
+        raise InputError("This server process holds no document with this handle: it may have been evicted from "
+                         "the bounded store, or it was made by another process", code="unknown_handle", field=field,
+                         stage="input")
+    return json.loads(text)
 
 
 def resolve_handle(reference: str, field: str, limits: ComputationLimits, *, account=None) -> dict[str, Any]:
@@ -407,12 +424,7 @@ def resolve_handle(reference: str, field: str, limits: ComputationLimits, *, acc
     envelope before it is decoded. The caller then applies the checks of an envelope sent in full; this function
     adds no exemption from them.
     """
-    text = handles.STORE.get(reference)
-    if text is None:
-        raise InputError("This server process holds no document with this handle: it may have been evicted from "
-                         "the bounded store, or it was made by another process", code="unknown_handle", field=field,
-                         stage="input")
-    document = json.loads(text)  # The canonical text of a returned result, whose digest the store has just checked.
+    document = stored_document(reference, field)
     if (type(document) is not dict or document.get("kind") != "object"
             or type(document.get("data")) is not dict or type(document.get("version")) is not int):
         raise InputError("The handle names no mathematical object", field=field)
@@ -510,6 +522,9 @@ def call_tool(name: str, arguments: dict[str, Any]) -> ToolResponse:
     """Give every request its own budget, including inherited worker contexts."""
     if name == CATALOG_TOOL:  # It takes no limits; every catalog error keeps the catalog payload shape.
         return _catalog(arguments)
+    if name in FORMAL_TOOLS:  # They take no limits either; their errors keep their own payload shapes.
+        from .formal import call_formal_tool
+        return call_formal_tool(name, arguments)
     limits = None
     try:
         limits = _limits(arguments.get("limits")) if type(arguments) is dict else None

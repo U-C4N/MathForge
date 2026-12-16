@@ -4,7 +4,7 @@ from dataclasses import FrozenInstanceError, replace
 import unittest
 
 import mathforge as mf
-from mathforge.capabilities import area_tools
+from mathforge.capabilities import area_tools, formal_tools
 from mathforge.mcp.boundary import _FIELDS
 
 
@@ -97,9 +97,10 @@ class AnalysisFrontendTests(unittest.TestCase):
     def test_capabilities_match_new_public_contract(self):
         capabilities = mf.capabilities()
         tools = {item["name"]: item for item in capabilities["tools"]}
-        # The 30 v0.7 tools lead, unchanged; the area tools with operations and the catalog follow.
+        # The 30 v0.7 tools lead, unchanged; the area tools with operations, the catalog and the two Lean tools
+        # follow.
         names = ["mathforge." + name for name in _FIELDS]
-        names += area_tools() + ["mathforge.catalog"]
+        names += area_tools() + ["mathforge.catalog"] + formal_tools()
         self.assertEqual(list(tools), names)
         for name in ("limit", "analyze_function"):
             self.assertEqual(tools["mathforge." + name]["sdk"], "operations." + name)

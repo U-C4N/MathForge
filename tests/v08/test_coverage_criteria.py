@@ -317,8 +317,9 @@ class FactsTests(unittest.TestCase):
     def test_covered_operations_follow_the_compared_calls(self):
         """COVERED_OPERATIONS names exactly the operations that the seeded groups of check_sympy.py call and compare.
 
-        The calls that only build inputs (values and the rational_function constructor) compare nothing; mf.diff is
-        the flat name of the differentiate operation; an area module's function is its registry operation."""
+        The calls that only build inputs (values, the rational_function constructor and parse_claim) or print one
+        in a failure message (claim_text) compare nothing; mf.diff is the flat name of the differentiate operation;
+        an area module's function is its registry operation."""
         tree = ast.parse((REPOSITORY / "tools" / "check_sympy.py").read_text(encoding="utf-8"))
         called = set()
         for node in ast.walk(tree):
@@ -330,7 +331,7 @@ class FactsTests(unittest.TestCase):
                       and owner.value.id == "mf" and owner.attr in registry.AREAS):
                     called.add(next(spec.name for spec in registry.area_operations(owner.attr)
                                     if spec.public_name == node.func.attr))
-        inputs = {"Symbol", "Rational", "Polynomial", "Matrix", "sqrt", "rational_function"}
+        inputs = {"Symbol", "Rational", "Polynomial", "Matrix", "sqrt", "rational_function", "parse_claim", "claim_text"}
         self.assertEqual({{"diff": "differentiate"}.get(name, name) for name in called - inputs},
                          set(check_sympy.COVERED_OPERATIONS))
 

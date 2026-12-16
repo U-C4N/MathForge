@@ -151,7 +151,10 @@ class GeneratedApiTests(unittest.TestCase):
         self.assertIs(ntheory.integer_gcd, mathforge.integer_gcd)
         self.assertIs(mathforge.operations.integer_gcd, importlib.import_module("mathforge.api_v7").integer_gcd)
         self.assertIn("CRTResult", ntheory.__all__)
-        self.assertEqual(importlib.import_module("mathforge.logic").__all__, [])
+        # Empty until v0.10, whose claims family serves the logic area.
+        self.assertEqual(importlib.import_module("mathforge.logic").__all__,
+                         ["Claim", "ClaimBinder", "ClaimNode", "ClaimScan", "ClaimVariable", "ClaimVerdict",
+                          "bounded_search", "check_claim"])
         generated = importlib.import_module("mathforge._generated.values")
         structured = importlib.import_module("mathforge._generated.structured")
         api_v7 = importlib.import_module("mathforge.api_v7")

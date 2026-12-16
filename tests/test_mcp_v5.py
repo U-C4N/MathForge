@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 
 import mathforge as mf
-from mathforge.capabilities import area_tools
+from mathforge.capabilities import area_tools, formal_tools
 from mathforge.mcp.boundary import _FIELDS, MAX_EQUATIONS, MAX_VARIABLES, call_tool
 from mathforge.mcp.schemas import input_schemas
 
@@ -158,10 +158,12 @@ class MultivariateBoundaryTests(unittest.TestCase):
 
     def test_capabilities_and_schemas_publish_bounded_polynomial_scope(self):
         capabilities = mf.capabilities()
-        # The 30 v0.7 tools lead, unchanged; the area tools with operations and the catalog follow.
+        # The 30 v0.7 tools lead, unchanged; the area tools with operations, the catalog and the two Lean tools
+        # follow.
         names = [item["name"] for item in capabilities["tools"]]
         areas = area_tools()
-        self.assertEqual(names, ["mathforge." + name for name in _FIELDS] + areas + ["mathforge.catalog"])
+        self.assertEqual(names, ["mathforge." + name for name in _FIELDS] + areas + ["mathforge.catalog"]
+                         + formal_tools())
         operations = {item["name"]: item for item in capabilities["operations"]}
         schemas = input_schemas()
         for name in TOOLS:

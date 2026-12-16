@@ -209,6 +209,67 @@ assert mf.complex_pow(mf.ComplexAlgebraic(0, 1), 2) == mf.ComplexAlgebraic(-1, 0
 See the [v0.7 mathematics guide](documentation/v07-mathematics.md) for domains,
 supported families and API examples.
 
+### Check a claim
+
+`mf.logic.check_claim` decides a claim written in a small, provisional claim
+language: proved or refuted, with the method that decided it, which an
+independent checker repeats. `mf.logic.bounded_search` counts where a claim's
+body holds in its ranges. When the points of its integer ranges, `lo..hi`, fit
+the budget, the engine evaluates them. Over N, Z, Q and R, and over ranges too
+long to evaluate point by point, it decides polynomial identities, claims about
+one rational or real variable built from comparisons of polynomials, and claims
+about one integer variable built from such comparisons and from remainders by
+constants. Any other claim over N, Z, Q or R gets no conclusion, never a guess,
+unless a search of small values finds a counterexample or a witness.
+
+```python
+import mathforge as mf
+
+claim = mf.parse_claim("forall n in 0..40: is_prime(n^2 + n + 41)")
+verdict = mf.logic.check_claim(claim)
+assert (verdict.status, verdict.witness) == ("refuted", (("n", 40),))
+assert mf.render_text(verdict) == (
+    "refuted by counterexample n = 40: forall n in 0..40: is_prime(n^2 + n + 41)")
+scan = mf.logic.bounded_search(mf.parse_claim("forall a, b in 1..100: gcd(a, b) = 1"))
+assert (scan.points, scan.holding) == (10000, 6087)
+congruence = mf.logic.check_claim(mf.parse_claim("forall n in Z: congruent(n^5, n, 30)"))
+assert (congruence.status, congruence.method) == ("proved", "integer_cells")
+long_range = mf.parse_claim("forall n in 1..10^30: n > 0")
+assert mf.logic.check_claim(long_range).method == "integer_cells"
+identity = mf.parse_claim("(a+b)^2 = a^2 + 2*a*b + b^2")
+assert mf.claim_text(identity) == "forall a, b in R: (a + b)^2 = a^2 + 2 * a * b + b^2"
+assert mf.logic.check_claim(identity).method == "polynomial_identity"
+```
+
+A verdict shows its claim as the engine read it, in the canonical text that
+`mf.claim_text` writes: a name that no binder binds, such as `a` in the last
+claim, is bound over the reals. See the [claims guide](documentation/claims.md).
+
+### Check a result with Lean
+
+The optional Lean bridge, `mathforge.formal`, writes a verified result of 41
+operations in number theory, primes, counting, polynomials, linear algebra and
+sums as Lean 4 theorems for Mathlib. Each theorem says what it proves and lists
+what the result claims beyond it, here the irreducibility of the factors, which
+MathForge's own checker verifies.
+
+```python
+import mathforge as mf
+from mathforge.formal import to_lean
+
+x = mf.symbol("x")
+document = to_lean(mf.operations.factor(mf.Polynomial.from_expression(x**4 - 1, x)))
+theorem, = document.theorems
+assert theorem.statement == " (x : ℚ) : x ^ 4 - 1 = 1 * (x - 1) * (x + 1) * (x ^ 2 + 1)"
+assert theorem.not_proved == ("irreducibility of the factors",)
+print(document.source())
+```
+
+With Lean 4 and Mathlib installed (`python -m mathforge.formal setup`, about
+10.5 GB), `prove(result)` also compiles the document and reports whether Lean
+proved every theorem with the standard axioms only; without Lean, nothing is
+called proved. See the [Lean guide](documentation/lean.md).
+
 ## Connect an AI agent
 
 MathForge includes an optional [MCP](https://modelcontextprotocol.io) server.
@@ -220,9 +281,12 @@ mathforge-mcp
 ```
 
 The process speaks MCP on stdin/stdout, not an interactive terminal prompt. It
-offers 40 tools: the thirty curated tools of v0.7, area tools that run an
-operation of their areas by name, and `mathforge.catalog`, which finds operations
-and the arguments they take. The base install has no runtime dependencies; the
+offers 43 tools: the thirty curated tools of v0.7, area tools that run an
+operation of their areas by name, `mathforge.catalog`, which finds operations
+and the arguments they take, and two Lean tools: `mathforge.lean_export` writes a
+verified result as Lean 4 theorems and can have Lean check them, and
+`mathforge.lean_check`, off unless the server's environment sets
+`MATHFORGE_LEAN_SOURCES=1`, compiles a Lean source. The base install has no runtime dependencies; the
 `mcp` extra installs the official MCP SDK and its dependencies. There is no API
 key or HTTP server.
 
@@ -239,7 +303,8 @@ truncated power series for a Taylor polynomial. The checkers in
 `mathforge.certify` share no code with the producers beyond a small trusted
 layer of arithmetic. CI runs `tools/check_layering.py`, which fails if a checker
 could reach producer code, even through chained imports. Verification is
-algorithmic, not formal proof.
+algorithmic, not formal proof; the optional [Lean bridge](documentation/lean.md)
+adds a formal check by Lean 4 and Mathlib for the results of 41 operations.
 
 ## Scope
 
@@ -252,9 +317,13 @@ sine and cosine, power series, sums, residues, complex algebra, number theory,
 equations with absolute values and square roots, interval sets, exact decimal
 digits and best rational approximations, integer lattices (Hermite and Smith
 forms), vectors, plane geometry and convex hulls, combinatorics, probability and
-statistics, including Markov chains and Fisher's exact test. A formal
-`RationalPrimitive` certifies an antiderivative identity; general `LogRootSum`
-point evaluation is outside scope. Improper integrals, complex roots beyond
+statistics, including Markov chains and Fisher's exact test, and claims in a
+small claim language: over finite integer ranges, and over N, Z, Q and R
+polynomial identities and claims about one real, rational or integer variable.
+Other claims over N, Z, Q and R get no conclusion unless a search of small
+values decides them. A formal `RationalPrimitive`
+certifies an antiderivative identity; general `LogRootSum` point evaluation is
+outside scope. Improper integrals, complex roots beyond
 irreducible factors of degree two, symbolic matrices, approximate numerical
 output and remote HTTP serving are outside this alpha.
 

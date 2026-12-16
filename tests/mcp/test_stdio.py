@@ -1,4 +1,8 @@
-"""Exercise the actual official SDK against a spawned MathForge stdio server."""
+"""Exercise the actual official SDK against a spawned MathForge stdio server, and against one in this process.
+
+The in-process server (LeanToolServerTests) fakes the Lean compile, so that the tests can hold a compile open and see
+what the server does meanwhile; everything else talks to a real subprocess over stdio.
+"""
 
 import asyncio
 from importlib import metadata
@@ -7,12 +11,15 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import threading
 import unittest
+from unittest.mock import patch
 
 import mathforge as mf
-from mathforge.capabilities import area_tools
+from mathforge.capabilities import area_tools, formal_tools
 from mathforge.mcp.boundary import _FIELDS
-from mathforge.mcp.schemas import capabilities_schema, catalog_schema, input_schemas, output_schema
+from mathforge.mcp.schemas import (capabilities_schema, catalog_schema, input_schemas, lean_check_schema,
+                                   lean_export_schema, output_schema)
 
 
 try:
@@ -35,9 +42,11 @@ class StdioTests(unittest.TestCase):
         async with Client(parameters, read_timeout_seconds=30) as client:
             listed = await client.list_tools()
             tools = {tool.name: tool for tool in listed.tools}
-            # The 30 v0.7 tools lead, unchanged; the area tools with operations and the catalog follow.
+            # The 30 v0.7 tools lead, unchanged; the area tools with operations, the catalog and the two Lean tools
+            # follow.
             areas = area_tools()
-            self.assertEqual(list(tools), ["mathforge." + name for name in _FIELDS] + areas + ["mathforge.catalog"])
+            self.assertEqual(list(tools), ["mathforge." + name for name in _FIELDS] + areas + ["mathforge.catalog"]
+                             + formal_tools())
             self.assertTrue({"mathforge.limit", "mathforge.analyze_function"} <= set(tools))
             self.assertTrue({"mathforge.parse_function", "mathforge.compute"} <= set(tools))
             self.assertTrue(all(tool.output_schema is not None for tool in listed.tools))
@@ -45,7 +54,9 @@ class StdioTests(unittest.TestCase):
             for name, tool in tools.items():
                 self.assertEqual(tool.input_schema, schemas[name])
                 self.assertEqual(tool.output_schema, {"mathforge.capabilities": capabilities_schema(),
-                                                      "mathforge.catalog": catalog_schema()}.get(name, output_schema()))
+                                                      "mathforge.catalog": catalog_schema(),
+                                                      "mathforge.lean_export": lean_export_schema(),
+                                                      "mathforge.lean_check": lean_check_schema()}.get(name, output_schema()))
             capabilities = await client.call_tool("mathforge.capabilities", {})
             self.assertFalse(capabilities.is_error)
             self.assertEqual(capabilities.structured_content["transports"], ["stdio"])
@@ -211,6 +222,44 @@ class StdioTests(unittest.TestCase):
             again = await client.call_tool("mathforge.det", {"rows": []})
             self.assertFalse(again.is_error)
 
+    def test_lean_tools_over_stdio(self):
+        asyncio.run(self._lean_tools())
+
+    async def _lean_tools(self):
+        from mcp import Client
+        from mcp.client.stdio import StdioServerParameters
+
+        env = dict(os.environ, PYTHONPATH=str(Path(mf.__file__).resolve().parent.parent))
+        env.pop("MATHFORGE_LEAN_SOURCES", None)  # lean_check is off unless the server's environment turns it on.
+        parameters = StdioServerParameters(command=sys.executable, args=["-m", "mathforge.mcp"], env=env)
+        async with Client(parameters, read_timeout_seconds=60) as client:
+            await client.list_tools()  # The client validates structured content against the output schemas.
+            gcd = await client.call_tool("mathforge.ntheory", {"operation": "integer_gcd",
+                                                               "arguments": {"a": 12, "b": 18}})
+            exported = await client.call_tool("mathforge.lean_export", {"result": gcd.structured_content["handle"]})
+            self.assertFalse(exported.is_error, exported)
+            self.assertEqual(json.loads(exported.content[0].text), exported.structured_content)
+            self.assertIn("Int.gcd 12 18 = 6", exported.structured_content["lean"]["source"])
+            self.assertIsNone(exported.structured_content["report"])
+            mean = await client.call_tool("mathforge.stats", {"operation": "mean", "arguments": {"data": [1, 2]}})
+            refused = await client.call_tool("mathforge.lean_export", {"result": mean.structured_content["handle"]})
+            self.assertTrue(refused.is_error)
+            error = refused.structured_content["error"]
+            self.assertEqual((error["code"], error["reason"]), ("not_exportable", "unsupported_operation"))
+            disabled = await client.call_tool("mathforge.lean_check", {"source": "theorem t : True := trivial"})
+            self.assertTrue(disabled.is_error)
+            error = disabled.structured_content["error"]
+            self.assertEqual((error["code"], error["reason"]), ("disabled", "lean_sources_disabled"))
+        parameters = StdioServerParameters(command=sys.executable, args=["-m", "mathforge.mcp"],
+                                           env=dict(env, MATHFORGE_LEAN_SOURCES="1"))
+        async with Client(parameters, read_timeout_seconds=60) as client:
+            await client.list_tools()
+            rejected = await client.call_tool("mathforge.lean_check", {"source": "#eval 1"})
+            self.assertFalse(rejected.is_error, rejected)  # A rejected source is a report, not an error.
+            report = rejected.structured_content["report"]
+            self.assertEqual((report["status"], report["proved"], report["reason"]),
+                             ("rejected", False, "unsafe_source:#eval"))
+
     def test_no_http_or_other_command_line_modes(self):
         env = dict(os.environ, PYTHONPATH=str(Path(mf.__file__).resolve().parent.parent))
         process = subprocess.run([sys.executable, "-m", "mathforge.mcp", "--http"],
@@ -218,6 +267,121 @@ class StdioTests(unittest.TestCase):
         self.assertEqual(process.returncode, 2)
         self.assertEqual(process.stdout, "")
         self.assertIn("stdio only", process.stderr)
+
+
+@unittest.skipUnless(MCP_AVAILABLE, "Optional MCP SDK v2 is not installed")
+class LeanToolServerTests(unittest.TestCase):
+    def setUp(self):
+        from mathforge.formal.runner import LeanReport
+
+        self.report = LeanReport("ok", True, "", (), (), 1.0, "fake Lean")
+        self.lock, self.entered, self.release = threading.Lock(), threading.Semaphore(0), threading.Event()
+        self.active, self.most, self.compiled = [0], [0], []
+
+    def compile_source(self, source, *, timeout):
+        """The fake check_lean: it counts the compiles that are open and holds each until self.release is set."""
+        with self.lock:
+            self.active[0] += 1
+            self.most[0] = max(self.most[0], self.active[0])
+            self.compiled.append(source)
+        self.entered.release()
+        try:
+            self.release.wait(60)
+            return self.report
+        finally:
+            with self.lock:
+                self.active[0] -= 1
+
+    def test_a_compile_holds_up_neither_the_protocol_loop_nor_the_computation_tools(self):
+        """While a compile is open, the server answers a computation tool and an export that does not compile, and
+        a second compile waits its turn."""
+        asyncio.run(self._compile_meanwhile())
+
+    def test_a_call_that_does_not_compile_never_waits_for_a_compile(self):
+        """While a compile is open, a Lean tool's call that is disabled, invalid or refused answers at once: only the
+        compile itself waits for the worker of the compiles."""
+        asyncio.run(self._no_compile_meanwhile())
+
+    async def _compile_meanwhile(self):
+        from mcp import Client
+        from mathforge.mcp.server import create_server
+
+        gcd = {"operation": "integer_gcd", "arguments": {"a": 12, "b": 18}}
+        with patch("mathforge.mcp.formal.check_lean", side_effect=self.compile_source):
+            async with Client(create_server(), mode="legacy", read_timeout_seconds=60) as client:
+                await client.list_tools()
+                first = await client.call_tool("mathforge.ntheory", gcd)
+                arguments = {"result": first.structured_content["handle"], "check": True}
+                compiles = [asyncio.create_task(client.call_tool("mathforge.lean_export", arguments))
+                            for _ in range(2)]
+                try:
+                    self.assertTrue(await asyncio.to_thread(self.entered.acquire, timeout=60))  # A compile is open.
+                    again = await asyncio.wait_for(client.call_tool("mathforge.ntheory", gcd), 30)
+                    self.assertFalse(again.is_error, again)
+                    self.assertEqual(again.structured_content["result"], first.structured_content["result"])
+                    export = await asyncio.wait_for(client.call_tool(
+                        "mathforge.lean_export", {"result": first.structured_content["handle"]}), 30)
+                    self.assertFalse(export.is_error, export)
+                    self.assertIsNone(export.structured_content["report"])
+                    self.assertFalse(any(task.done() for task in compiles))
+                    # The second one waits.
+                    self.assertFalse(await asyncio.to_thread(self.entered.acquire, timeout=0.5))
+                finally:
+                    self.release.set()
+                results = await asyncio.wait_for(asyncio.gather(*compiles), 60)
+        self.assertEqual(self.most[0], 1)
+        for result in results:
+            self.assertFalse(result.is_error, result)
+            self.assertTrue(result.structured_content["report"]["proved"])
+
+    async def _no_compile_meanwhile(self):
+        from mcp import Client
+        from mathforge.mcp.server import create_server
+
+        gcd = {"operation": "integer_gcd", "arguments": {"a": 12, "b": 18}}
+        mean = {"operation": "mean", "arguments": {"data": [1, 2]}}
+        unknown = "mf:sha256:" + "0" * 64
+        with patch("mathforge.mcp.formal.check_lean", side_effect=self.compile_source), patch.dict(os.environ):
+            os.environ.pop("MATHFORGE_LEAN_SOURCES", None)
+            async with Client(create_server(), mode="legacy", read_timeout_seconds=60) as client:
+                await client.list_tools()
+                first = await client.call_tool("mathforge.ntheory", gcd)
+                handle = first.structured_content["handle"]
+                refused = (await client.call_tool("mathforge.stats", mean)).structured_content["handle"]
+                held = asyncio.create_task(client.call_tool("mathforge.lean_export", {"result": handle, "check": True}))
+                try:
+                    self.assertTrue(await asyncio.to_thread(self.entered.acquire, timeout=60))  # A compile is open.
+                    calls = [
+                        ("mathforge.lean_check", {"source": "theorem t : True := trivial"}, "disabled"),
+                        ("mathforge.lean_export", {"result": unknown, "check": True}, "unknown_handle"),
+                        ("mathforge.lean_export", {"result": handle, "check": True, "timeout_seconds": 0},
+                         "invalid_input"),
+                        ("mathforge.lean_export", {"result": refused, "check": True}, "not_exportable")]
+                    for tool, arguments, code in calls:
+                        with self.subTest(tool=tool, code=code):
+                            reply = await asyncio.wait_for(client.call_tool(tool, arguments), 30)
+                            self.assertTrue(reply.is_error, reply)
+                            self.assertEqual(reply.structured_content["error"]["code"], code)
+                    os.environ["MATHFORGE_LEAN_SOURCES"] = "1"
+                    for arguments in ({"source": "x", "timeout_seconds": 0}, {"source": 5}, {}):
+                        with self.subTest(arguments=arguments):
+                            reply = await asyncio.wait_for(client.call_tool("mathforge.lean_check", arguments), 30)
+                            self.assertTrue(reply.is_error, reply)
+                            self.assertEqual(reply.structured_content["error"]["code"], "invalid_input")
+                    self.assertFalse(held.done())
+                    # A call that does compile still waits for the open one.
+                    waiting = asyncio.create_task(client.call_tool("mathforge.lean_check", {"source": "theorem u"}))
+                    self.assertFalse(await asyncio.to_thread(self.entered.acquire, timeout=0.5))
+                    self.assertFalse(waiting.done())
+                finally:
+                    self.release.set()
+                results = await asyncio.wait_for(asyncio.gather(held, waiting), 60)
+        self.assertEqual(self.most[0], 1)
+        self.assertEqual(len(self.compiled), 2)
+        self.assertEqual(self.compiled[1], "theorem u")
+        for result in results:
+            self.assertFalse(result.is_error, result)
+            self.assertTrue(result.structured_content["report"]["proved"])
 
 
 if __name__ == "__main__":

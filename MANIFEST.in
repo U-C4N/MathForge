@@ -3,8 +3,9 @@ prune docs
 recursive-include documentation *.md *.json
 recursive-include assets *.svg
 recursive-include examples *.py
-recursive-include tests *.py *.json
+recursive-include tests *.py *.json *.jsonl
 recursive-include tools *.py
 recursive-include benchmarks *.py *.json
 recursive-include src/mathforge/schemas *.json
+recursive-include src/mathforge/formal/template *
 include .github/workflows/ci.yml

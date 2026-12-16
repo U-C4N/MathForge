@@ -298,6 +298,15 @@ assert_type(mf.stats.stationary_distribution(chain), tuple[mf.Rational, ...])
 assert_type(mf.operations.stationary_distribution(chain).unwrap(), tuple[mf.Rational, ...])
 assert_type(mf.stats.fisher_exact(mf.Matrix(((3, 1), (1, 3)))), mf.Rational)
 assert_type(mf.operations.fisher_exact(mf.Matrix(((3, 1), (1, 3)))).unwrap(), mf.Rational)
+claim = mf.parse_claim("forall n in 1..10: n^2 >= n")
+assert_type(claim, mf.Claim)
+assert_type(mf.claim_text(claim), str)
+assert_type(mf.logic.check_claim(claim), mf.ClaimVerdict)
+assert_type(mf.operations.check_claim(claim).unwrap(), mf.logic.ClaimVerdict)
+assert_type(mf.logic.check_claim(claim).status, str)
+assert_type(mf.logic.bounded_search(claim, 3), mf.ClaimScan)
+assert_type(mf.operations.bounded_search(claim).unwrap(), mf.logic.ClaimScan)
+assert_type(mf.logic.bounded_search(claim).holding, int)
 
 # Expected static failures; --warn-unused-ignores catches accidental Any leaks.
 def reject_invalid_inputs() -> None:
@@ -321,5 +330,7 @@ def reject_invalid_inputs() -> None:
     mf.continued_fraction  # type: ignore[attr-defined]  # v6 operations never enter the flat namespace.
     mf.powmod  # type: ignore[attr-defined]
     mf.matrix_power  # type: ignore[attr-defined]
+    mf.check_claim  # type: ignore[attr-defined]
+    mf.logic.check_claim("forall n in 1..3: n > 0")  # type: ignore[arg-type]  # Parse the text first.
     mf.discrete.partitions(0.5)  # type: ignore[arg-type]
     mf.integer_gcdd  # type: ignore[attr-defined]  # The lazy-area __getattr__ must stay invisible to type checkers.

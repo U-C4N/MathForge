@@ -7,20 +7,23 @@ versions 1-6), as mathforge.compute does; the "object" kind takes only the envel
 of their element kinds, so an element may itself be an envelope, for example a real algebraic root binding.
 Envelopes pass compute's checks: their shape, a walk within the request budget that admits operand tags only
 (compute's and those of the v6 family records; an interval_set argument's own envelope also those of an interval
-set), and the canonical minimum format. The kinds of v0.9 charge the reconstruction of their envelopes, the ends
-of intervals included, to the request budget; the kinds of v0.8 keep v0.8's fresh budget for each envelope. An
+set), and the canonical minimum format. The kinds of v0.9 and v0.10 charge the reconstruction of their envelopes, the
+ends of intervals included, to the request budget; the kinds of v0.8 keep v0.8's fresh budget for each envelope. An
 interval_set argument, in either form, is then rebuilt once more from its canonical envelope, in a fresh budget of the
 default limits divided by RESULT_COPIES, the copies of it that a Result may hold, so that such a Result reloads.
 
 Wherever a kind takes an envelope, it also takes a handle, the string "mf:sha256:<64 hex digits>" that a response
 returned (mcp.handles). The handle resolves through boundary.resolve_handle to the canonical envelope of the stored
 document, or of a stored Result's value, which then goes through exactly the checks of that envelope sent in full; an
-unknown handle is an unknown_handle error at the argument. No friendly string form contains a colon, so a handle never
-reads as friendly input, and a string that only resembles a handle is friendly input, decoded as before.
+unknown handle is an unknown_handle error at the argument. A handle is a string that matches the handle pattern
+exactly, and no friendly string form does: the only one that holds a colon is claim text, which puts its first colon
+after a binder (forall n in 1..9: ...), never after a bare name such as "mf". So a handle never reads as friendly
+input, and a string that only resembles a handle is friendly input, decoded as before.
 
 Decoding runs no code. Integer and fraction strings are bounded digit strings; scalar, function, polynomial
 and rational-function text goes through the bounded MathForge parsers; names resolve through one request-local
-symbol table that symbol_ids seeds. JSON decimal numbers and true/false are never exact numbers.
+symbol table that symbol_ids seeds. Claim text goes through mathforge.claims.parse_claim, and a claim binds its own
+names, outside that table. JSON decimal numbers and true/false are never exact numbers.
 
 Schemas are definitions: a kind's schema refers to the kinds it is made of, and to the envelope, as
 "#/$defs/<name>", and definitions() collects the $defs table they need. arguments_schema(spec) carries its
@@ -39,6 +42,7 @@ from typing import Any
 
 from .. import registry
 from ..algebraic import RealAlgebraicRoot, as_endpoint
+from ..areas.logic.claims import Claim
 from ..complex_numbers import ComplexAlgebraic
 from ..errors import MathForgeError, SerializationError, UnsupportedOperation
 from ..functions import RealFunction, parse_function
@@ -569,6 +573,25 @@ def _decode_relation(raw: Any, context: Context) -> str:
     raise context.error("A relation is '=', '<', '<=', '>' or '>='")
 
 
+def _decode_claim(raw: Any, context: Context) -> Any:
+    """The Claim that a claim text states, read by mathforge.claims.parse_claim, which runs nothing of the text.
+
+    A claim binds its own names, a free name over the reals included, so the request's symbol table plays no part.
+    A syntax error is a parse_syntax error at the argument with the span of the offending text, as the other text
+    kinds report theirs. The parser builds the claim inside the request budget; when that budget runs out, it raises
+    the budget's ResourceLimitError, never a ParseError, and the error is resource_limit_exceeded at the argument.
+    """
+    from ..claims import parse_claim
+    return parse_claim(_text(raw, context))
+
+
+def _encode_claim(value: Any) -> Any:
+    if type(value) is not Claim:
+        return None
+    from ..claims import claim_text
+    return claim_text(value)
+
+
 def _decode_bindings(raw: Any, context: Context) -> dict[Symbol, Any]:
     if type(raw) is not dict:
         raise context.error("bindings map variable names to scalars")
@@ -675,6 +698,11 @@ KINDS: Mapping[str, Kind] = MappingProxyType({kind.name: kind for kind in (
           _decode_interval_set, _encode_interval_set, charged=True, extra_tags=_INTERVAL_TAGS, check=_reloadable),
     _kind("relation", {"type": "string", "enum": list(_RELATIONS)}, _decode_relation,
           lambda value: value if type(value) is str else None, charged=True),
+    # The kind of v0.10, charged as those of v0.9.
+    _kind("claim", dict(TEXT, description="A claim in the claim language, such as 'forall n in 1..100: "
+                                          "is_prime(n) implies n = 2 or is_odd(n)'; a name that no binder binds is "
+                                          "bound over the reals."),
+          _decode_claim, _encode_claim, charged=True),
 )})
 
 
